@@ -289,7 +289,7 @@ theorem point_pathConnected (hχ : Function.Surjective χ) : PathConnectedSpace 
   let z₀ : Point w := ⟨x,0⟩
   have conn (z : Point w) : Joined z₀ z := by
     let p : Path x z.base := PathConnectedSpace.somePath _ _
-    obtain ⟨⟨γ⟩,hγ⟩ := hχ (Multiplicative.ofAdd (z.num - w.val p))
+    obtain ⟨⟨⟨γ⟩⟩,hγ⟩ := hχ (Multiplicative.ofAdd (z.num - w.val p))
     have hg : w.val γ = z.num - w.val p := (weight_loop χ γ).trans
       (congrArg Multiplicative.toAdd hγ)
     have he : (⟨z.base,0 + w.val (γ.trans p)⟩ : Point w) = z := by
@@ -312,12 +312,12 @@ theorem range_eq [LocallyPathConnectedSpace X] (good : GoodNeighborhoods X) :
   let o : Point w := ⟨x,0⟩
   have hc := covering good w
   apply le_antisymm
-  · rintro ⟨γ⟩ hγ
+  · rintro ⟨⟨γ⟩⟩ hγ
     have hg : w.val γ = 0 := (weight_loop χ γ).trans
       (congrArg Multiplicative.toAdd (MonoidHom.mem_ker.mp hγ))
     have he : o = ⟨x,0 + w.val γ⟩ := Point.ext rfl (by rw [hg,add_zero])
     exact ⟨FundamentalGroup.fromPath (.mk ((lift w γ 0).cast rfl he)), rfl⟩
-  · rintro _ ⟨⟨δ⟩,rfl⟩
+  · rintro _ ⟨⟨⟨δ⟩⟩,rfl⟩
     let γ : Path x x := δ.map (proj w).continuous
     let L := lift w γ 0
     have he : (L : I → Point w) = δ :=
@@ -333,7 +333,7 @@ theorem range_eq' [LocallyPathConnectedSpace X] (good : GoodNeighborhoods X) :
   have he : FundamentalGroup.mapOfEq (proj (weight χ)) (x := ⟨x,0⟩) (y := x) rfl =
       FundamentalGroup.map (proj (weight χ)) ⟨x,0⟩ := by
     apply MonoidHom.ext
-    rintro ⟨γ⟩
+    rintro ⟨⟨γ⟩⟩
     exact FundamentalGroup.mapOfEq_apply (proj (weight χ)) (x := ⟨x,0⟩) rfl
       (FundamentalGroup.fromPath (.mk γ))
   rw [he]

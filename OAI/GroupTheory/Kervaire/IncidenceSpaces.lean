@@ -90,9 +90,8 @@ end
 variable {K R : Type*} [Fintype K] [Fintype R] [DecidableEq K] [DecidableEq R]
 
 omit [Fintype K] [Fintype R] in
-lemma diag_one : diag (1 : Mat K) (1 : Mat R) = 1 := by
-  ext i j
-  cases i <;> cases j <;> simp [diag, fromBlocks, one_apply]
+lemma diag_one : diag (1 : Mat K) (1 : Mat R) = 1 :=
+  Matrix.fromBlocks_one
 
 lemma diag_unitary {A : Mat K} {B : Mat R} (hA : A ∈ unitary (Mat K))
     (hB : B ∈ unitary (Mat R)) : diag A B ∈ unitary (Mat (K ⊕ R)) := by

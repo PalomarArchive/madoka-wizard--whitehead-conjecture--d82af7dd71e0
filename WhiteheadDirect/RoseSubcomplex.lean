@@ -21,10 +21,11 @@ variable {X : Type u} [TopologicalSpace X] {J L : Type}
   {a : Attachment X J 2} {r : J → FreeGroup L} (m : Marking a r)
   (F : Finset J) (B : Finset L)
 
-def retained : (n : ℕ) → Set (Cell.{u} J L n)
-  | _, .point => True
-  | _, .edge l => l ∈ B
-  | _, .face j => j ∈ F
+def retained (n : ℕ) : Set (Cell.{u} J L n) :=
+  { c | match c with
+  | .point => True
+  | .edge l => l ∈ B
+  | .face j => j ∈ F }
 
 theorem retained_closed (n : ℕ) (c : retained.{u} F B n) :
     chart m n c.val '' closedBall 0 1 ⊆ m.selected F B := by

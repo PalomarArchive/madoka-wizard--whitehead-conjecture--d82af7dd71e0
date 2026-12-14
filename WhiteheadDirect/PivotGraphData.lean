@@ -24,13 +24,15 @@ abbrev pivotE :=
 def includeE : m.pivotE i → Fin m.edges ⊕ Fin m.vertices :=
   Sum.map Subtype.val id
 
-def oldR : Set (Fin m.edges ⊕ Fin m.vertices)
-  | .inl _ => False
-  | .inr _ => True
+def oldR : Set (Fin m.edges ⊕ Fin m.vertices) :=
+  { e | match e with
+    | .inl _ => False
+    | .inr _ => True }
 
-def pivotR : Set (Fin m.edges ⊕ Fin m.vertices)
-  | .inl e => m.X.letter (m.X.label (e,true)) = m.X.letter i
-  | .inr _ => False
+def pivotR : Set (Fin m.edges ⊕ Fin m.vertices) :=
+  { a | match a with
+    | .inl e => m.X.letter (m.X.label (e,true)) = m.X.letter i
+    | .inr _ => False }
 
 def pivotRel (x y : Fin m.vertices × Bool) : Prop :=
   x = y ∨ ∃ e : m.pivotR i, ∃ b c : Bool, m.expandVertex H (e.val,b) = x ∧

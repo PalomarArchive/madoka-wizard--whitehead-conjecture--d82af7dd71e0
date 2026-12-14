@@ -223,7 +223,8 @@ theorem piOne [LocallyPathConnectedSpace X] (good : GoodNeighborhoods X)
   suffices hh : Subsingleton (FundamentalGroup (Point x) z) from
     HomotopyGroup.pi1EquivFundamentalGroup.injective.subsingleton
   constructor
-  rintro ⟨γ⟩ ⟨δ⟩
+  rintro ⟨⟨γ⟩⟩ ⟨⟨δ⟩⟩
+  suffices h : mk γ = mk δ from congrArg FundamentalGroup.fromPath h
   apply (covering good x).injective_path_homotopic_map z z
   have he := (projected_class good γ).trans (projected_class good δ).symm
   have hh := congrArg z.path.symm.trans he

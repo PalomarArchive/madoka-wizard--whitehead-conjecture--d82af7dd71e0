@@ -107,7 +107,7 @@ theorem Bouquet.realize {x : X} (b : Bouquet L x) (y : Y) (φ : FreeGroup L →*
     ∃ (f : C(X,Y)) (h : f x = y), (FundamentalGroup.mapOfEq f h).comp
       (FreeGroup.lift fun l => cls (b.edge l)) = φ := by
   have reps (l : L) : ∃ p : Path y y, cls p = φ (FreeGroup.of l) := by
-    obtain ⟨p⟩ := φ (FreeGroup.of l)
+    obtain ⟨⟨p⟩⟩ := φ (FreeGroup.of l)
     exact ⟨p,rfl⟩
   choose p hp using reps
   obtain ⟨f,h,hf⟩ := b.glue y p
@@ -119,8 +119,7 @@ theorem Bouquet.contract_edges {x : X} (b : Bouquet L x) (f : C(X,Y))
     (h : ∀ l, cls ((b.edge l).map f.continuous) = 1) :
     f.Homotopic (ContinuousMap.const _ (f x)) := by
   have edge (l : L) : ((b.edge l).map f.continuous).Homotopic (Path.refl (f x)) :=
-    Path.Homotopic.Quotient.eq.mp
-      (h l)
+    Path.Homotopic.Quotient.eq.mp (congrArg FundamentalGroup.toPath (h l))
   let K (l : L) := (edge l).some
   let y := ContinuousMap.const I (f x)
   let p (l : L) : Path y y :=

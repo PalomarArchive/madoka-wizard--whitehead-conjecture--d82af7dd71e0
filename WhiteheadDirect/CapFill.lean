@@ -33,6 +33,12 @@ theorem halves (r : I) : (∃ t, inn t = r) ∨ ∃ t, out t = r := by
   · exact .inr ⟨⟨2*(r : ℝ)-1,by constructor <;> linarith [r.2.2]⟩,
       Subtype.ext (by simp [out])⟩
 
+private theorem continuous_reparam {Y : Type*} [TopologicalSpace Y]
+    (f : I → I → Y) (hf : Continuous (fun z : I × I => f z.1 z.2))
+    {g : I → I} (hg : Continuous g) :
+    Continuous (fun z : I × I => f (g z.1) z.2) :=
+  hf.comp ((hg.comp continuous_fst).prodMk continuous_snd)
+
 private theorem strips :
     ∃ f : C(I × I,P.shape.Space), (∀ r s, f (inn r,s) = P.core j i r s) ∧
       (∀ r s, f (out r,s) = P.band j i r s) := by
@@ -46,8 +52,8 @@ private theorem strips :
     else P.band j i (right z.1) z.2
   have cf : Continuous f := by
     refine Continuous.if_le
-      ((P.continuous_core j i).comp ((cl.comp continuous_fst).prodMk continuous_snd))
-      ((P.continuous_band j i).comp ((cr.comp continuous_fst).prodMk continuous_snd))
+      (continuous_reparam (P.core j i) (P.continuous_core j i) cl)
+      (continuous_reparam (P.band j i) (P.continuous_band j i) cr)
       (by fun_prop) continuous_const ?_
     intro z h
     rw [show left z.1 = 1 from Subtype.ext (by simp [left,h]),

@@ -154,7 +154,7 @@ theorem build (L : Type) [Finite L] (r : L → FreeGroup L) :
   letI := compact_graph b
   let φ := FreeGroup.lift fun l => cls (b.edge l)
   have reps (j : L) : ∃ p : Path x x, cls p = φ (r j) := by
-    obtain ⟨p⟩ := φ (r j)
+    obtain ⟨⟨p⟩⟩ := φ (r j)
     exact ⟨p,rfl⟩
   choose p hp using reps
   obtain ⟨T,a,e,⟨hi,hs⟩,hb,hr,hc⟩ := Embed.attach.{u} p hx

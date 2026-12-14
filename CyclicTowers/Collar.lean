@@ -313,9 +313,11 @@ def outerQ : a.OuterRep → a.outer := fun p => ⟨a.q (a.outerIn p),by
 theorem outerIn_continuous : Continuous a.outerIn :=
   continuous_id.sumMap (continuous_sigma fun _ => continuous_sigmaMk.comp continuous_subtype_val)
 
-theorem outerIn_openMap : IsOpenMap a.outerIn :=
-  IsOpenMap.id.sumMap (isOpenMap_sigma.mpr (fun _ => isOpenMap_sigmaMk.comp
-    ((isOpen_lt continuous_const (continuous_norm.comp continuous_subtype_val)).isOpenMap_subtype_val)))
+theorem outerIn_openMap : IsOpenMap a.outerIn := by
+  have ho : IsOpen {z : Disk n | 0 < ‖z.val‖} :=
+    isOpen_lt continuous_const (continuous_norm.comp continuous_subtype_val)
+  have hv : IsOpenMap (fun z : PuncturedDisk n => z.val) := ho.isOpenMap_subtype_val
+  exact IsOpenMap.id.sumMap (isOpenMap_sigma.mpr fun _ => isOpenMap_sigmaMk.comp hv)
 
 theorem outerQ_continuous : Continuous a.outerQ :=
   (a.quotient.continuous.comp a.outerIn_continuous).subtype_mk _
@@ -399,7 +401,12 @@ theorem repFlow_continuous : Continuous a.repFlow := by
   · exact continuous_inl.comp continuous_fst
   · apply continuous_sigma_prod
     intro j
-    exact continuous_inr.comp (continuous_sigmaMk.comp (radialDisk_continuous.comp continuous_swap))
+    have hs : Continuous (Prod.swap : PuncturedDisk n × I → I × PuncturedDisk n) :=
+      continuous_swap
+    have hi : Continuous (Sigma.mk (β := fun _ : J => PuncturedDisk n) j) :=
+      continuous_sigmaMk
+    have hr := (radialDisk_continuous (n := n)).comp hs
+    exact continuous_inr.comp (hi.comp hr)
 
 @[simp] theorem repFlow_zero (p : a.OuterRep) : a.repFlow (p,0) = p := by
   cases p with

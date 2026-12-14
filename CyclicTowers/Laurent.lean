@@ -43,7 +43,7 @@ theorem shift_apply (x : ℤ →₀ M) (i : ℤ) : shift x i = x (i - 1) := by
   have hh : Function.Injective (fun j : ℤ => j + 1) := by
     intro a b hab
     exact add_right_cancel hab
-  have h := Finsupp.mapDomain_apply hh x (i - 1)
+  have h := Finsupp.mapDomain_apply_of_injective hh x (i - 1)
   simp only [sub_add_cancel] at h
   exact h
 

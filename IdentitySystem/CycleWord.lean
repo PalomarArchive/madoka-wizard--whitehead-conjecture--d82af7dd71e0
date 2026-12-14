@@ -111,7 +111,7 @@ theorem faceWord_eq_one_iff_out (z : C.Faces) :
   refine ⟨?_,fun h => h _ (C.faceLength_return z)⟩
   intro h n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro hn
     by_cases hz : n = 0
     · simp [hz,Ribbon.walk]

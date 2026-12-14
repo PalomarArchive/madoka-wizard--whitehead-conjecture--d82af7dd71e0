@@ -83,11 +83,10 @@ theorem phase_weightedShift_grid (n : ℕ) (u : Fin (n+1) → ℂ)
   let _ := isStarNormal_of_mem_unitary (pow_mem hT (n+1))
   have h := phase_grid T hT (n+1) (Nat.succ_pos n)
   have he (j : Fin (n+1)) :
-      KervaireMatrix.phase (scalarRotation ((j.val : ℝ)/(n+1)) • T) =
+      KervaireMatrix.phase (scalarRotation ((j.val : ℝ)/↑(n+1 : ℕ)) • T) =
         KervaireMatrix.phase T :=
-    phase_weightedShift_root n _ (by simpa using scalarRotation_grid_pow j.val (n+1) (Nat.succ_pos n))
+    phase_weightedShift_root n _ (scalarRotation_grid_pow j.val (n+1) (Nat.succ_pos n))
       (scalarRotation_unitary _) u a hu
-  simp only [Nat.cast_add, Nat.cast_one] at h
   simp_rw [he] at h
   simpa only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
     Nat.cast_add, Nat.cast_one, add_sub_cancel_right] using h

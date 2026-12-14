@@ -77,7 +77,7 @@ theorem MarkedDiagram.coefficient_eq_one [Fintype D] [Fintype V]
       N.outer.length = n → N.value = Coprod.inl g → g = 1 from this _ M rfl he
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro N hn hv
     by_cases h : N.outer = []
     · apply (Coprod.inl_injective (N := FreeGroup (Fin m)))

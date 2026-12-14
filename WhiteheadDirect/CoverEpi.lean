@@ -143,9 +143,10 @@ theorem lift {x y : X} (γ : Path (f x) (f y)) :
 
 theorem onto (x : X) : Function.Surjective (FundamentalGroup.map f x) := by
   intro g
-  obtain ⟨γ⟩ := g
+  obtain ⟨⟨γ⟩⟩ := g
   obtain ⟨r,hr⟩ := h.lift γ
-  exact ⟨FundamentalGroup.fromPath (.mk r),Path.Homotopic.Quotient.eq.mpr hr⟩
+  exact ⟨FundamentalGroup.fromPath (.mk r),
+    congrArg FundamentalGroup.fromPath (Path.Homotopic.Quotient.eq.mpr hr)⟩
 
 end CoverEpi
 

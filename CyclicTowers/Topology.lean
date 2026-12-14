@@ -327,17 +327,21 @@ def projection (hp : IsCoveringMap p) (S : Set X) : C(↑(p ⁻¹' S), S) :=
 
 /-- The pullback cover induces an injective homomorphism on fundamental groups. -/
 theorem projection_injective (a : p ⁻¹' S) :
-    Function.Injective (FundamentalGroup.map (projection hp S) a) :=
-  (hp.restrictPreimage S).injective_path_homotopic_map a a
+    Function.Injective (FundamentalGroup.map (projection hp S) a) := by
+  intro u v h
+  have h' : FundamentalGroup.toPath u = FundamentalGroup.toPath v :=
+    (hp.restrictPreimage S).injective_path_homotopic_map a a (congrArg FundamentalGroup.toPath h)
+  exact congrArg FundamentalGroup.fromPath h'
 
 /-- Every loop in the subspace which is trivial in the ambient space lifts to a loop
 in the preimage. This implication does not require the covering space to be simply connected. -/
 theorem ker_le_projection_range (a : p ⁻¹' S) :
     (FundamentalGroup.map (incl S) (projection hp S a)).ker ≤
       (FundamentalGroup.map (projection hp S) a).range := by
-  rintro ⟨γ⟩ hγ
+  rintro ⟨⟨γ⟩⟩ hγ
   let δ : Path (p a.1) (p a.1) := γ.map (incl S).continuous
-  have hd : δ.Homotopic (Path.refl (p a.1)) := Path.Homotopic.Quotient.eq.mp hγ
+  have hd : δ.Homotopic (Path.refl (p a.1)) :=
+    Path.Homotopic.Quotient.eq.mp (congrArg FundamentalGroup.toPath (MonoidHom.mem_ker.mp hγ))
   let L := hp.liftPath δ a.1 δ.source
   have hL : p ∘ L = δ := hp.liftPath_lifts δ a.1 δ.source
   have h0 : L 0 = a.1 := hp.liftPath_zero δ a.1 δ.source
@@ -353,17 +357,19 @@ theorem ker_le_projection_range (a : p ⁻¹' S) :
   have hpath : up.map (projection hp S).continuous = γ := by
     ext t
     exact congr_fun hL t
-  exact ⟨FundamentalGroup.fromPath (.mk up), congrArg Path.Homotopic.Quotient.mk hpath⟩
+  exact ⟨FundamentalGroup.fromPath (.mk up),
+    congrArg (fun q => FundamentalGroup.fromPath (.mk q)) hpath⟩
 
 /-- A loop in the preimage dies under the ambient inclusion when the cover has
 simply connected total space. No connectedness assumption is made on the full preimage. -/
 theorem projection_range_le_ker [SimplyConnectedSpace E] (a : p ⁻¹' S) :
     (FundamentalGroup.map (projection hp S) a).range ≤
       (FundamentalGroup.map (incl S) (projection hp S a)).ker := by
-  rintro _ ⟨⟨γ⟩, rfl⟩
+  rintro _ ⟨⟨⟨γ⟩⟩, rfl⟩
   let δ : Path a.val a.val := γ.map (incl (p ⁻¹' S)).continuous
   have ht : δ.Homotopic (Path.refl a.val) := SimplyConnectedSpace.paths_homotopic ..
-  exact Path.Homotopic.Quotient.eq.mpr (ht.map ⟨p, hp.continuous⟩)
+  exact congrArg FundamentalGroup.fromPath
+    (Path.Homotopic.Quotient.eq.mpr (ht.map ⟨p, hp.continuous⟩))
 theorem projection_range_eq_ker [SimplyConnectedSpace E] (a : p ⁻¹' S) :
     (FundamentalGroup.map (projection hp S) a).range =
       (FundamentalGroup.map (incl S) (projection hp S a)).ker :=
@@ -410,7 +416,7 @@ end Groups
 nullhomotopy moves the basepoint. -/
 theorem fundamentalGroup_map_eq_one {F : C(Y, X)} (hF : F.Nullhomotopic) (y : Y)
     (g : FundamentalGroup Y y) : FundamentalGroup.map F y g = 1 := by
-  obtain ⟨γ⟩ := g
+  obtain ⟨⟨γ⟩⟩ := g
   let u := (genLoopEquivOfUnique (Fin 1) (x := y)).symm γ
   obtain ⟨H⟩ := post_nullhomotopic u GenLoop.const hF
   have hh : (γ.map F.continuous).Homotopic (Path.refl (F y)) := by
@@ -422,7 +428,7 @@ theorem fundamentalGroup_map_eq_one {F : C(Y, X)} (hF : F.Nullhomotopic) (y : Y)
               prop' := ?_ }⟩
     intro t z hz
     exact H.eq_fst t (show (fun _ => z) ∈ Cube.boundary (Fin 1) from ⟨0, hz⟩)
-  exact Path.Homotopic.Quotient.eq.mpr hh
+  exact congrArg FundamentalGroup.fromPath (Path.Homotopic.Quotient.eq.mpr hh)
 
 
 section Towers
@@ -549,7 +555,7 @@ theorem fundamentalGroup_mapOfEq_eq_one {F : C(Y, X)} (hF : F.Nullhomotopic)
     {y : Y} {x : X} (he : F y = x) (g : FundamentalGroup Y y) :
     FundamentalGroup.mapOfEq F he g = 1 := by
   subst x
-  obtain ⟨γ⟩ := g
+  obtain ⟨⟨γ⟩⟩ := g
   change FundamentalGroup.mapOfEq F rfl (FundamentalGroup.fromPath (.mk γ)) = 1
   rw [FundamentalGroup.mapOfEq_apply]
   exact fundamentalGroup_map_eq_one hF y (FundamentalGroup.fromPath (.mk γ))

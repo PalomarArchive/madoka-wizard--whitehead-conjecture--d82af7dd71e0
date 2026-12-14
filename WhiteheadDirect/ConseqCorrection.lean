@@ -134,7 +134,7 @@ theorem correction (m : Marking a r) (bij : Function.Bijective (boundary ℤ r))
   refine ⟨s,hs,fun j => Path.Homotopic.Quotient.eq.mp ?_⟩
   have he := DFunLike.congr_fun hh (r j)
   rw [MonoidHom.comp_apply,m.reads,cls,FundamentalGroup.mapOfEq_apply,hφ] at he
-  exact he.symm
+  exact congrArg FundamentalGroup.toPath he.symm
 
 def evalLoop {x : X} (p : Loops x) (t : I) := p (fun _ => t)
 
@@ -267,7 +267,8 @@ theorem Realized.contractible {A : Stage.{u}} (H : Realized A r)
     refine ⟨inferInstance, fun y γ => ?_⟩
     have hs : Subsingleton (FundamentalGroup A.carrier y) :=
       (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected x y).surjective.subsingleton
-    exact Path.Homotopic.Quotient.eq.mp (hs.elim (cls γ) (cls (Path.refl y)))
+    exact Path.Homotopic.Quotient.eq.mp
+      (congrArg FundamentalGroup.toPath (hs.elim (cls γ) (cls (Path.refl y))))
   letI : SimplyConnectedSpace Z := e.symm.simplyConnectedSpace
   letI : ContractibleSpace Z := m.contractible inferInstance bij
   exact e.contractibleSpace

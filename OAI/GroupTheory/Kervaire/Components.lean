@@ -200,7 +200,7 @@ lemma exists_minimal_edges (θ : Equiv.Perm D) :
       ∀ r : Setoid D, attachEdges r l = r ⊔ SameCycle.setoid θ := by
   generalize hn : θ.support.card = n
   induction n using Nat.strong_induction_on generalizing θ with
-  | h n ih =>
+  | ind n ih =>
     by_cases hθ : θ = 1
     · subst θ
       refine ⟨[],rfl,by simpa only [List.length_nil,zero_add] using numCycles_one,?_⟩

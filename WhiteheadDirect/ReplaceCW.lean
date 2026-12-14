@@ -50,7 +50,10 @@ private theorem target (B : Stage.{u}) [ContractibleSpace B.ambient]
           map_zero_left := fun z => (congrArg e ((H j).apply_zero z)).trans (rim j z).symm
           map_one_left := fun z => congrArg e ((H j).apply_one z) } }
   let good (j : F) := ∀ z, a.chart j z ∈ B.carrier
-  let V : Set P.Vertex := Sum.elim (fun k => k ∈ keep) (Sum.elim good (fun l => good l.1))
+  let V : Set P.Vertex := {v | match v with
+    | .inl k => k ∈ keep
+    | .inr (.inl j) => good j
+    | .inr (.inr l) => good l.1}
   obtain ⟨K',L',N,d,hd,image⟩ := P.shape.induced V
   have old (x : D.Space) : (e x).val ∈ range d.map ↔ ∀ k, x ∈ D.star k → k ∈ keep := by
     rw [low,image]

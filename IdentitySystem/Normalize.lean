@@ -105,8 +105,9 @@ theorem normalClosure_conj (w a : Fin m → Word G m) :
         Subgroup.normalClosure (Set.range r) := by
     apply Subgroup.normalClosure_le_normal
     rintro _ ⟨i, rfl⟩
-    exact Subgroup.Normal.conj_mem (inferInstance : (Subgroup.normalClosure (Set.range r)).Normal) (r i)
-      (Subgroup.subset_normalClosure ⟨i, rfl⟩) (t i)
+    have hi : r i ∈ Subgroup.normalClosure (Set.range r) :=
+      Subgroup.subset_normalClosure ⟨i, rfl⟩
+    exact Subgroup.Normal.conj_mem (r i) hi (t i)
   apply le_antisymm (le w a)
   have he : (fun i => (a i)⁻¹ * (a i * w i * (a i)⁻¹) * ((a i)⁻¹)⁻¹) = w := by
     funext i

@@ -280,11 +280,11 @@ theorem tendsto_phaseTriangle {x : ℝ} (hx : x < 1) :
 
 /-- Continuous lower approximations to phase on a unitary spectrum. -/
 def phaseApprox (U : Operator H) (hU : U ∈ unitary (Operator H)) (n : ℕ) :
-    C(spectrum ℂ U, ℝ) :=
-  ⟨fun z => phaseTriangle n (phase z), by
-    have hm : ∀ z : spectrum ℂ U, ‖(z : ℂ)‖ = 1 := fun z =>
-      CStarRing.norm_of_mem_unitary (spectrum_subset_unitary_of_mem_unitary hU z.property)
-    exact (continuous_clippedPhase n).comp (continuous_subtype_val.subtype_mk (fun z => mem_sphere_zero_iff_norm.mpr (hm z)))⟩
+    C(spectrum ℂ U, ℝ) := by
+  let j : spectrum ℂ U → Circle := fun z => ⟨z.val, mem_sphere_zero_iff_norm.mpr
+    (CStarRing.norm_of_mem_unitary (spectrum_subset_unitary_of_mem_unitary hU z.property))⟩
+  have hj : Continuous j := continuous_subtype_val.subtype_mk _
+  exact ⟨_, (continuous_clippedPhase n).comp hj⟩
 
 theorem phaseApprox_nonneg (U : Operator H) (hU : U ∈ unitary (Operator H))
     (n : ℕ) (z : spectrum ℂ U) : 0 ≤ phaseApprox U hU n z :=

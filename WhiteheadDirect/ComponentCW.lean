@@ -73,7 +73,7 @@ private theorem reach_vertex {n : ℕ} {i : OldCell X n} {x : X}
     (hx : x ∈ openCell n i) (hd : x ∈ D) :
     ∃ v : vertex X, JoinedIn (D : Set X) (point v).val x := by
   induction n using Nat.strong_induction_on generalizing x with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero =>
       rw [vertex_eq hx] at hd ⊢

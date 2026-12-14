@@ -18,22 +18,22 @@ open scoped TensorProduct
 namespace WhiteheadDirect
 
 abbrev RationalAbelianization (G : Type*) [Group G] :=
-  ℚ ⊗[ℤ] Additive (Abelianization G)
+  ℚ ⊗[ℤ] Additive (Group.Abelianization G)
 
 variable {G : Type*} [Group G]
 
 theorem character_zero_of_rational (h : Subsingleton (RationalAbelianization G))
     (χ : G →* Multiplicative ℚ) (g : G) : χ g = 1 := by
-  let f := (MonoidHom.toAdditiveLeft (Abelianization.lift χ)).toIntLinearMap
+  let f := (MonoidHom.toAdditiveLeft (Group.Abelianization.lift χ)).toIntLinearMap
   let d := TensorProduct.lift (((LinearMap.mul ℤ ℚ).comp f).flip)
-  have hz : d ((1 : ℚ) ⊗ₜ[ℤ] Additive.ofMul (Abelianization.of g)) = 0 := by
+  have hz : d ((1 : ℚ) ⊗ₜ[ℤ] Additive.ofMul (Group.Abelianization.of g)) = 0 := by
     exact (congrArg d (h.elim _ 0)).trans (map_zero d)
   unfold d at hz
   rw [TensorProduct.lift.tmul] at hz
-  change f (Additive.ofMul (Abelianization.of g)) * 1 = 0 at hz
+  change f (Additive.ofMul (Group.Abelianization.of g)) * 1 = 0 at hz
   rw [mul_one] at hz
-  change ((Abelianization.lift χ) (Abelianization.of g)).toAdd = 0 at hz
-  rw [Abelianization.lift_apply_of] at hz
+  change ((Group.Abelianization.lift χ) (Group.Abelianization.of g)).toAdd = 0 at hz
+  rw [Group.Abelianization.lift_apply_of] at hz
   exact Multiplicative.toAdd.injective hz
 
 theorem rational_of_characters (h : ∀ χ : G →* Multiplicative ℚ, ∀ g, χ g = 1) :
@@ -42,11 +42,11 @@ theorem rational_of_characters (h : ∀ χ : G →* Multiplicative ℚ, ∀ g, �
   letI : Nontrivial (RationalAbelianization G) := not_subsingleton_iff_nontrivial.mp ht
   obtain ⟨d,hd,_⟩ := Submodule.exists_le_ker_of_lt_top
     (⊥ : Submodule ℚ (RationalAbelianization G)) bot_lt_top
-  let i := TensorProduct.mk ℤ ℚ (Additive (Abelianization G)) 1
+  let i := TensorProduct.mk ℤ ℚ (Additive (Group.Abelianization G)) 1
   let f := d.toAddMonoidHom.comp i.toAddMonoidHom
-  let χ := (AddMonoidHom.toMultiplicativeRight f).comp Abelianization.of
-  have hz (y : Additive (Abelianization G)) : d ((1 : ℚ) ⊗ₜ[ℤ] y) = 0 := by
-    have hs : Function.Surjective (Abelianization.of : G →* Abelianization G) :=
+  let χ := (AddMonoidHom.toMultiplicativeRight f).comp Group.Abelianization.of
+  have hz (y : Additive (Group.Abelianization G)) : d ((1 : ℚ) ⊗ₜ[ℤ] y) = 0 := by
+    have hs : Function.Surjective (Group.Abelianization.of : G →* Group.Abelianization G) :=
       QuotientGroup.mk_surjective
     obtain ⟨a,rfl⟩ := Additive.ofMul.surjective y
     obtain ⟨g,rfl⟩ := hs a

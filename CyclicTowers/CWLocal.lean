@@ -38,7 +38,8 @@ theorem NullNeighborhoods.good [LocallyPathConnectedSpace X] (h : NullNeighborho
     (FundamentalGroup.fromPath (.mk r))
   rw [FundamentalGroup.mapOfEq_apply] at he
   open Path.Homotopic.Quotient in
-    have hh : (mk p).trans (mk q).symm = Path.Homotopic.Quotient.refl x := he
+    have hh : (mk p).trans (mk q).symm = Path.Homotopic.Quotient.refl x :=
+      congrArg FundamentalGroup.toPath he
     apply Path.Homotopic.Quotient.exact
     have hh' := congrArg (fun z => z.trans (mk q)) hh
     simpa only [trans_assoc,symm_trans,trans_refl,refl_trans] using hh'

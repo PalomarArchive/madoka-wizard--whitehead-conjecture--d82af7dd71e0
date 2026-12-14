@@ -93,7 +93,8 @@ private theorem total_unique (n : ℕ) (i : RelCWComplex.cell A.carrier n)
     {x y : Fin n → ℝ} (hx : x ∈ ball 0 1) (hy : y ∈ closedBall 0 1)
     (he : R.total n i x = R.total n i y) : x = y := by
   rw [R.total_eq _ _ (ball_subset_closedBall hx),R.total_eq _ _ hy] at he
-  exact congrArg Subtype.val (R.param_unique n i hx he)
+  have h := R.param_unique n i (z := ⟨x,ball_subset_closedBall hx⟩) (w := ⟨y,hy⟩) hx he
+  exact congrArg (fun z : Disk n => z.val) h
 
 def cellMap (n : ℕ) (i : RelCWComplex.cell A.carrier n) :
     PartialEquiv (Fin n → ℝ) R.space :=
@@ -135,8 +136,10 @@ private theorem pairwise :
   apply disjoint_left.mpr
   rintro _ ⟨x,hx,rfl⟩ ⟨y,hy,he⟩
   apply hn
-  exact R.index i j (z := ⟨x,ball_subset_closedBall hx⟩) (w := ⟨y,ball_subset_closedBall hy⟩)
-    hx hy (((R.cellMap_eq n i _).symm.trans he.symm).trans (R.cellMap_eq k j _))
+  let z : Disk n := ⟨x,ball_subset_closedBall hx⟩
+  let w : Disk k := ⟨y,ball_subset_closedBall hy⟩
+  apply R.index i j (z := z) (w := w) hx hy
+  exact (R.cellMap_eq n i z).symm.trans (he.symm.trans (R.cellMap_eq k j w))
 
 private theorem graph_cover (g : EdgeMap.graph A.carrier) :
     ∃ k, k < 2 ∧ ∃ j, ∃ w : Disk k, R.param k j w = R.incl g := by

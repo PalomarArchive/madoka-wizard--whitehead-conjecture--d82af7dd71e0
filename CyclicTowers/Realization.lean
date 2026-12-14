@@ -202,9 +202,9 @@ theorem range_onUniv {p : C(E,X)} {x : X} {e : E} (he : p e = x) :
     (FundamentalGroup.mapOfEq (onUniv p) (x := ⟨e,trivial⟩) (y := x) he).range =
     (FundamentalGroup.mapOfEq p he).range := by
   apply le_antisymm
-  · rintro _ ⟨⟨γ⟩,rfl⟩
+  · rintro _ ⟨⟨⟨γ⟩⟩,rfl⟩
     exact ⟨FundamentalGroup.fromPath (.mk (γ.map continuous_subtype_val)),rfl⟩
-  · rintro _ ⟨⟨γ⟩,rfl⟩
+  · rintro _ ⟨⟨⟨γ⟩⟩,rfl⟩
     exact ⟨FundamentalGroup.fromPath (.mk (γ.map (Homeomorph.Set.univ E).symm.continuous)),rfl⟩
 
 end Restrict

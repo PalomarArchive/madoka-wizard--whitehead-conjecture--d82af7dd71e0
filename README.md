@@ -27,8 +27,8 @@ lake exe cache get
 lake build
 ```
 
-The project uses [Lean 4.34.0-rc2](lean-toolchain) and
-[Mathlib at `85e3a25`](https://github.com/leanprover-community/mathlib4/tree/85e3a25e006c35636f0e53b0e9296caca2685bc0).
+The project uses [Lean 4.36.0](lean-toolchain) and
+[Mathlib at `fc4f59e`](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842).
 The default build includes an [axiom audit](WhiteheadDirect/Audit.lean)
 that permits only `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -59,9 +59,9 @@ of $\pi_1(S)$.
 
 | Mathematical object | Lean declaration | Source |
 | --- | --- | --- |
-| Dimension at most two | `DimLETwo` | [`Topology.lean`](CyclicTowers/Topology.lean#L432-L433) |
-| Vanishing of all higher homotopy groups | `Aspherical` | [`Topology.lean`](CyclicTowers/Topology.lean#L509-L510) |
-| Local indicability | `LocallyIndicable` | [`Topology.lean`](CyclicTowers/Topology.lean#L385-L386) |
+| Dimension at most two | `DimLETwo` | [`Topology.lean`](CyclicTowers/Topology.lean#L438-L439) |
+| Vanishing of all higher homotopy groups | `Aspherical` | [`Topology.lean`](CyclicTowers/Topology.lean#L515-L516) |
+| Local indicability | `LocallyIndicable` | [`Topology.lean`](CyclicTowers/Topology.lean#L391-L392) |
 | Rationalized abelianization | `RationalAbelianization` | [`Rational.lean`](WhiteheadDirect/Rational.lean#L20-L21) |
 
 The following example uses just the asphericity conclusion.

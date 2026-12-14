@@ -117,7 +117,7 @@ theorem NullMaps.univ {B : Stage.{u}} (h : NullMaps B) {X : Type u}
     rintro ⟨q,hq⟩
     apply hn
     refine ⟨q.comp (FundamentalGroup.map rev x),hq.comp ?_⟩
-    rintro ⟨p⟩
+    rintro ⟨⟨p⟩⟩
     exact ⟨FundamentalGroup.fromPath (.mk (p.map e.continuous)), by
       change FundamentalGroup.fromPath _ = FundamentalGroup.fromPath _
       congr 2⟩

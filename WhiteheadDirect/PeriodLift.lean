@@ -41,19 +41,19 @@ theorem displacement {u v : C(I,ℝ)} (h : ∀ t, proj (u t) = proj (v t)) :
 variable {x : Circle}
 
 def shift (e : Fiber x) (g : FundamentalGroup Circle x) : ℤ :=
-  (integral (show proj (cover.monodromy g e).val = proj e.val from
-    (show proj (cover.monodromy g e).val = x from (cover.monodromy g e).property).trans
+  (integral (show proj (cover.monodromy g.toPath e).val = proj e.val from
+    (show proj (cover.monodromy g.toPath e).val = x from (cover.monodromy g.toPath e).property).trans
       (show proj e.val = x from e.property).symm)).choose
 
 theorem shift_cast (e : Fiber x) (g : FundamentalGroup Circle x) :
-    (shift e g : ℝ) = (cover.monodromy g e).val - e.val :=
-  (integral (show proj (cover.monodromy g e).val = proj e.val from
-    (show proj (cover.monodromy g e).val = x from (cover.monodromy g e).property).trans
+    (shift e g : ℝ) = (cover.monodromy g.toPath e).val - e.val :=
+  (integral (show proj (cover.monodromy g.toPath e).val = proj e.val from
+    (show proj (cover.monodromy g.toPath e).val = x from (cover.monodromy g.toPath e).property).trans
       (show proj e.val = x from e.property).symm)).choose_spec
 
 theorem shift_eq (e e' : Fiber x) (g : FundamentalGroup Circle x) :
-    (cover.monodromy g e).val - e.val = (cover.monodromy g e').val - e'.val := by
-  obtain ⟨γ⟩ := g
+    (cover.monodromy g.toPath e).val - e.val = (cover.monodromy g.toPath e').val - e'.val := by
+  obtain ⟨⟨γ⟩⟩ := g
   have h (z : Fiber x) : γ 0 = proj z.val :=
     γ.source.trans (show proj z.val = x from z.property).symm
   let L (z : Fiber x) := cover.liftPath γ z.val (h z)
@@ -81,8 +81,8 @@ def winding (e : Fiber x) : FundamentalGroup Circle x →* Multiplicative ℤ wh
     change shift e (g*h) = shift e g + shift e h
     apply Int.cast_injective (α := ℝ)
     rw [Int.cast_add,shift_cast,shift_cast,shift_cast]
-    change (cover.monodromy (Path.Homotopic.Quotient.trans h g) e).val - _ = _
-    rw [cover.monodromy_trans_apply,shift_eq e (cover.monodromy h e) g]
+    change (cover.monodromy (Path.Homotopic.Quotient.trans h.toPath g.toPath) e).val - _ = _
+    rw [cover.monodromy_trans_apply,shift_eq e (cover.monodromy h.toPath e) g]
     ring
 
 theorem lift {X : Type*} [TopologicalSpace X] [ConnectedSpace X] [LocallyPathConnectedSpace X]
@@ -99,11 +99,11 @@ theorem lift {X : Type*} [TopologicalSpace X] [ConnectedSpace X] [LocallyPathCon
       rw [← hw]
       exact congrArg Multiplicative.toAdd
         (character_trivial hn ((winding e).comp (FundamentalGroup.map f x)) w)
-    have hlast : (cover.monodromy g e).val = t := by
+    have hlast : (cover.monodromy g.toPath e).val = t := by
       have hh := shift_cast e g
       rw [hz,Int.cast_zero] at hh
       exact sub_eq_zero.mp hh.symm
-    obtain ⟨γ⟩ := g
+    obtain ⟨⟨γ⟩⟩ := g
     have h0 := γ.source.trans ht.symm
     let L : Path t t :=
       ⟨cover.liftPath γ t h0,cover.liftPath_zero γ t h0,hlast⟩

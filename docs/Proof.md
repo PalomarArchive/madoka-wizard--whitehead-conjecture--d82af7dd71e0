@@ -2,8 +2,8 @@
 
 [`WhiteheadDirect.whitehead`](../WhiteheadDirect/Whitehead.lean#L40-L46)
 applies to a subcomplex $K$ of a Hausdorff aspherical CW complex $L$ of
-dimension at most two. It gives [asphericity](../CyclicTowers/Topology.lean#L509-L510)
-of $K$ and [local indicability](../CyclicTowers/Topology.lean#L385-L386) of
+dimension at most two. It gives [asphericity](../CyclicTowers/Topology.lean#L515-L516)
+of $K$ and [local indicability](../CyclicTowers/Topology.lean#L391-L392) of
 the kernel of $\pi_1(K,x) \to \pi_1(L,x)$ at every basepoint $x$.
 Both conclusions follow from one theorem about maps into subcomplexes of
 contractible spaces.
@@ -29,7 +29,7 @@ shows that this rules out a surjection onto $\mathbb{Z}$.
 ## Choosing a minimal map
 
 Suppose a map $A \to B$ is essential. A
-[relative simplicial replacement](../WhiteheadDirect/ReplaceCW.lean#L102)
+[relative simplicial replacement](../WhiteheadDirect/ReplaceCW.lean#L105)
 and a [finite nerve](../WhiteheadDirect/SimplicialNormal.lean#L42-L58)
 give a [marked polygonal map](../WhiteheadDirect/PolygonalComplete.lean#L13-L17).
 Compactness is used on the source, so $B$ may be infinite.
@@ -100,6 +100,6 @@ This contradiction [proves the map theorem](../WhiteheadDirect/PolygonalComplete
    the component of $x$ in $L$. Apply the two conclusions to the
    [preimage of $K$](../WhiteheadDirect/ConseqCore.lean#L75).
    Higher homotopy groups [descend along the covering](../WhiteheadDirect/Consequences.lean#L126-L136),
-   and the fundamental group upstairs [identifies with the inclusion kernel](../CyclicTowers/Topology.lean#L373-L377).
+   and the fundamental group upstairs [identifies with the inclusion kernel](../CyclicTowers/Topology.lean#L379-L383).
    [`DirectTheorem.whitehead_of_spaces`](../WhiteheadDirect/ConseqSpaces.lean#L148)
    combines the results point by point, allowing both $K$ and $L$ to be disconnected.

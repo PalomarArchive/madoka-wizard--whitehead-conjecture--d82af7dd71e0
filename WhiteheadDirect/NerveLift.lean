@@ -16,7 +16,7 @@ theorem CoverEpi.change (h : CoverEpi g V) (e : Z ≃ₜ Y) (p : C(X,Z))
     (eq : ∀ x, e (p x) = g x) (x : X) :
     Function.Surjective (FundamentalGroup.map p x) := by
   intro l
-  obtain ⟨γ⟩ := l
+  obtain ⟨⟨γ⟩⟩ := l
   let γ' := (γ.map e.continuous).cast (eq x).symm (eq x).symm
   obtain ⟨r,hr⟩ := h.lift γ'
   let a : C(Y,Z) := ⟨e.symm,e.symm.continuous⟩
@@ -28,7 +28,9 @@ theorem CoverEpi.change (h : CoverEpi g V) (e : Z ≃ₜ Y) (p : C(X,Z))
       r.map p.continuous := Path.ext (funext fun s => (he (r s)).symm)
   have last : (γ'.map a.continuous).cast (he x) (he x) = γ :=
     Path.ext (funext fun s => e.symm_apply_apply (γ s))
-  refine ⟨FundamentalGroup.fromPath (.mk r),Path.Homotopic.Quotient.eq.mpr ?_⟩
+  suffices h' : (r.map p.continuous).Homotopic γ from
+    ⟨FundamentalGroup.fromPath (.mk r),
+      congrArg FundamentalGroup.fromPath (Path.Homotopic.Quotient.eq.mpr h')⟩
   obtain ⟨H⟩ := hom
   have result := H.pathCast (he x) (he x)
   rw [back,last] at result

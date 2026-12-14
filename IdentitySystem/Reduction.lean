@@ -67,7 +67,7 @@ theorem mem (h : NonemptyProduct w x) :
     x ∈ Subgroup.normalClosure (Set.range w) := by
   let N := Subgroup.normalClosure (Set.range w)
   have hc {y : Word G m} (hy : y ∈ N) (a : Word G m) : a * y * a⁻¹ ∈ N :=
-    Subgroup.Normal.conj_mem (inferInstance : N.Normal) y hy a
+    Subgroup.Normal.conj_mem y hy a
   induction h with
   | pos i => exact Subgroup.subset_normalClosure ⟨i, rfl⟩
   | neg i => exact N.inv_mem (Subgroup.subset_normalClosure ⟨i, rfl⟩)

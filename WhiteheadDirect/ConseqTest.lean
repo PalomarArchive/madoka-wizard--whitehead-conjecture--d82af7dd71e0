@@ -48,7 +48,7 @@ theorem Marking.relator (m : Marking a r) (j : J) : m.generators (r j) = 1 := by
         exact m.sides j 0 t (.inl rfl)
       · rw [show u = 1 from h,(m.loop j).target]
         exact m.sides j 1 t (.inr (.inl rfl))
-  exact Path.Homotopic.Quotient.eq.mpr hh
+  exact congrArg FundamentalGroup.fromPath (Path.Homotopic.Quotient.eq.mpr hh)
 
 theorem Marking.kernel (m : Marking a r) :
     (PresentedGroup.mk (Set.range r)).ker ≤ m.generators.ker := by
@@ -105,7 +105,7 @@ theorem Marking.extend (m : Marking a r) (y : Y) (φ : Old r →* FundamentalGro
       unfold p
       rw [MonoidHom.comp_apply,
         PresentedGroup.one_of_mem (Set.mem_range_self j), map_one]
-    exact Path.Homotopic.Quotient.eq.mp (he.trans ho)
+    exact Path.Homotopic.Quotient.eq.mp (congrArg FundamentalGroup.toPath (he.trans ho))
   let H (j : J) := (fill j).some
   let d (j : J) : C(Disk 2,Y) := ⟨fun z => H j (Vt z,U z),
     (H j).continuous.comp (continuous_Vt.prodMk continuous_U)⟩

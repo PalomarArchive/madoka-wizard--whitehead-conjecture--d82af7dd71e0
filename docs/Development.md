@@ -10,9 +10,9 @@ lake exe cache get
 lake build
 ```
 
-[`lean-toolchain`](../lean-toolchain) selects Lean 4.34.0-rc2.
+[`lean-toolchain`](../lean-toolchain) selects Lean 4.36.0.
 [`lakefile.toml`](../lakefile.toml) pins
-[Mathlib at `85e3a25`](https://github.com/leanprover-community/mathlib4/commit/85e3a25e006c35636f0e53b0e9296caca2685bc0).
+[Mathlib at `fc4f59e`](https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842).
 [`lake-manifest.json`](../lake-manifest.json) records the transitive dependencies.
 
 ## Focused targets
