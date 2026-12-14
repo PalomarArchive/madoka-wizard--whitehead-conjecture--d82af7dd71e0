@@ -2,7 +2,7 @@
 Adapted from OpenAI, https://github.com/openai/math
 revision 0a7d702ba75db81ba09de7600adeefcd637588c1
   lean/OAI/AlgebraicTopology/CWComplex/Collar.lean
-Apache License 2.0, see LICENSE-OpenAI distributed with this project.
+Apache License 2.0, see LICENSE distributed with this project.
 Changes: port of the attachment, collar and open disk to 4.31.0-rc2.
 The chain-complex and circle portions and their imports have been removed.
 -/

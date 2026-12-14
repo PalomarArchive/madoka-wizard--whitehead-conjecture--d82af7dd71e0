@@ -61,5 +61,5 @@ License 2.0. The source files retain their attribution and adaptation notes.
 
 | Source | Examples in this repository | License |
 | --- | --- | --- |
-| [OpenAI Math](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1) | [Kervaire modules](../OAI/GroupTheory/Kervaire/), [lifted CW structures](../CyclicTowers/LiftedCW.lean), [disk extension](../CyclicTowers/DiskPort.lean) | [`LICENSE-OpenAI`](../LICENSE-OpenAI) |
-| [Tau Ceti](https://github.com/TauCetiProject/TauCeti/tree/22551463964c5558f34eb05c0bf847b3daa36760) | [Cyclic covers](../CyclicTowers/CyclicCover.lean), [pointed covers](../WhiteheadDirect/ConseqCover.lean) | [`LICENSE-TauCeti`](../LICENSE-TauCeti) |
+| [OpenAI Math](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1) | [Kervaire modules](../OAI/GroupTheory/Kervaire/), [lifted CW structures](../CyclicTowers/LiftedCW.lean), [disk extension](../CyclicTowers/DiskPort.lean) | [`LICENSE`](../LICENSE) |
+| [Tau Ceti](https://github.com/TauCetiProject/TauCeti/tree/22551463964c5558f34eb05c0bf847b3daa36760) | [Cyclic covers](../CyclicTowers/CyclicCover.lean), [pointed covers](../WhiteheadDirect/ConseqCover.lean) | [`LICENSE`](../LICENSE) |

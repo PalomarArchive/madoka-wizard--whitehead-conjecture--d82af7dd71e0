@@ -3,7 +3,7 @@ Adapted from OpenAI, https://github.com/openai/math
 revision 0a7d702ba75db81ba09de7600adeefcd637588c1
   lean/OAI/AlgebraicTopology/CWComplex/Cover.lean
   lean/OAI/AlgebraicTopology/CWComplex/CoverTopology.lean
-Apache License 2.0, see LICENSE-OpenAI distributed with this project.
+Apache License 2.0, see LICENSE distributed with this project.
 
 Modifications for this project: combined the characteristic disk and CW lifting
 arguments, reduced imports, adapted to Lean 4.31.0-rc2, used the contractible-domain

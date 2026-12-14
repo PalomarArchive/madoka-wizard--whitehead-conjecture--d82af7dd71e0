@@ -2,7 +2,7 @@
 The open-sheet argument adapts CyclicTowers.CyclicCover, itself based in part on
 Kim Morrison's construction of the universal cover in TauCeti.
 Copyright (c) 2026 Lean FRO, LLC. All rights reserved.
-Apache 2.0, see LICENSE-TauCeti.
+Apache 2.0, see LICENSE.
 Source: TauCetiProject/TauCeti, commit 22551463964c5558f34eb05c0bf847b3daa36760,
 TauCeti/AlgebraicTopology/UniversalCover/Covering.lean.
 Changes: use endpoint-dependent homotopy classes with the path-extension

@@ -1,7 +1,7 @@
 /-
 Adapted from OpenAI's openai-math, commit 0a7d702ba75db81ba09de7600adeefcd637588c1,
 lean/OAI/GroupTheory/FiniteType/DiskHEP.lean.
-Apache License 2.0. See LICENSE-OpenAI.
+Apache License 2.0. See LICENSE.
 Changes: isolated the disk extension, narrowed imports, changed namespace.
 -/
 module

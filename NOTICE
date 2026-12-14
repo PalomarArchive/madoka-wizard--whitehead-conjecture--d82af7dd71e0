@@ -1,0 +1,39 @@
+Whitehead asphericity formalization
+
+This repository includes material adapted from the following Apache-2.0
+projects. The source headers retain the original attribution and adaptation
+notes. The repository licence is in LICENSE.
+
+OpenAI Math
+https://github.com/openai/math
+Revision: 0a7d702ba75db81ba09de7600adeefcd637588c1
+
+Material includes the Kervaire modules under OAI/GroupTheory/Kervaire/ and
+adaptations in CyclicTowers. The original source paths identified in this
+repository's headers and development notes are:
+  lean/OAI/GroupTheory/Kervaire/
+  lean/OAI/GroupTheory/Kervaire/Model.lean
+  lean/OAI/GroupTheory/Kervaire/Reductions.lean
+  lean/OAI/GroupTheory/FiniteType/DiskHEP.lean
+  lean/OAI/GroupTheory/FiniteType/RelativeChains.lean
+  lean/OAI/AlgebraicTopology/CWComplex/Collar.lean
+  lean/OAI/AlgebraicTopology/CWComplex/Cover.lean
+  lean/OAI/AlgebraicTopology/CWComplex/CoverTopology.lean
+
+These are credited in docs/Development.md and in the headers of
+CyclicTowers/KervairePort.lean, DiskPort.lean, CWStage.lean, Collar.lean,
+and LiftedCW.lean. Further adaptation notes are retained in IdentitySystem.
+No additional copyright-holder statement is inferred here.
+
+Tau Ceti
+https://github.com/TauCetiProject/TauCeti
+Revision: 22551463964c5558f34eb05c0bf847b3daa36760
+Original path:
+  TauCeti/AlgebraicTopology/UniversalCover/Covering.lean
+
+Copyright (c) 2026 Lean FRO, LLC. All rights reserved.
+
+CyclicTowers/CyclicCover.lean adapts the local sheet construction by
+Kim Morrison. WhiteheadDirect/ConseqCover.lean adapts the pointed-cover
+open-sheet argument via CyclicTowers.CyclicCover. Both files retain their
+source attribution and adaptation notes.

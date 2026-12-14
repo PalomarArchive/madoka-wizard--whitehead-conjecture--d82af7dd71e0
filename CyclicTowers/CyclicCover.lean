@@ -1,7 +1,7 @@
 /-
 The local sheet proof in CharacterCover.covering adapts a construction by Kim Morrison.
 Copyright (c) 2026 Lean FRO, LLC. All rights reserved.
-Released under Apache 2.0, see LICENSE-TauCeti.
+Released under Apache 2.0, see LICENSE.
 Source: TauCetiProject/TauCeti, commit 22551463964c5558f34eb05c0bf847b3daa36760,
 TauCeti/AlgebraicTopology/UniversalCover/Covering.lean.
 Changes: direct integer fibers and a different topology from path weights.

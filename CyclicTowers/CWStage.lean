@@ -1,7 +1,7 @@
 /-
 Adapted from OpenAI's openai-math, commit 0a7d702ba75db81ba09de7600adeefcd637588c1,
 lean/OAI/GroupTheory/FiniteType/RelativeChains.lean.
-Apache License 2.0. See LICENSE-OpenAI.
+Apache License 2.0. See LICENSE.
 Changes: adapted CWExtension to relative CW structures, narrowed imports, changed namespace,
 replaced the quotient proof by compactness for finite stages.
 -/
