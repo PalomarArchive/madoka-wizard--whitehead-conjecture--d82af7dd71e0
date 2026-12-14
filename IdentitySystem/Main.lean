@@ -2,6 +2,7 @@ import IdentitySystem.Assembly
 import IdentitySystem.CyclePhase
 import IdentitySystem.MixerRelations
 import IdentitySystem.OperatorShift
+import IdentitySystem.Solution
 
 /-!
 # Group equations with identity exponent matrix
@@ -40,28 +41,16 @@ theorem identity_injective (w : Fin m → Word G m)
     Function.Injective (coefficientMap w) :=
   target_of_closed_boundary boundary_of_identity w hw
 
-/-- The statement of the original formalization plan, including the empty system. -/
+/-- The identity-matrix theorem, including the empty system. -/
 theorem identity_target (w : Fin m → Word G m) : target w :=
-  target_of_closed_boundary boundary_of_identity w
+  identity_injective w
 
 /-- All equations have a common solution in one overgroup, with the
 images of the free generators as the values of the variables. -/
 theorem identity_solvable (w : Fin m → Word G m)
     (hw : ∀ i j, exponent (w i) j = if i = j then 1 else 0) :
     ∃ (H : Type u) (_ : Group H) (ι : G →* H) (x : Fin m → H),
-      Function.Injective ι ∧ ∀ i, Monoid.Coprod.lift ι (FreeGroup.lift x) (w i) = 1 := by
-  let N := Subgroup.normalClosure (Set.range w)
-  let q := QuotientGroup.mk' N
-  let x (j : Fin m) := q (Monoid.Coprod.inr (FreeGroup.of j))
-  refine ⟨Word G m ⧸ N, inferInstance, coefficientMap w, x, identity_injective w hw, ?_⟩
-  have he : q = Monoid.Coprod.lift (coefficientMap w) (FreeGroup.lift x) := by
-    refine Monoid.Coprod.lift_unique rfl ?_
-    apply FreeGroup.ext_hom
-    intro j
-    rw [FreeGroup.lift_apply_of]
-    rfl
-  intro i
-  rw [← he]
-  exact (QuotientGroup.eq_one_iff _).mpr (Subgroup.subset_normalClosure ⟨i,rfl⟩)
+      Function.Injective ι ∧ ∀ i, Monoid.Coprod.lift ι (FreeGroup.lift x) (w i) = 1 :=
+  solution_of_injective w (identity_injective w hw)
 
 end IdentitySystem

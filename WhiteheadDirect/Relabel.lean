@@ -1,8 +1,6 @@
 import WhiteheadDirect.WordRoseData
 import WhiteheadDirect.PolygonGraph
 import WhiteheadDirect.OccurrenceList
-import WhiteheadDirect.ReattachMap
-import WhiteheadDirect.ReattachTarget
 import WhiteheadDirect.IntervalTarget
 
 /-!

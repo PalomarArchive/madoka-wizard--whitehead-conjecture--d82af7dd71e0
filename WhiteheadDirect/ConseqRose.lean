@@ -73,6 +73,10 @@ structure Bouquet (L : Type*) (x : X) where
   away : ∀ l t, edge l t = x → t = 0 ∨ t = 1
   disjoint : ∀ l k s t, edge l s ≠ x → edge l s = edge k t → l = k ∧ s = t
 
+theorem compact_graph {X : Type*} [TopologicalSpace X] {L : Type} [Finite L]
+    {x : X} (b : Bouquet L x) : CompactSpace X :=
+  b.quotient.surjective.compactSpace b.quotient.continuous
+
 theorem Bouquet.glue {x : X} (b : Bouquet L x) (y : Y) (p : L → Path y y) :
     ∃ f : C(X,Y), f x = y ∧ ∀ l t, f (b.edge l t) = p l t := by
   let u : C(Unit ⊕ (Σ _ : L, I),Y) :=

@@ -22,6 +22,10 @@ namespace CyclicTowers.Counting
 
 variable {D A V E J P : Type*}
 
+/-- On one edge, a chosen end is either the given end or its reverse. -/
+theorem end_cases (b c : Bool) : b = c ∨ (!b) = c := by
+  cases b <;> cases c <;> decide
+
 /-- A common order is used at every level and on every component. -/
 def IsBipolar (M : ℕ) (rank : D → ℕ) (comps : ℕ → Finset (Finset D))
     (Adj : ℕ → D → D → Prop) : Prop :=
@@ -37,35 +41,44 @@ def middle (rank : D → ℕ) (s : Finset D) : Finset D :=
     i ∈ middle rank s ↔ i ∈ s ∧ (∃ j ∈ s, rank j < rank i) ∧ (∃ k ∈ s, rank i < rank k) :=
   mem_filter
 
-theorem middle_card (rank : D → ℕ) (inj : Function.Injective rank)
-    (s : Finset D) (hs : 2 ≤ s.card) : (middle rank s).card + 2 = s.card := by
+/-- Two different ranks give at least two extreme elements. For an injective
+rank these are the only ones. This counts both directions and source darts. -/
+private theorem middle_estimate (rank : D → ℕ) {s : Finset D}
+    (varies : ∃ a ∈ s, ∃ b ∈ s, rank a ≠ rank b) :
+    (middle rank s).card + 2 ≤ s.card ∧
+      (Function.Injective rank → (middle rank s).card + 2 = s.card) := by
   classical
-  have hn : s.Nonempty := card_pos.mp (by omega)
+  obtain ⟨a,ha,b,hb,hab⟩ := varies
+  have hn : s.Nonempty := ⟨a,ha⟩
   obtain ⟨x, hx, hmin⟩ := s.exists_min_image rank hn
   obtain ⟨y, hy, hmax⟩ := s.exists_max_image rank hn
   have hxy : y ≠ x := by
-    intro he
+    intro h
     subst y
-    have hc : s ⊆ {x} := by
-      intro i hi
-      exact mem_singleton.mpr (inj (le_antisymm (hmax _ hi) (hmin _ hi)))
-    have := card_le_card hc
-    rw [card_singleton] at this
+    exact hab (le_antisymm ((hmax _ ha).trans (hmin _ hb)) ((hmax _ hb).trans (hmin _ ha)))
+  have count : ((s.erase x).erase y).card + 2 = s.card := by
+    have := card_erase_add_one hx
+    have := card_erase_add_one (mem_erase.mpr ⟨hxy, hy⟩)
     omega
-  have H : middle rank s = (s.erase x).erase y := by
-    ext i
-    simp only [mem_middle, mem_erase]
-    constructor
-    · rintro ⟨hi, ⟨a, ha, hl⟩, ⟨b, hb, hr⟩⟩
-      exact ⟨fun h => (h ▸ hr : rank y < rank b).not_ge (hmax _ hb),
-        fun h => (h ▸ hl : rank a < rank x).not_ge (hmin _ ha), hi⟩
-    · rintro ⟨hiy, hix, hi⟩
-      exact ⟨hi, ⟨x,hx,lt_of_le_of_ne (hmin i hi) (fun h => hix (inj h.symm))⟩,
-        ⟨y,hy,lt_of_le_of_ne (hmax i hi) (fun h => hiy (inj h))⟩⟩
-  rw [H]
-  have := card_erase_add_one hx
-  have := card_erase_add_one (mem_erase.mpr ⟨hxy, hy⟩)
-  omega
+  have sub : middle rank s ⊆ (s.erase x).erase y := by
+    intro i hi
+    obtain ⟨hi, ⟨j,hj,hl⟩, ⟨k,hk,hr⟩⟩ := mem_middle.mp hi
+    simp only [mem_erase]
+    exact ⟨fun h => (h ▸ hr : rank y < rank k).not_ge (hmax _ hk),
+      fun h => (h ▸ hl : rank j < rank x).not_ge (hmin _ hj), hi⟩
+  refine ⟨(Nat.add_le_add_right (card_le_card sub) 2).trans_eq count, fun inj => ?_⟩
+  have rev : (s.erase x).erase y ⊆ middle rank s := by
+    intro i hi
+    simp only [mem_erase] at hi
+    obtain ⟨hiy,hix,hi⟩ := hi
+    exact mem_middle.mpr ⟨hi, ⟨x,hx,lt_of_le_of_ne (hmin i hi) (fun h => hix (inj h.symm))⟩,
+      ⟨y,hy,lt_of_le_of_ne (hmax i hi) (fun h => hiy (inj h))⟩⟩
+  rwa [Subset.antisymm sub rev]
+
+theorem middle_card (rank : D → ℕ) (inj : Function.Injective rank)
+    (s : Finset D) (hs : 2 ≤ s.card) : (middle rank s).card + 2 = s.card := by
+  obtain ⟨a,ha,b,hb,hab⟩ := one_lt_card.mp hs
+  exact (middle_estimate rank ⟨a,ha,b,hb,fun h => hab (inj h)⟩).2 inj
 
 /-- Count a finite incidence relation along either coordinate. -/
 theorem incidence_sum {X Y : Type*} [Fintype Y] [DecidableEq Y]
@@ -192,12 +205,10 @@ theorem component_card {C : Finset D} (h : ∀ i ∈ C, X.opp i ∈ C) :
     · obtain ⟨a,b⟩ := z
       intro hz
       obtain ⟨i,hi,rfl⟩ := mem_image.mp (mem_product.mp hz).1
-      by_cases hb : (X.direction i).2 = b
+      rcases end_cases (X.direction i).2 b with hb|hb
       · exact mem_image.mpr ⟨i,hi, Prod.ext rfl hb⟩
-      · have hb' : (!(X.direction i).2) = b := by
-          cases he : (X.direction i).2 <;> cases b <;> simp_all
-        refine mem_image.mpr ⟨X.opp i, h _ hi, ?_⟩
-        rw [opp, Equiv.apply_symm_apply, hb']
+      · refine mem_image.mpr ⟨X.opp i, h _ hi, ?_⟩
+        rw [opp, Equiv.apply_symm_apply, hb]
   have := congrArg Finset.card he
   rw [card_image_of_injective C X.direction.injective, card_product, card_univ,
     Fintype.card_bool, Nat.mul_comm] at this
@@ -307,14 +318,10 @@ def marked (rank : D → ℕ) : Finset (E × Bool) :=
 theorem marked_with_label (rank : D → ℕ) (i : D) :
     (X.marked rank).filter (fun e => X.label e = i) = X.mixed i (X.early rank i) := by
   ext e
-  constructor
-  · intro h
-    obtain ⟨he,hi⟩ := mem_filter.mp h
-    have := (mem_filter.mp he).2
-    rwa [hi] at this
-  · intro h
-    have hi := (mem_filter.mp h).2.1
-    exact mem_filter.mpr ⟨mem_filter.mpr ⟨mem_univ _,by rwa [hi]⟩,hi⟩
+  rw [mem_filter, marked, mem_filter, and_iff_right (mem_univ _)]
+  by_cases h : X.label e = i
+  · rw [h, and_iff_left rfl]
+  · simp [mixed, h]
 
 /-- At a marked dart, one partner has an earlier label and one a later label.
 Looplessness of the turn graph rules out ties. -/
@@ -344,30 +351,19 @@ private theorem two_unmarked (T : X.Turns) (rank : D → ℕ) (inj : Function.In
   let S := (X.usedEdges ×ˢ (univ : Finset Bool)).filter fun e => X.vertex e = v
   have mem (e : E × Bool) : e ∈ S ↔ X.Uses e.1 ∧ X.vertex e = v := by simp [S]
   obtain ⟨e,he,hv⟩ := mem_image.mp hv
-  have ne : S.Nonempty := ⟨e,mem_filter.mpr ⟨he,hv⟩⟩
   let r (a : E × Bool) := rank (X.label a)
-  obtain ⟨x,hx,hmin⟩ := S.exists_min_image r ne
-  obtain ⟨y,hy,hmax⟩ := S.exists_max_image r ne
-  have hyx : y ≠ x := by
-    intro h
-    subst y
-    obtain ⟨i,p,hp,hx'⟩ := T.used x ((mem x).mp hx).1
-    obtain ⟨hi,f,hf,vf,lf⟩ := T.realized i p hp x hx'
-    have hfs := (mem f).mpr ⟨hf,vf.trans ((mem x).mp hx).2⟩
-    exact T.reduced _ _ hp (lf.symm.trans ((inj (le_antisymm (hmax f hfs) (hmin f hfs))).trans hi))
-  have sub : (X.marked rank).filter (fun a => X.vertex a = v) ⊆ (S.erase x).erase y := by
-    intro a ha
-    obtain ⟨ha,va⟩ := mem_filter.mp ha
-    obtain ⟨ua,⟨f,hf,vf,lt⟩,⟨g,hg,vg,gt⟩⟩ := X.partners T rank inj ha
-    have lower : r x < r a := lt_of_le_of_lt (hmin f ((mem f).mpr ⟨hf,vf.trans va⟩)) lt
-    have upper : r a < r y := lt_of_lt_of_le gt (hmax g ((mem g).mpr ⟨hg,vg.trans va⟩))
-    exact mem_erase.mpr ⟨fun h => upper.ne (congrArg r h),
-      mem_erase.mpr ⟨fun h => lower.ne (congrArg r h.symm),(mem a).mpr ⟨ua,va⟩⟩⟩
-  change _ ≤ S.card
-  have := card_le_card sub
-  have := card_erase_add_one hx
-  have := card_erase_add_one (mem_erase.mpr ⟨hyx,hy⟩)
-  omega
+  have varies : ∃ a ∈ S, ∃ b ∈ S, r a ≠ r b := by
+    have hes : e ∈ S := mem_filter.mpr ⟨he,hv⟩
+    obtain ⟨i,p,hp,he'⟩ := T.used e ((mem e).mp hes).1
+    obtain ⟨hi,f,hf,vf,lf⟩ := T.realized i p hp e he'
+    exact ⟨f,(mem f).mpr ⟨hf,vf.trans hv⟩,e,hes,
+      fun h => T.reduced _ _ hp (lf.symm.trans ((inj h).trans hi))⟩
+  refine le_trans (Nat.add_le_add_right (card_le_card ?_) 2) (middle_estimate r varies).1
+  intro a ha
+  obtain ⟨ha,va⟩ := mem_filter.mp ha
+  obtain ⟨ua,⟨f,hf,vf,lt⟩,⟨g,hg,vg,gt⟩⟩ := X.partners T rank inj ha
+  exact mem_middle.mpr ⟨(mem a).mpr ⟨ua,va⟩,
+    ⟨f,(mem f).mpr ⟨hf,vf.trans va⟩,lt⟩,⟨g,(mem g).mpr ⟨hg,vg.trans va⟩,gt⟩⟩
 
 theorem count_marked (T : X.Turns) (rank : D → ℕ) (inj : Function.Injective rank) :
     (X.marked rank).card + 2 * X.usedVertices.card ≤ 2 * X.usedEdges.card := by

@@ -11,6 +11,9 @@ noncomputable section
 namespace WhiteheadDirect
 universe u
 
+def Plan.letter {L : Type} (a : L × Bool) : FreeGroup L :=
+  if a.2 then FreeGroup.of a.1 else (FreeGroup.of a.1)⁻¹
+
 structure WordRose (J L : Type) (w : J → List (L × Bool)) where
   stage : Stage.{u}
   finite : CWComplex.Finite stage.carrier

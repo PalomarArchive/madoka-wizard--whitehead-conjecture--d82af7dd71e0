@@ -88,16 +88,6 @@ theorem baseNew_matching : Set.InjOn (m.baseVertex H) {z | z.1 ∈ (m.baseNew i 
   subst e f
   exact Prod.ext rfl (Finite.injective_iff_surjective.mpr (m.pivot_ends i H hi ho) h)
 
-@[simp] theorem baseOld_mem_inl (l : Fin m.letters) :
-    Sum.inl l ∉ (m.baseOld H).R := by
-  change Sum.inl l ≠ (Sum.inr () : Fin m.letters ⊕ Unit)
-  simp
-
-@[simp] theorem baseOld_mem_inr (j : Unit) : Sum.inr j ∈ (m.baseOld H).R := rfl
-
-@[simp] theorem baseOld_edge (l : Fin m.letters) (h : Sum.inl l ∉ (m.baseOld H).R) :
-    (m.baseOld H).edge ⟨.inl l,h⟩ = l := rfl
-
 @[simp] theorem baseNew_mem_inl (l : Fin m.letters) :
     Sum.inl l ∈ (m.baseNew i H hi ho).R ↔ l = m.X.letter i :=
   ⟨fun h => Sum.inl.inj h,fun h => congrArg Sum.inl h⟩
@@ -106,12 +96,5 @@ theorem baseNew_matching : Set.InjOn (m.baseVertex H) {z | z.1 ∈ (m.baseNew i 
     Sum.inr j ∉ (m.baseNew i H hi ho).R := by
   change Sum.inr j ≠ (Sum.inl (m.X.letter i) : Fin m.letters ⊕ Unit)
   simp
-
-@[simp] theorem baseNew_edge_inl (l : Fin m.letters)
-    (h : Sum.inl l ∉ (m.baseNew i H hi ho).R) :
-    (m.baseNew i H hi ho).edge ⟨.inl l,h⟩ = l := rfl
-
-@[simp] theorem baseNew_edge_inr (j : Unit) (h : Sum.inr j ∉ (m.baseNew i H hi ho).R) :
-    (m.baseNew i H hi ho).edge ⟨.inr j,h⟩ = m.X.letter i := rfl
 
 end WhiteheadDirect.Model

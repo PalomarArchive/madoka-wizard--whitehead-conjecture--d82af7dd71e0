@@ -1,12 +1,11 @@
-import WhiteheadDirect.WordRoseSpace
-import WhiteheadDirect.RoseGraph
+import WhiteheadDirect.WordRoseLoop
+import WhiteheadDirect.GraphSpaceAttach
 
 /-!
-# A finite presentation complex with exact signed edge intervals
+# Realizing words on a one-vertex graph
 
-The marked quotient determines a finite CW structure whose cells are
-the bouquet point, the letters and the prescribed faces. All charts
-retain their original square coordinates on passing to the stage.
+The usual graph attachment supplies all the cells. Its identification
+of the lower skeleton preserves the parametrization of each edge.
 -/
 
 open Set Topology CyclicTowers.Topology
@@ -15,35 +14,42 @@ noncomputable section
 namespace WhiteheadDirect
 universe u
 
-namespace WordRose.Presentation
-open Rose.Charts
+private def GraphSpace.bouquet {L : Type} [Finite L]
+    (G : GraphSpace.{u} Unit L (fun _ => ()))
+    {X : Type u} [TopologicalSpace X] [T2Space X] (h : G.space ≃ₜ X) :
+    Rose.Bouquet L (h (G.point ())) where
+  edge l := ⟨⟨h ∘ G.path l,h.continuous.comp (G.path l).continuous⟩,
+    congrArg h (G.zero l),congrArg h (G.one l)⟩
+  quotient := by
+    refine IsQuotientMap.of_surjective_continuous ?_
+      (continuous_sum_dom.mpr ⟨continuous_const,continuous_sigma fun l =>
+        h.continuous.comp (G.path l).continuous⟩)
+    intro x
+    obtain ⟨y,rfl⟩ := h.surjective x
+    rcases G.cover y with ⟨⟨⟩,rfl⟩|⟨l,t,rfl⟩
+    · exact ⟨.inl (),rfl⟩
+    · exact ⟨.inr ⟨l,t⟩,rfl⟩
+  away l t e := G.away l t () (h.injective e)
+  disjoint l k s t ne e := G.disj l k s t
+    (by rintro rfl; exact ne (congrArg h (G.zero l)))
+    (by rintro rfl; exact ne (congrArg h (G.one l))) (h.injective e)
 
-variable {J L : Type} [Finite J] [Finite L]
-  {X : Type u} [TopologicalSpace X] [T2Space X]
-  {w : J → List (L × Bool)} (A : WordRose.Presentation X w)
-
-def stage : Stage.{u} where
-  ambient := X
-  carrier := univ
-  cw := cw A.marking
-  dim := no_cells (J := J) (L := L)
-
-theorem finite : CWComplex.Finite A.stage.carrier := A.marking.finiteCW
-
-end WordRose.Presentation
-
-open Reattachment WordRose in
+open WordRose in
 theorem wordRose {J L : Type} [Finite J] [Finite L] (w : J → List (L × Bool))
     (ne : ∀ j, w j ≠ []) : Nonempty (WordRose.{u} J L w) := by
-  obtain ⟨B,x,_,⟨b⟩⟩ := Rose.graph L
-  letI := Rose.compact_graph b
-  obtain ⟨p,hp⟩ := paths b w ne
-  let R := Gluing.realize (rim p)
-  let e : R.space ≃ₜ ULift.{u} R.space := Homeomorph.ulift.symm
-  let A := realizeWords b w ne hp R e
-  let h : R.space ≃ₜ A.stage.carrier := e.trans (Homeomorph.Set.univ _).symm
-  let C := realizeWords b w ne hp R h
-  exact ⟨⟨A.stage,A.finite,C.disks,C.marking.pt,C.marking.b,
-    C.marking.loop,C.marking.bottom,C.marking.sides,C.interval⟩⟩
+  obtain ⟨G⟩ := graphSpace.{u} (fun _ : L × Bool => ())
+  obtain ⟨p,hp⟩ := paths (G.bouquet (Homeomorph.refl _)) w ne
+  obtain ⟨A⟩ := G.attachDisks (rim p)
+  let q (j : J) := (p j).map A.base.continuous
+  refine ⟨⟨A.stage,A.finite,A.disks,_,G.bouquet A.base,q,?_,?_,?_⟩⟩
+  · intro j s
+    let z : Period.S := ⟨_,rimSlide_mem s 0 (.inr (.inr (.inr rfl)))⟩
+    exact congrArg Subtype.val ((A.attach j z).trans
+      (congrArg A.base (newRim_bottom (strip p) (closed p) j s z rfl)))
+  · intro j s r side
+    let z : Period.S := ⟨_,rimSlide_mem s r (side.imp_right fun h => h.imp_right Or.inl)⟩
+    exact congrArg Subtype.val ((A.attach j z).trans (congrArg A.base
+      ((newRim_sides (strip p) (closed p) j s r z rfl side).trans (p j).source)))
+  · exact fun j l u v hw t s ht => congrArg A.base (hp j l u v hw t s ht)
 
 end WhiteheadDirect

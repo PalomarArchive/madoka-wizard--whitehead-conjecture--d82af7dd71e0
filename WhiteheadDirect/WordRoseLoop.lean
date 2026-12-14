@@ -14,7 +14,9 @@ class and gives a continuous map on the full boundary square.
 open Set Topology
 open scoped unitInterval
 noncomputable section
-namespace WhiteheadDirect.WordRose
+namespace WhiteheadDirect
+
+namespace WordRose
 open Rose
 
 variable {J L : Type} {G : Type*} [TopologicalSpace G] {x : G}
@@ -54,14 +56,11 @@ theorem paths (ne : ∀ j, w j ≠ []) : ∃ p, spells b w p := by
     (continuous_const.prodMk continuous_id)⟩,first j,last j⟩
   exact ⟨p,fun j a u v hw t s ht => (val j u a v hw 0 s t ht).trans (directed_apply b a t)⟩
 
-def factors (a : L × Bool) : FreeGroup L :=
-  if a.2 then FreeGroup.of a.1 else (FreeGroup.of a.1)⁻¹
-
-def relator (j : J) : FreeGroup L := ((w j).map factors).prod
+def relator (j : J) : FreeGroup L := ((w j).map Plan.letter).prod
 
 private theorem factor_class (a : L × Bool) :
-    FreeGroup.lift (fun l => cls (b.edge l)) (factors a) = cls (directed b a) := by
-  unfold factors directed
+    FreeGroup.lift (fun l => cls (b.edge l)) (Plan.letter a) = cls (directed b a) := by
+  unfold Plan.letter directed
   split
   · exact FreeGroup.lift_apply_of
   · rw [map_inv,FreeGroup.lift_apply_of]
@@ -83,4 +82,5 @@ theorem closed (j : J) (t : I) : strip p j (t,1) = strip p j (t,0) :=
 
 def rim (j : J) : C(Period.S,G) := newRim (strip p) (closed p) j
 
-end WhiteheadDirect.WordRose
+end WordRose
+end WhiteheadDirect

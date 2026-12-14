@@ -1,7 +1,5 @@
 import WhiteheadDirect.PolygonGraph
 import WhiteheadDirect.OccurrenceList
-import WhiteheadDirect.ReattachMap
-import WhiteheadDirect.ReattachTarget
 
 /-!
 # Relabelling the edges of a polygonal graph

@@ -34,7 +34,7 @@ theorem maps_edge (a : m.End) :
     letI := Rose.Charts.cw P.tgt.marking
     MapsTo m.f (RelCWComplex.openCell (C := (univ : Set m.src.carrier)) 1 (P.src.edge a.1))
       (RelCWComplex.openCell (C := (univ : Set m.tgt.carrier)) 1
-        (Rose.Charts.Cell.edge (m.X.letter (m.X.label a)))) := by
+        (GraphSpace.Charts.Cell.edge (m.X.letter (m.X.label a)))) := by
   letI := m.src.internal
   letI := Rose.Charts.cw P.tgt.marking
   intro x hx
@@ -66,7 +66,7 @@ theorem maps_face (j : Σ j : Fin m.faces, Fin (m.X.k j)) :
     letI := Rose.Charts.cw P.tgt.marking
     MapsTo m.f (RelCWComplex.openCell (C := (univ : Set m.src.carrier)) 2 (P.face j))
       (RelCWComplex.openCell (C := (univ : Set m.tgt.carrier)) 2
-        (Rose.Charts.Cell.face j.1)) := by
+        (GraphSpace.Charts.Cell.face j.1)) := by
   letI := m.src.internal
   letI := Rose.Charts.cw P.tgt.marking
   rintro _ ⟨z,hz,rfl⟩

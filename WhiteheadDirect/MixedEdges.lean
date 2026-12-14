@@ -23,11 +23,10 @@ variable (consistent : ∀ (e : E) (b : Bool), X.label (e,!b) = X.opp (X.label (
 include consistent in
 theorem label_end_unique {e : E} {b c : Bool} (he : X.label (e,b) = X.label (e,c)) :
     b = c := by
-  by_contra hn
-  have hb : b = !c := by
-    cases b <;> cases c <;> first | rfl | exact False.elim (hn rfl)
-  rw [hb,consistent] at he
-  exact opposite_ne X _ he
+  rcases end_cases c b with h|h
+  · exact h.symm
+  · rw [← h,consistent] at he
+    exact (opposite_ne X _ he).elim
 
 variable [DecidableEq D]
 

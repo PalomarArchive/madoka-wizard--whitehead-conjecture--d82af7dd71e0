@@ -1,0 +1,770 @@
+\documentclass{amsart}
+\usepackage{amssymb}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{maincorollary}[maintheorem]{Corollary}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+
+\begin{document}
+
+\title{On the Whitehead asphericity conjecture}
+\author[L.~Bartholdi]{Laurent Bartholdi}
+\address[Laurent Bartholdi]{Institut Camille Jordan, Universit\'e de Lyon~1\newline
+  \textnormal{and} Section de Math\'ematiques, Universit\'e de Gen\`eve}
+\email{\href{mailto:laurent.bartholdi@gmail.com}{laurent.bartholdi@gmail.com}}
+
+\author[V.~Ionin]{Vasily Ionin}
+\address[Vasily Ionin]{Saint Petersburg Department of Steklov Mathematical
+  Institute,\newline 27 Fontanka, St.~Petersburg, 191023, Russia}
+\email{\href{mailto:ionin.code@gmail.com}{ionin.code@gmail.com}}
+
+\author[A.~Kuzminskiy]{Artem Kuzminskiy}
+\author[R.~Mikhailov]{Roman Mikhailov}
+\address[Artem Kuzminskiy and Roman Mikhailov]{Saint Petersburg State
+  University,\newline 7--9 Universitetskaya Embankment, St.~Petersburg, 199034, Russia}
+\email[Artem Kuzminskiy]{\href{mailto:artem.kuzminskiy@yandex.ru}{artem.kuzminskiy@yandex.ru}}
+
+\date{December 14, 2026}
+
+\begin{abstract}
+  We prove that every map from a finite connected two-complex with
+  vanishing first rational homology to a subcomplex of a contractible
+  two-complex is nullhomotopic. Consequently, subcomplexes of aspherical
+  two-complexes are aspherical, which proves the Whitehead
+  asphericity conjecture.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A connected CW complex is \emph{aspherical} if its universal cover is
+contractible; in dimension two, this means that its second homotopy
+group vanishes. Studying how complexes are built by cell attachment led Whitehead to ask in 1941: ``Is any
+subcomplex of an aspherical, two-dimensional complex itself
+aspherical?''~\cite{Wh41} The assertion that the answer is positive is
+known as the \emph{Whitehead asphericity conjecture}.
+
+The conjecture is closely tied to knot theory. The complement of a knot in
+the $3$-sphere, and more generally of a ribbon disc in the $4$-ball, has
+the homotopy type of a two-dimensional complex that becomes contractible
+when a single cell is attached to it~\cite{Ho85}. Knot complements are
+aspherical by a theorem of Papakyriakopoulos~\cite{Pa}, but for ribbon
+disc complements this had remained open. The conjecture
+was proved, under assumptions on the fundamental group of the
+subcomplex, by Cockcroft~\cite{Co}, Adams~\cite{Ad} and
+Howie~\cite{Ho82}. The latter settled the case in which that group is
+\emph{locally indicable}: each of its nontrivial finitely generated
+subgroups has a quotient isomorphic to $\Z$. We refer to the
+survey~\cite{Bo} of Bogley for a detailed account.
+
+Throughout, \emph{complexes} are CW complexes of dimension at most two;
+their cells are called \emph{vertices}, \emph{edges} and \emph{faces}.
+Homology has rational coefficients unless indicated otherwise. We prove
+the conjecture, in the following stronger form.
+
+\begin{maintheorem}\label{thm:main}
+  Let $X$ be a finite connected complex with $H_1(X)=0$. Then every map
+  from $X$ to a subcomplex of a contractible complex is nullhomotopic.
+\end{maintheorem}
+
+
+
+\begin{maincorollary}\label{cor:S}
+  Every connected subcomplex of a contractible complex is aspherical,
+  and its fundamental group is locally indicable.
+\end{maincorollary}
+
+\begin{maincorollary}\label{cor:whitehead}
+  Let $K$ be a connected subcomplex of an aspherical complex $L$. Then
+  $K$ is aspherical, and the kernel of the natural map
+  $\pi_1(K)\to\pi_1(L)$ is locally indicable.
+\end{maincorollary}
+
+The first assertion of Corollary~\ref{cor:whitehead} is the
+Whitehead asphericity conjecture. Corollary~\ref{cor:S} shows that
+ribbon disc complements are aspherical, and that the hypothesis of
+Howie's theorem is always satisfied. By a theorem of Bestvina and
+Brady~\cite[Theorem~8.7]{BB}, the Whitehead asphericity conjecture
+implies that the Eilenberg--Ganea conjecture fails: some group of
+cohomological dimension two has no two-dimensional classifying space.
+This failure was already known: a counterexample, which is one of the
+groups introduced by Bestvina and Brady, is given in the
+preprint~\cite{OAIa}. On
+the second assertion of Corollary~\ref{cor:whitehead}, see the
+discussion following Question~3.10 in the article~\cite{Iv} of Ivanov.
+
+Consider a chain $K_0\subsetneq K_1\subsetneq\cdots$ of connected
+complexes in which every inclusion induces the zero map on second
+homotopy groups. If the chain is infinite, then its union is aspherical,
+and therefore so is $K_0$, by Corollary~\ref{cor:whitehead}. Finite
+chains behave differently: a connected complex is the first term of such
+chains of every finite length if and only if it has a connected acyclic
+regular cover~\cite{BM}, and some finite complexes that are not
+aspherical have such a cover. Finally, the analogous question for Lie
+algebras has a negative answer: over every field, there are aspherical
+presentations of Lie algebras with subpresentations that are not
+aspherical~\cite{Mi}.
+
+The proof of Theorem~\ref{thm:main} uses only three properties of the
+class of subcomplexes of contractible complexes, stated in
+Lemma~\ref{lem:S}: this class is closed under passing to subcomplexes and under homotopy equivalence, and its finite connected
+members with positive Euler characteristic are contractible. Group theory
+enters through the third property only: it follows from the solvability
+of nonsingular systems of equations over arbitrary groups, which was
+conjectured by Howie~\cite{Ho81} and recently established in the
+preprint~\cite{OAIb}. The rest of the argument is elementary. We bring a
+hypothetical map that is not nullhomotopic into a combinatorial form
+$X\to Y$ in which $Y$ has a single vertex, and choose one that is minimal
+in a suitable sense. Minimality restricts the link of the vertex of $Y$,
+by Whitehead's cut-vertex argument~\cite{Wh36} and by a splitting of
+edges. A count of the ends of the edges of $X$ then shows that the
+union $P$ of the closed faces of $X$ satisfies $\chi(P)\le 0$, whereas
+$H_1(X)=0$ forces $\chi(P)>0$.
+
+\subsection*{Formal verification}
+The main theorem has been formally verified in Lean~4 \cite{BIKM}.
+The formalization contains no \texttt{sorry} placeholders or
+\texttt{axiom} declarations.
+
+\subsection*{Acknowledgements}
+We thank Artem Semidetnov for useful discussions.
+
+\subsection*{AI use statement}
+ChatGPT~6.3 Astra was used to assist with the proof of the main results
+and the preparation of an initial draft of the manuscript.
+
+\section{Subcomplexes of contractible complexes}
+
+We denote by $\cS$ the class of all subcomplexes of contractible
+complexes; they need be neither finite nor connected.
+
+We shall repeatedly use the following standard fact, which we call the
+\emph{gluing lemma}; see~\cite[\S7.5]{Br}. Let $A$ be a subcomplex of a
+complex $L$, and let $g\colon A\to B$ be a cellular map to a complex $B$.
+Write $L\cup_g B$ for the complex obtained from the disjoint union of $L$
+and $B$ by identifying each point $a$ of $A$ with $g(a)$; it contains $B$
+as a subcomplex. If $g$ is a homotopy equivalence, then so is the natural
+map $L\to L\cup_g B$. For $B$ a point, this says that collapsing a
+contractible subcomplex is a homotopy equivalence.
+
+\begin{lemma}\label{lem:S}
+  \begin{enumerate}
+  \item[(a)] Every subcomplex of a complex in $\cS$ is in $\cS$.
+  \item[(b)] Every complex homotopy equivalent to a complex in $\cS$ is
+    in $\cS$.
+  \item[(c)] Every finite connected complex in $\cS$ with positive Euler
+    characteristic is contractible.
+  \end{enumerate}
+  In particular, no face of a complex in $\cS$ is attached by a constant
+  map.
+\end{lemma}
+\begin{proof}
+  Assertion (a) is clear.
+
+  (b) Consider a subcomplex $A$ of a contractible complex $L$, and a
+  homotopy equivalence $g\colon A\to B$, which we may assume to be
+  cellular. By the gluing lemma, $L\cup_g B$ is contractible, and it
+  contains $B$ as a subcomplex.
+
+  (c) Consider a finite connected subcomplex $A$ of a contractible
+  complex $L$, with $\chi(A)>0$. Every cellular $2$-cycle of $A$ is a
+  $2$-cycle of $L$, hence vanishes; so $\chi(A)=1-\dim H_1(A)$ and
+  therefore $H_1(A)=0$. The exact sequence of the pair then gives
+  $H_2(L,A)=0$.
+
+  Collapsing a maximal tree of $L$ that contains a maximal tree of $A$,
+  we may assume that $L$ has a single vertex. Then $L$ is obtained from
+  $A$ by attaching edges, which adjoin free generators to
+  $G:=\pi_1(A)$, and then faces, each of which imposes a relation $w=1$
+  for some $w$ in the free product of $G$ with the free group on the new
+  edges. The exponent sums of the new edges in $w$ are the coefficients
+  of the boundary of the corresponding face in the cellular chain complex
+  of the pair $(L,A)$. This boundary map is injective because
+  $H_2(L,A)=0$; so the exponent-sum vectors of the relations are linearly
+  independent. By Theorem~1 and Remark~5.1 of the preprint~\cite{OAIb},
+  the natural map from $G$ to $\pi_1(L)=1$ is then injective. Thus $A$ is
+  simply connected with $H_2(A;\Z)=0$, and is therefore contractible, by the
+  theorems of Hurewicz and Whitehead~\cite[Corollary~4.33]{Ha}.
+
+  Finally, the closure of a face attached by a constant map is a sphere:
+  a finite connected complex of Euler characteristic $2$ that is not
+  contractible. By (a) and (c), it is not contained in a complex in
+  $\cS$.
+\end{proof}
+
+\section{Reductions}
+
+This section reduces a putative counterexample to
+Theorem~\ref{thm:main} to a \emph{minimal} one: a combinatorial map to a
+complex with a single vertex that is extremal with respect to the
+boundary lengths of the faces and the number of edges of its target; see
+Definition~\ref{def:simpler} and Lemma~\ref{lem:minimal}.
+
+A complex is \emph{combinatorial} if each of its faces is attached along
+a closed edge path traversing at least one edge, called its
+\emph{boundary path}. A map $f\colon X\to Y$ between combinatorial complexes is
+\emph{combinatorial} if it maps every open cell of $X$ homeomorphically
+onto an open cell of $Y$ and is induced, on every closed face, by a
+homeomorphism between the disks parametrizing that face and its image.
+Then $f$ maps the boundary path of each face of $X$, edge by edge, to the
+boundary path of its image; and the preimage of a subcomplex of $Y$ is a
+subcomplex of $X$. A map is \emph{essential} if it is not nullhomotopic.
+
+\begin{definition}\label{def:cex}
+  A combinatorial map $f\colon X\to Y$ is a \emph{counterexample} if it
+  is essential, $X$ is a finite connected complex with $H_1(X)=0$, and
+  $Y$ is a finite connected complex in $\cS$. It is \emph{reduced} if
+  $Y$ has a single vertex.
+\end{definition}
+
+In a counterexample, $X$ has at least one face: indeed a finite connected graph with
+vanishing first homology is a tree, and every map from a tree is
+nullhomotopic.
+
+\begin{definition}\label{def:simpler}
+  Let $f\colon X\to Y$ be a reduced counterexample. For $d\ge1$, the
+  \emph{level} $Y_d$ is the subcomplex of $Y$ consisting of its vertex,
+  of the faces that are the image of at least $d$ faces of $X$, and of
+  the edges on their boundary paths. The \emph{length} of $Y_d$ is the
+  sum of the lengths of the boundary paths of its faces.
+
+  A reduced counterexample $f'\colon X'\to Y'$ is \emph{simpler} than
+  $f$ if, for the largest $d$ at which $Y'_d$ and $Y_d$ differ in length
+  or in number of edges, either $Y'_d$ is shorter than $Y_d$, or they
+  have the same length and $Y'_d$ has more edges. A reduced
+  counterexample is \emph{minimal} if no reduced counterexample is
+  simpler.
+\end{definition}
+
+Note that $Y_1\supseteq Y_2\supseteq\cdots$, that $Y_1$ has a face, and
+that $Y_d$ has no face when $d$ is large.
+
+\begin{lemma}[Collapsing]\label{lem:collapse}
+  Let $f\colon X\to Y$ be a counterexample, and let $A$ be a contractible
+  subcomplex of $Y$. Let $X_A$ be the quotient of $X$ in which each
+  component of $f^{-1}(A)$ is collapsed to a point. Then the induced map
+  $f_A\colon X_A\to Y/A$ is a counterexample.
+
+  The faces of $Y/A$ are the faces of $Y$ outside $A$; each of them has
+  as many preimages in $X_A$ as in $X$, and its boundary path is obtained
+  by deleting the edges of $A$ from its boundary path in $Y$.
+\end{lemma}
+\begin{proof}
+  The quotient map $Y\to Y/A$ is a homotopy equivalence; so $Y/A$ belongs
+  to $\cS$ by Lemma~\ref{lem:S}(b), and $f_A$ is essential because its
+  composition with the quotient map $X\to X_A$ is the composition of $f$
+  with a homotopy equivalence. The subcomplexes of $X$ that are collapsed
+  are connected, so the quotient map $X\to X_A$ is surjective on
+  fundamental groups; thus $X_A$ is a finite connected complex with
+  $H_1(X_A)=0$.
+
+  The description of the faces of $Y/A$ is clear. By Lemma~\ref{lem:S},
+  their boundary paths traverse at least one edge. Therefore $Y/A$ and
+  $X_A$ are combinatorial complexes, and so is the map $f_A$: the disk
+  parametrizing a face remains a disk when the arcs of its boundary
+  mapped to $A$ are collapsed.
+\end{proof}
+
+\begin{lemma}\label{lem:reduce}
+  If Theorem~\ref{thm:main} fails, then there exists a reduced
+  counterexample.
+\end{lemma}
+\begin{proof}
+  Consider an essential map $f\colon X\to Y$ with $X$ finite, connected,
+  $H_1(X)=0$, and $Y$ in $\cS$. The image of $f$ lies in a finite
+  connected subcomplex of $Y$, in which $f$ remains essential; so we may
+  assume by Lemma~\ref{lem:S}(a) that $Y$ is finite and connected. Finite
+  complexes are homotopy equivalent to finite simplicial complexes of
+  dimension at most two~\cite[Theorem~2C.5]{Ha}; so we may assume, using
+  Lemma~\ref{lem:S}(b), that $X$ and $Y$ are simplicial and, after
+  subdividing $X$, that $f$ is a simplicial map.
+
+  Let $X'$ be the quotient of $X$ by the equivalence relation generated
+  by declaring two points equivalent whenever they lie in a common
+  simplex and have the same image under $f$. Thus each simplex of $X$ is
+  collapsed along the fibres of $f$, and $X'$ is a finite combinatorial
+  complex whose open cells are the images of the open simplices of $X$ on
+  which $f$ is injective. The map $f$ induces a combinatorial map
+  $f'\colon X'\to Y$, which is essential because $f$ factors through it.
+  The preimage in $X$ of a vertex of $X'$ is a component of the preimage
+  of a vertex of $Y$, and every edge of $X'$ is the image of an edge of
+  $X$. So every edge loop in $X'$ lifts to a loop in $X$, and
+  $H_1(X')=0$. Therefore $f'$ is a counterexample.
+
+  Applying Lemma~\ref{lem:collapse} to $f'$ and a maximal tree of $Y$
+  yields a reduced counterexample.
+\end{proof}
+
+\begin{lemma}\label{lem:minimal}
+  If Theorem~\ref{thm:main} fails, then there exists a minimal
+  counterexample.
+\end{lemma}
+\begin{proof}
+  By Lemma~\ref{lem:reduce}, it suffices to show that there is no
+  infinite sequence of reduced counterexamples each of which is simpler
+  than the previous one. Along such a sequence, the highest level that
+  has a face cannot rise, so it is eventually constant, say equal to
+  $D$. From then on the length of the level $D$ cannot increase, so it is
+  eventually constant; and then its number of edges, which cannot
+  decrease and is bounded by its length, is eventually constant. The same
+  argument applies successively to the levels $D-1,\dots,1$. So, from
+  some point on, consecutive counterexamples have the same lengths and
+  numbers of edges at all levels, and none is simpler than the previous
+  one.
+\end{proof}
+
+\section{Turn graphs}
+
+Every edge of a complex has two ends, called its \emph{darts}. Let
+$f\colon X\to Y$ be a reduced counterexample. We call the edges of $Y$
+\emph{letters}; each letter $x$ runs from a dart $x^-$ to a dart $x^+$. The boundary path of a
+face of $Y$ is a cyclic word in the letters and their inverses, defined
+up to inversion, called its \emph{boundary word}.
+
+Between two cyclically consecutive terms of a boundary word, each a
+letter or the inverse of a letter, the word passes through the vertex of
+$Y$: it arrives through a dart $i$ of the first term and leaves
+through a dart $j$ of the second. We say that it makes the
+\emph{turn} $\{i,j\}$; for instance, $xy$ makes the turn $\{x^+,y^-\}$,
+and $xy^{-1}$ makes the turn $\{x^+,y^+\}$. The inverse word makes the
+same turns. Each occurrence of a letter in a boundary word has a turn at
+each of its two darts.
+
+For $d\ge1$, the \emph{turn graph} $\Gamma_d$ has as vertices the
+darts of $Y_d$, and as edges the turns made by the
+boundary words of $Y_d$, by which we mean those of its faces. It is the
+link of the vertex in $Y_d$, also known as its Whitehead graph. Each $\Gamma_{d+1}$ is a
+subgraph of $\Gamma_d$. For a dart $i$, we denote by $\Gamma_d-i$
+the graph obtained from $\Gamma_d$ by removing the vertex $i$ and the
+edges at $i$.
+
+Finally, $f$ maps each dart of $X$ to a dart of $Y$, which we call its
+\emph{label}. Two darts that meet at a corner of a face of $X$ are
+labelled by the two darts of a turn made by the boundary word of the image of that face.
+
+\begin{lemma}\label{lem:letters}
+  Assume that $f$ is minimal. Then, for every $d$, more than $m$ letters
+  occur in the boundary words of any $m\ge1$ faces of $Y_d$.
+\end{lemma}
+\begin{proof}
+  Suppose that at most $m$ letters occur in the boundary words of some
+  $m\ge1$ faces of $Y_d$. With these letters and the vertex, the faces
+  form a finite connected subcomplex $A$ of $Y$ with $\chi(A)>0$; it is
+  contractible by Lemma~\ref{lem:S}(a,c). Consider the reduced
+  counterexample $f_A\colon X_A\to Y/A$ of Lemma~\ref{lem:collapse}. Each
+  of its levels $(Y/A)_h$ is obtained from $Y_h$ by removing the faces in
+  $A$ and deleting the letters of $A$ from the remaining boundary words.
+  So $(Y/A)_h$ is at most as long as $Y_h$; if it has the same length,
+  then nothing was removed or deleted and it has the same number of
+  letters; and it is shorter if $h=d$. Thus $f_A$ is simpler than $f$, a
+  contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:cut}
+  Assume that $f$ is minimal, and let $i$ and $j$ be the two darts
+  of a letter of $Y_d$. Then all neighbours of $i$ in $\Gamma_d$ belong to
+  the component of $\Gamma_d-i$ that contains $j$.
+\end{lemma}
+\begin{proof}
+  Let $C$ be the set of darts in the component of $\Gamma_d-i$
+  containing $j$, and say that a turn \emph{crosses} if exactly one
+  of its two darts belongs to $C$. Since $C$ is a component of
+  $\Gamma_d-i$,
+  \begin{equation}\label{eq:cross}
+    \text{every crossing turn of $\Gamma_d$ has the form $\{i,c\}$ with $c\in C$.}
+  \end{equation}
+
+  Let $\widehat Y$ be the complex obtained from $Y$ by splitting its
+  vertex into two vertices joined by a new edge $t$: the darts in
+  $C$ are attached to one of the new vertices and all other darts to
+  the other one, and the boundary path of each face is completed by a
+  passage through $t$ at each crossing turn. Let $\widehat X$ be obtained
+  from $X$ in the same manner: each vertex $x$ is split into two vertices
+  joined by a new edge $t_x$, and the darts at $x$ are distributed
+  according to whether their label belongs to $C$. Then $f$ induces a
+  combinatorial map $\hat f\colon\widehat X\to\widehat Y$ sending every
+  $t_x$ to $t$. Collapsing $t$ and all the $t_x$ recovers $f$, and these
+  collapses are homotopy equivalences; so $\hat f$ is a counterexample,
+  by Lemma~\ref{lem:S}(b).
+
+  Let $a$ be the letter with darts $i$ and $j$. In $\widehat Y$ it
+  joins the two vertices, because $C$ contains $j$ but not $i$.
+  Collapsing it, we obtain by Lemma~\ref{lem:collapse} a reduced
+  counterexample $f'\colon X'\to Y'$. The faces of $Y'$ are those of $Y$,
+  with the same numbers of preimages; their boundary words are obtained
+  by inserting $t$ or $t^{-1}$ at each crossing turn and deleting all
+  occurrences of $a$.
+
+  Consider $h\ge d$. By~\eqref{eq:cross}, every crossing turn made by a
+  boundary word of $Y_h$ is the turn at the dart $i$ of exactly one
+  occurrence of $a$. So, in passing from $Y_h$ to $Y'_h$, the inserted
+  letters are matched injectively with deleted ones, and $Y'_h$ is at
+  most as long as $Y_h$. If they have the same length, then all
+  occurrences of $a$ are matched; so $Y'_h$ is $Y_h$ with $a$ renamed
+  $t$, and has the same number of letters. Since $f'$ is not simpler than
+  $f$, the levels $Y'_d$ and $Y_d$ have the same length. Therefore every
+  turn at $i$ in $\Gamma_d$ crosses, which means that its other dart
+  belongs to $C$.
+\end{proof}
+
+\begin{corollary}\label{cor:gamma}
+  Assume that $f$ is minimal, and let $F_d$ denote the number of faces of
+  $Y_d$. Then, for every $d$,
+  \begin{enumerate}
+  \item[(a)] the graph $\Gamma_d$ has no loop, and none of its components
+    has a cut vertex;
+  \item[(b)] the two darts of each letter of $Y_d$ lie in the same
+    component of $\Gamma_d$;
+  \item[(c)] if two darts are removed from each component of
+    $\Gamma_d$, then at least $2F_d$ darts remain.
+  \end{enumerate}
+\end{corollary}
+\begin{proof}
+  Let $i$ and $j$ be the two darts of a letter of $Y_d$. This letter
+  occurs in a boundary word of $Y_d$, which makes a turn at $i$; so $i$
+  has a neighbour. By Lemma~\ref{lem:cut}, all neighbours of $i$ lie in the
+  same component of $\Gamma_d-i$ as $j$. Hence $i$ is not its own
+  neighbour; it lies in the same component of $\Gamma_d$ as $j$; and
+  removing $i$ from that component leaves a connected graph, because each
+  of its vertices is joined to a neighbour of $i$ by a path avoiding $i$.
+  This proves (a) and~(b).
+
+  Two consecutive terms of a boundary word of $Y_d$ have adjacent
+  darts, and the two darts of a letter lie in the same
+  component by (b). So the darts of all letters of a face lie in
+  one component. Hence each component consists of the darts of the
+  letters occurring in the boundary words of some faces, at least one;
+  by Lemma~\ref{lem:letters} there are more such letters than such
+  faces. So a component whose letters occur on $m$ faces has at least
+  $2m+2$ darts, and (c) follows by summing over the components.
+\end{proof}
+
+\section{Simultaneous \texorpdfstring{$st$}{st}-ordering}
+
+We derive here a purely graph-theoretical result, Lemma~\ref{lem:order},
+which will be applied to the turn graphs in the proof of
+Theorem~\ref{thm:main}. All graphs are finite. A \emph{cut vertex}
+of a graph is a vertex whose removal increases the number of components.
+For a set $W$ of vertices of a graph $D$, we write $D[W]$ for the
+subgraph that it induces, and we say that the vertices of $W$ are
+\emph{connected} if any two of them are joined by a path in $D[W]$.
+
+\begin{lemma}\label{lem:pendant}
+  Let $D$ be a connected graph without cut vertex, and let $W$ be a
+  proper subset of its vertices. Assume that the vertices of $W$ are
+  connected, call a nonempty subset $U$ of $W$ \emph{pendant} if at most one vertex
+  of $W\setminus U$ has a neighbour in $U$, and let $U$ be a minimal
+  pendant set. Then
+  \begin{enumerate}
+  \item[(a)] for every $u\in U$, the vertices of $W\setminus\{u\}$ are
+    connected;
+  \item[(b)] some vertex of $U$ has a neighbour outside $W$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  Every vertex of $W\setminus U$ is joined, inside $W\setminus U$, to a
+  vertex having a neighbour in $U$: follow a path in $D[W]$ towards $U$
+  up to the point where it enters $U$. There is at most one such vertex,
+  so the vertices of $W\setminus U$ are connected.
+
+  (a) If the vertices of $W\setminus\{u\}$ were not connected, then
+  $D[W\setminus\{u\}]$ would have several components; one of them, say
+  with vertex set $K$, would be disjoint from
+  $W\setminus U$, namely contained in $U\setminus\{u\}$. No vertex of $W\setminus K$ other than
+  $u$ has a neighbour in $K$; so $K$ would be a pendant set properly
+  contained in $U$.
+
+  (b) Assume that no vertex of $U$ has a neighbour outside $W$. Since $D$
+  is connected, some vertex $x$ outside $U$ has a neighbour in $U$; it
+  belongs to $W\setminus U$, and is the only such vertex. Then every path
+  from $U$ to the complement of $W$ passes through $x$, so that $x$ is a
+  cut vertex of $D$.
+\end{proof}
+
+For a single graph, the order in the following lemma is known as an
+$st$-ordering, or $st$-numbering, and its existence is
+classical~\cite{LEC}.
+
+\begin{lemma}\label{lem:order}
+  Let $\Gamma_1\supseteq\Gamma_2\supseteq\dots\supseteq\Gamma_n$ be
+  graphs, each a subgraph of the previous one, none of whose components
+  has a cut vertex. Then the vertices of $\Gamma_1$ can be totally
+  ordered in such a way that, in every component of every $\Gamma_d$,
+  each vertex except the first has an earlier neighbour, and each vertex
+  except the last has a later neighbour.
+\end{lemma}
+\begin{proof}
+  We colour the vertices of $\Gamma_1$ black one after the other, starting
+  with all of them white, and order them by the time at which they turn
+  black. By a \emph{block} we mean a component of one of the graphs
+  $\Gamma_d$. Throughout, we maintain the following \emph{invariant},
+  which holds at the start: in every block, the white vertices are
+  connected.
+
+  Suppose that some vertices are still white. We shall find a white
+  vertex $u$ such that, for every block $D$ containing $u$,
+  \begin{enumerate}
+  \item[(i)] the white vertices of $D$ other than $u$ are connected;
+  \item[(ii)] if $D$ has a black vertex, then $u$ has a black neighbour
+    in $D$.
+  \end{enumerate}
+  We then colour $u$ black. The invariant is preserved, by~(i). In each block $D$ containing $u$, by (ii) the vertex $u$ has an
+  earlier neighbour unless it is the first vertex of $D$;
+  and by the invariant, before $u$ was coloured it had a white neighbour
+  in $D$, which will come later in the order, unless it was the last
+  white vertex of $D$. So the resulting order is as required.
+
+  To find $u$, we construct white vertices $u_0,u_1,\dots$ and sets
+  $U_0\supseteq U_1\supseteq\cdots$ of white vertices with $u_d\in U_d$.
+  Start with an arbitrary white vertex $u_0$ and the set $U_0$ of all
+  white vertices. For $d\ge1$, let $D_d$ be the component of $\Gamma_d$
+  containing $u_{d-1}$. If there is no such component, or if it has no
+  black vertex, then we stop and set $u:=u_{d-1}$. Otherwise, let $W_d$
+  be the set of white vertices of $D_d$. By the
+  invariant, Lemma~\ref{lem:pendant} applies to $D_d$ and $W_d$. The set
+  $U_{d-1}\cap W_d$ is pendant: this is clear if $d=1$, when it equals
+  $W_1$; and if $d\ge2$, then $D_d\subseteq D_{d-1}$ because $\Gamma_d$ is a
+  subgraph of $\Gamma_{d-1}$, so a vertex of
+  $W_d\setminus U_{d-1}$ having a neighbour in $U_{d-1}\cap W_d$ is a
+  vertex of $W_{d-1}\setminus U_{d-1}$ having a neighbour in $U_{d-1}$,
+  and there is at most one. We choose a minimal pendant set
+  $U_d\subseteq U_{d-1}\cap W_d$ and, by Lemma~\ref{lem:pendant}(b), a
+  vertex $u_d\in U_d$ having a black neighbour in $D_d$.
+
+  Suppose that the construction stops with $u=u_m$, and let $D$ be a
+  component of $\Gamma_d$ containing $u$. If $d\le m$, then $D=D_d$,
+  because $u\in U_m\subseteq U_d\subseteq D_d$; so (i) holds by
+  Lemma~\ref{lem:pendant}(a), and (ii) holds because the black neighbour
+  of $u=u_m$ in $D_m$ is also a neighbour of $u$ in $\Gamma_d$. If $d>m$,
+  then $D$ is contained in the component of $\Gamma_{m+1}$ containing
+  $u$, which has no black vertex; so (ii) holds vacuously, and (i) holds because
+  $D$ has no cut vertex.
+\end{proof}
+
+\section{Counting darts}
+
+Let $f\colon X\to Y$ be a minimal counterexample, and fix a total order
+on the darts of $Y_1$. Let $P$ be the union of the closed faces of $X$.
+Two darts of $P$ that meet at a corner of a face are called
+\emph{partners}; their labels are different, because $\Gamma_1$
+has no loop by Corollary~\ref{cor:gamma}(a). We call a dart of $P$
+\emph{marked} if it has a partner with an earlier label and a partner
+with a later label.
+
+\begin{lemma}\label{lem:split}
+  If a dart $i$ of $Y_d$ has, in $\Gamma_d$, both an earlier and a later
+  neighbour, then at least $d$ darts labelled $i$ are marked.
+\end{lemma}
+\begin{proof}
+  Let $a$ be the letter of which $i$ is a dart. An occurrence of
+  $a$ in a boundary word of $Y_1$ makes a turn $\{i,j\}$ at its dart $i$;
+  we call the occurrence \emph{early} if $j$ is earlier than $i$, and
+  \emph{late} if $j$ is later. Likewise, a passage of the boundary path
+  of a face of $X$ through an edge $e$ mapped to $a$ is \emph{early} or
+  \emph{late} according to the occurrence of $a$ to which $f$ maps it;
+  this is decided by the label of the partner, at the corresponding
+  corner, of the dart of $e$ labelled $i$. So this dart is marked precisely
+  if $e$ has both early and late passages.
+
+  Let $Y'$ be obtained from $Y$ by adding a letter $z$ and a face $B$
+  with boundary word $az^{-1}$, and then replacing $a$ by $z$ at its
+  early occurrences in the boundary words of $Y_1$. Let $X'$ be obtained
+  from $X$ as follows: for each edge $e$ mapped to $a$ that has both
+  early and late passages, add an edge $e'$ parallel to $e$ and a face
+  bounded by $e$ and $e'$, and reroute through $e'$ the early passages
+  through $e$. Let $f'\colon X'\to Y'$ agree with $f$ on the cells of
+  $X$, except that the edges mapped to $a$ having early but no late
+  passages are now mapped to $z$; and let it map the new edges to $z$ and
+  the new faces to $B$. This is a combinatorial map.
+
+  Let $p\colon Y'\to Y$ be the map that folds $B$ onto $a$, sending $z$
+  to $a$, and is the identity on the other open cells; and let
+  $q\colon X'\to X$ fold each new face onto the corresponding edge $e$ in
+  the same manner. Then $p\circ f'=f\circ q$. The union of $B$ and the
+  edges of $Y'$ is a subcomplex that collapses onto the $1$-skeleton of
+  $Y$, and $p$ restricts to a retraction of the former onto the latter,
+  which is therefore a homotopy equivalence. Since $Y$ is obtained by
+  gluing $Y'$ to the $1$-skeleton of $Y$ along this restriction, $p$ is a
+  homotopy equivalence by the gluing lemma; and so is $q$, for the same
+  reason. Hence $Y'$ belongs to $\cS$ by Lemma~\ref{lem:S}(b), the map $f'$ is
+  essential, and it is a reduced counterexample.
+
+  The face $B$ has one preimage for each marked dart labelled $i$. Suppose
+  that there are fewer than $d$ of them, and consider $h\ge d$. Then $B$
+  does not belong to $Y'_h$, so $Y'_h$ is $Y_h$ with the early
+  occurrences of $a$ renamed $z$: it has the same length as $Y_h$, and
+  at least as many letters. Moreover, $Y_d$ has both early and late
+  occurrences of $a$, because $i$ has an earlier and a later neighbour in
+  $\Gamma_d$; so $Y'_d$ has one letter more than $Y_d$. Thus $f'$ is
+  simpler than $f$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+  Assume that the theorem fails. By Lemma~\ref{lem:minimal}, there is a
+  minimal counterexample $f\colon X\to Y$. As above, let $P$ be the
+  union of the closed faces of $X$; say that it has $V$ vertices, $E$ edges and $F$
+  faces. Since $X$ is obtained from $P$ by adding vertices and edges
+  only, $H_2(X,P)=0$, so $H_1(P)$ embeds in $H_1(X)=0$. Thus
+  \[V-E+F=\chi(P)=\dim H_0(P)+\dim H_2(P)>0.\]
+
+  The graphs $\Gamma_d$ satisfy the hypotheses of Lemma~\ref{lem:order},
+  by Corollary~\ref{cor:gamma}(a); we order the darts of $Y_1$
+  accordingly, and mark darts as above. Each vertex of $P$ lies at a
+  corner of a face, where two darts with different labels meet. Among the
+  darts at that vertex, those with the earliest label are not marked, and
+  neither are those with the latest label. Hence at most $2E-2V$ darts
+  are marked.
+
+  Let $I_d$ be the set of darts of $Y_d$ that are neither the first nor
+  the last in their component of $\Gamma_d$. By Corollary~\ref{cor:gamma}(b)
+  each component has at least two darts, so
+  Corollary~\ref{cor:gamma}(c) gives $\#I_d\ge 2F_d$. By the choice of
+  the order and Lemma~\ref{lem:split}, at least $d$ darts labelled $i$ are
+  marked whenever $i\in I_d$. So each dart $i$ belongs to $I_d$ for
+  at most as many values of $d$ as there are marked darts labelled $i$.
+  Finally, a face of $Y$ with $k$ preimages belongs to exactly
+  $Y_1,\dots,Y_k$, so the $F_d$ sum to $F$. Altogether,
+  \[2F=\sum_{d\ge1}2F_d\le\sum_{d\ge1}\#I_d\le\#\{\text{marked darts}\}\le 2E-2V,\]
+  which contradicts $V-E+F>0$.
+\end{proof}
+
+\section{Consequences}
+
+\begin{proof}[Proof of Corollary~\ref{cor:S}]
+  Let $Y$ be a connected complex in $\cS$. By Theorem~\ref{thm:main}
+  applied to the sphere, $\pi_2(Y)=0$. The universal cover of $Y$ is
+  therefore simply connected with trivial second homotopy group; it is
+  acyclic by Hurewicz's theorem and for dimension reasons, hence
+  contractible~\cite[Theorem~4.32 and Corollary~4.33]{Ha}. So $Y$ is aspherical.
+
+  Consider a nontrivial subgroup of $\pi_1(Y)$, generated by $s$
+  elements, that has no quotient isomorphic to $\Z$. Its abelianization
+  is finite, so the exponent-sum vectors of the relations between its
+  generators span $\Q^s$. Choose $s$ relations with linearly independent
+  vectors. Their presentation complex $X$ is finite and connected, with
+  $H_1(X)=0$; and there is a map $X\to Y$ that sends the edges of $X$ to
+  loops representing the generators, hence is not trivial on fundamental
+  groups. This contradicts Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:whitehead}]
+  The universal cover of $L$ is contractible; so each component
+  $\widetilde K$ of the preimage of $K$ in it belongs to $\cS$. It is a
+  covering of $K$, with fundamental group the kernel of
+  $\pi_1(K)\to\pi_1(L)$. So $\pi_2(K)=\pi_2(\widetilde K)$, and
+  Corollary~\ref{cor:S} applies to $\widetilde K$.
+\end{proof}
+
+\begin{remark}\label{rem:towers}
+  Let $\mathcal T$ be the class of complexes obtained from complexes in
+  $\cS$ by repeatedly passing to subcomplexes and to connected infinite
+  cyclic coverings. The conclusions of Theorem~\ref{thm:main}, hence of
+  Corollary~\ref{cor:S}, hold for all complexes $Y$ in $\mathcal T$.
+  Indeed, they pass to coverings of $Y$ by lifting nullhomotopies. They also pass to subcomplexes $Y'$ of $Y$: a map $X\to Y'$ as in the
+  theorem is nullhomotopic in $Y$, so it lifts to the universal cover of
+  a component of $Y$, with image in the preimage of $Y'$; this preimage
+  belongs to $\cS$ because the components of $Y$ are aspherical, and
+  Theorem~\ref{thm:main} applies to the lift.
+
+  Moreover $H_2(Y;\Z)=0$ for all $Y$ in $\mathcal T$. This holds in $\cS$, and clearly
+  passes to subcomplexes. It also passes to an infinite cyclic covering
+  $\overline Y$ of $Y$, with deck transformation $t$: a $2$-cycle of
+  $\overline Y$ projects to a $2$-cycle of $Y$, which vanishes, so it
+  has the form $(t-1)c$; and $c$ is again a cycle, since $t-1$ acts
+  injectively on chains. So the $2$-cycle is divisible by all powers of
+  $t-1$, and vanishes because chains are finite sums of cells. It follows that Lemma~\ref{lem:S}(c) extends to
+  $\mathcal T$: a finite connected complex in $\mathcal T$ with
+  positive Euler characteristic has vanishing first homology, so its
+  identity map is nullhomotopic.
+\end{remark}
+
+\enlargethispage{3\baselineskip}
+\begin{thebibliography}{Wh36}
+
+\bibitem[Ad]{Ad} J.~F.~Adams, \emph{A new proof of a theorem of
+    W.~H.~Cockcroft}, J. London Math. Soc. \textbf{30} (1955), 482--488.
+
+\bibitem[BB]{BB} M.~Bestvina and N.~Brady, \emph{Morse theory and
+    finiteness properties of groups}, Invent. Math. \textbf{129} (1997),
+  445--470.
+
+\bibitem[BIKM]{BIKM} L.~Bartholdi, V.~Ionin, A.~Kuzminskiy, and
+  R.~Mikhailov, \emph{Formalization of the main result of this paper},
+  Lean~4 source code, 2026. Available at\newline
+  \url{https://github.com/madoka-wizard/whitehead-conjecture}.
+
+\bibitem[BM]{BM} L.~Bartholdi and R.~Mikhailov, \emph{Finite chains of
+    two-complexes and acyclic covers}, preprint, 2026,
+  \href{https://arxiv.org/abs/2610.10074}{arXiv:2610.10074}.
+
+\bibitem[Bo]{Bo} W.~A.~Bogley, \emph{J.~H.~C.~Whitehead's asphericity
+    question}, Two-dimensional homotopy and combinatorial group theory,
+  London Math. Soc. Lecture Note Ser., vol.~197, Cambridge University
+  Press, Cambridge, 1993, pp.~309--334.
+
+\bibitem[Br]{Br} R.~Brown, \emph{Topology and groupoids}, BookSurge,
+  Charleston, SC, 2006.
+
+\bibitem[Co]{Co} W.~H.~Cockcroft, \emph{On two-dimensional aspherical
+    complexes}, Proc. London Math. Soc. (3) \textbf{4} (1954), 375--384.
+
+\bibitem[Ha]{Ha} A.~Hatcher, \emph{Algebraic topology}, Cambridge
+  University Press, Cambridge, 2002.
+
+\bibitem[Ho81]{Ho81} J.~Howie, \emph{On pairs of $2$-complexes and systems
+    of equations over groups}, J. Reine Angew. Math. \textbf{324} (1981),
+  165--174.
+
+\bibitem[Ho82]{Ho82} J.~Howie, \emph{On locally indicable groups},
+  Math. Z. \textbf{180} (1982), 445--461.
+
+\bibitem[Ho85]{Ho85} J.~Howie, \emph{On the asphericity of ribbon disc
+    complements}, Trans. Amer. Math. Soc. \textbf{289} (1985), 281--302.
+
+\bibitem[Iv]{Iv} S.~V.~Ivanov, \emph{Three-manifold groups, perfect
+    kernels and Whitehead's asphericity question}, preprint, 2026,
+  \href{https://arxiv.org/abs/2612.00596}{arXiv:2612.00596}.
+
+\bibitem[LEC]{LEC} A.~Lempel, S.~Even, and I.~Cederbaum, \emph{An
+    algorithm for planarity testing of graphs}, Theory of Graphs
+  (Internat. Sympos., Rome, 1966), Gordon and Breach, New York, 1967,
+  pp.~215--232.
+
+\bibitem[Mi]{Mi} R.~Mikhailov, \emph{Two results on asphericity},
+  preprint, 2026,
+  \href{https://arxiv.org/abs/2608.20270}{arXiv:2608.20270}.
+
+\bibitem[OAIa]{OAIa} OpenAI, \emph{A finitely generated counterexample
+    to the Eilenberg--Ganea conjecture}, OpenAI Math Release preprint,
+  23 September 2026.
+
+\bibitem[OAIb]{OAIb} OpenAI, \emph{Nonsingular systems of equations over
+    arbitrary groups}, OpenAI Math Release preprint, 5 October 2026.
+
+\bibitem[Pa]{Pa} C.~D.~Papakyriakopoulos, \emph{On Dehn's lemma and
+    the asphericity of knots}, Ann. of Math. (2) \textbf{66} (1957),
+  1--26.
+
+\bibitem[Wh36]{Wh36} J.~H.~C.~Whitehead, \emph{On certain sets of
+    elements in a free group}, Proc. London Math. Soc. (2) \textbf{41}
+  (1936), 48--56.
+
+\bibitem[Wh41]{Wh41} J.~H.~C.~Whitehead, \emph{On adding relations to
+    homotopy groups}, Ann. of Math. (2) \textbf{42} (1941), 409--428.
+
+\end{thebibliography}
+
+\end{document}

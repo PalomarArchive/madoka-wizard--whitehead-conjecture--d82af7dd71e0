@@ -23,9 +23,11 @@ variable {X : Type u} [TopologicalSpace X] {J L : Type}
 
 def retained (n : ℕ) : Set (Cell.{u} J L n) :=
   { c | match c with
-  | .point => True
+  | .point _ => True
   | .edge l => l ∈ B
   | .face j => j ∈ F }
+
+variable [T2Space X] [Finite L]
 
 theorem retained_closed (n : ℕ) (c : retained.{u} F B n) :
     chart m n c.val '' closedBall 0 1 ⊆ m.selected F B := by
@@ -34,7 +36,7 @@ theorem retained_closed (n : ℕ) (c : retained.{u} F B n) :
   change total m c x ∈ _
   rw [total_apply m c _ hx]
   cases c with
-  | point => exact .inl (.inl rfl)
+  | point _ => exact .inl (.inl rfl)
   | edge l => exact .inl (.inr ⟨⟨l,hc⟩,time ⟨x,hx⟩,rfl⟩)
   | face j => exact .inr ⟨⟨j,hc⟩,⟨x,hx⟩,rfl⟩
 
@@ -45,7 +47,7 @@ theorem retained_union (h : m.Supported F B) :
       (hz : ‖z.val‖ < 1) : diskMap m n c z ∈ A := by
     refine mem_iUnion.mpr ⟨n,mem_iUnion.mpr ⟨⟨c,hc⟩,z.val,?_,total_apply m c _ z.property⟩⟩
     rwa [mem_ball,dist_zero_right]
-  have base : m.pt.val ∈ A := inside Cell.point trivial (diskCenter 0) (by
+  have base : m.pt.val ∈ A := inside (.point ()) trivial (diskCenter 0) (by
     change ‖(0 : Fin 0 → ℝ)‖ < 1
     rw [norm_zero]
     exact zero_lt_one)
@@ -75,12 +77,7 @@ theorem retained_union (h : m.Supported F B) :
       · rw [m.sides _ _ _ hs]
         exact base
 
-variable [T2Space X] [Finite J] [Finite L]
-
-theorem finiteCW : letI := Charts.cw m; CWComplex.Finite (univ : Set X) := by
-  letI := Charts.cw m
-  exact { eventually_isEmpty_cell := Charts.eventually_empty (J := J) (L := L)
-          finite_cell := Charts.finite_cells (J := J) (L := L) }
+variable [Finite J]
 
 def subcomplex (h : m.Supported F B) :
     letI := Charts.cw m; CWComplex.Subcomplex (Set.univ : Set X) := by

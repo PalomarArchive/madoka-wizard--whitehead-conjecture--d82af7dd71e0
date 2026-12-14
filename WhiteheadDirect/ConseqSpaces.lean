@@ -113,14 +113,7 @@ theorem NullMaps.univ {B : Stage.{u}} (h : NullMaps B) {X : Type u}
   let e := Homeomorph.Set.univ X
   let fwd : C(P.carrier,X) := ⟨e, e.continuous⟩
   let rev : C(X,P.carrier) := ⟨e.symm, e.symm.continuous⟩
-  have hz : ¬ MapsOntoZ (FundamentalGroup P.carrier (e.symm x)) := by
-    rintro ⟨q,hq⟩
-    apply hn
-    refine ⟨q.comp (FundamentalGroup.map rev x),hq.comp ?_⟩
-    rintro ⟨⟨p⟩⟩
-    exact ⟨FundamentalGroup.fromPath (.mk (p.map e.continuous)), by
-      change FundamentalGroup.fromPath _ = FundamentalGroup.fromPath _
-      congr 2⟩
+  have hz := equiv_no_cyclic e.symm.toHomotopyEquiv x hn
   have hu := h P (inferInstanceAs (CWComplex.Finite (Set.univ : Set X)))
     (e.symm.surjective.connectedSpace e.symm.continuous) (e.symm x) hz (f.comp fwd)
   exact hu.comp_left rev

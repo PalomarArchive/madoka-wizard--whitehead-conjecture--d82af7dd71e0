@@ -1,4 +1,4 @@
-import WhiteheadDirect.RoseCW
+import WhiteheadDirect.CellChart
 
 /-!
 # Retaining cells under a quotient
@@ -74,22 +74,8 @@ theorem chart_continuous (n : ℕ) (i : K n) :
   q.continuous.comp_continuousOn (RelCWComplex.continuousOn n (keep n i))
 
 theorem inverse_continuous [T2Space Y] (n : ℕ) (i : K n) :
-    ContinuousOn (h.chart n i).symm (h.chart n i).target := by
-  apply _root_.continuousOn_iff.mpr
-  intro x hx t ht hxt
-  let B : Set (Fin n → ℝ) := closedBall 0 1 \ t
-  have hc : IsCompact B := (isCompact_closedBall _ _).diff ht
-  have him := hc.image_of_continuousOn ((h.chart_continuous n i).mono sdiff_subset)
-  refine ⟨(h.chart n i '' B)ᶜ,him.isClosed.isOpen_compl,?_,?_⟩
-  · rintro ⟨z,hz,he⟩
-    have eq := h.unique n i ((h.chart n i).map_target hx) hz.1
-      (((h.chart n i).right_inv hx).trans he.symm)
-    exact hz.2 (eq ▸ hxt)
-  · rintro y ⟨hy,hyt⟩
-    by_contra hn
-    exact hy ⟨(h.chart n i).symm y,
-      ⟨ball_subset_closedBall ((h.chart n i).map_target hyt),hn⟩,
-      (h.chart n i).right_inv hyt⟩
+    ContinuousOn (h.chart n i).symm (h.chart n i).target :=
+  CellChart.inverse (h.chart n i) rfl (h.chart_continuous n i) (h.unique n i)
 
 theorem separate :
     (univ : Set (Σ n, K n)).PairwiseDisjoint (fun z => h.chart z.1 z.2 '' ball 0 1) := by

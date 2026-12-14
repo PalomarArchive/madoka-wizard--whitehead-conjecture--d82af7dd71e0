@@ -1,5 +1,5 @@
 import WhiteheadDirect.MixedBoundary
-import WhiteheadDirect.ReattachTarget
+import WhiteheadDirect.PlanMark
 import WhiteheadDirect.BigonFibres
 import WhiteheadDirect.FiberProjection
 
@@ -59,7 +59,7 @@ theorem equiv (p : C(S.A.stage.carrier,m.src.carrier))
   let base := actualAttachment (X := m.src.carrier) 2 m.src.dim
   letI : CompactSpace base.lower := isCompact_iff_compactSpace.mp base.closed_lower.isCompact
   letI : CompactSpace (EdgeMap.graph m.src.carrier) := ‹CompactSpace base.lower›
-  let b := TargetData.labelDisks base P.face
+  let b := TargetData.renumberDisks base P.face
   have mem (x : a.lower) : p x.val ∈ EdgeMap.graph m.src.carrier := by
     rcases (attachmentPart.mem_lower_iff S.A.disks _).mp x.property with h|⟨e,z,he⟩
     · obtain ⟨y,hy⟩ := S.A.base.surjective ⟨x.val,h⟩

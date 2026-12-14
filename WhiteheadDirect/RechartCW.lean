@@ -25,35 +25,10 @@ namespace RechartCW
 
 variable {d : OldCell X 2 → C(Disk 2,X)} (h : RechartCW d)
 
-open scoped Classical in
-private def total (d : OldCell X 2 → C(Disk 2,X)) (j : OldCell X 2) (z : Fin 2 → ℝ) : X :=
-  if hz : z ∈ closedBall 0 1 then d j ⟨z,hz⟩ else RelCWComplex.map 2 j z
-
-private theorem total_apply (j : OldCell X 2) (z : Fin 2 → ℝ) (hz : z ∈ closedBall 0 1) :
-    total d j z = d j ⟨z,hz⟩ := by
-  simp [total,hz]
-
-private theorem total_continuous (j : OldCell X 2) :
-    ContinuousOn (total d j) (closedBall 0 1) := by
-  apply continuousOn_iff_continuous_restrict.mpr
-  have eq : (closedBall 0 1).domRestrict (total d j) = (d j : Disk 2 → X) :=
-    funext fun z => total_apply j _ z.property
-  rw [eq]
-  exact (d j).continuous
-
-include h in
-private theorem unique (j : OldCell X 2) {z w : Fin 2 → ℝ}
-    (hz : z ∈ ball 0 1) (hw : w ∈ closedBall 0 1)
-    (he : total d j z = total d j w) : z = w := by
-  rw [total_apply j z (ball_subset_closedBall hz),total_apply j w hw] at he
-  have lt : ‖z‖ < 1 := by simpa only [mem_ball,dist_zero_right] using hz
-  exact congrArg Subtype.val (h.inj j ⟨z,ball_subset_closedBall hz⟩ ⟨w,hw⟩ lt he)
-
 def chart : ∀ n : ℕ, OldCell X n → PartialEquiv (Fin n → ℝ) X
   | 0, i => RelCWComplex.map 0 i
   | 1, i => RelCWComplex.map 1 i
-  | 2, i => Set.InjOn.toPartialEquiv (total d i) (ball 0 1)
-      (fun _ hx _ hy he => h.unique i hx (ball_subset_closedBall hy) he)
+  | 2, i => CellChart.ofDisk (d i) (h.inj i)
   | n+3, i => RelCWComplex.map (n+3) i
 
 theorem chart_other (n : ℕ) (i : OldCell X n) (hn : n ≠ 2) :
@@ -72,7 +47,7 @@ theorem continuous_chart (n : ℕ) (i : OldCell X n) :
     ContinuousOn (h.chart n i) (closedBall 0 1) := by
   by_cases hn : n = 2
   · subst n
-    exact total_continuous i
+    exact CellChart.continuous (d i)
   · rw [h.chart_other n i hn]
     exact RelCWComplex.continuousOn n i
 
@@ -80,21 +55,7 @@ theorem inverse_continuous [T2Space X] (n : ℕ) (i : OldCell X n) :
     ContinuousOn (h.chart n i).symm (h.chart n i).target := by
   by_cases hn : n = 2
   · subst n
-    apply _root_.continuousOn_iff.mpr
-    intro x hx t ht hxt
-    let B : Set (Fin 2 → ℝ) := closedBall 0 1 \ t
-    have hc : IsCompact B := (isCompact_closedBall _ _).diff ht
-    have him := hc.image_of_continuousOn ((h.continuous_chart 2 i).mono sdiff_subset)
-    refine ⟨(h.chart 2 i '' B)ᶜ,him.isClosed.isOpen_compl,?_,?_⟩
-    · rintro ⟨z,hz,he⟩
-      have eq := h.unique i ((h.chart 2 i).map_target hx) hz.1
-        (((h.chart 2 i).right_inv hx).trans he.symm)
-      exact hz.2 (eq ▸ hxt)
-    · rintro y ⟨hy,hyt⟩
-      by_contra hn
-      exact hy ⟨(h.chart 2 i).symm y,
-        ⟨ball_subset_closedBall ((h.chart 2 i).map_target hyt),hn⟩,
-        (h.chart 2 i).right_inv hyt⟩
+    exact CellChart.ofDisk_inverse (d i) (h.inj i)
   · rw [h.chart_other n i hn]
     exact RelCWComplex.continuousOn_symm n i
 
@@ -103,9 +64,9 @@ private theorem image_two (i : OldCell X 2) {S : Set (Fin 2 → ℝ)}
     h.chart 2 i '' S = d i '' {z : Disk 2 | z.val ∈ S} := by
   apply Subset.antisymm
   · rintro _ ⟨z,hz,rfl⟩
-    exact ⟨⟨z,hs hz⟩,hz,(total_apply i z (hs hz)).symm⟩
+    exact ⟨⟨z,hs hz⟩,hz,(CellChart.total_apply (d i) z (hs hz)).symm⟩
   · rintro _ ⟨z,hz,rfl⟩
-    exact ⟨z.val,hz,total_apply i _ z.property⟩
+    exact ⟨z.val,hz,CellChart.total_apply (d i) _ z.property⟩
 
 theorem chart_open (n : ℕ) (i : OldCell X n) :
     h.chart n i '' ball 0 1 = RelCWComplex.openCell n i := by
@@ -175,7 +136,7 @@ theorem dimCW (hd : DimLETwo (univ : Set X)) :
 theorem map_two (i : OldCell X 2) (z : Disk 2) :
     letI := h.cw
     @RelCWComplex.map X _ (univ : Set X) ∅ inferInstance 2 i z.val = d i z :=
-  total_apply i _ z.property
+  CellChart.total_apply (d i) _ z.property
 
 theorem map_other (n : ℕ) (i : OldCell X n) (hn : n ≠ 2) :
     let old := RelCWComplex.map n i

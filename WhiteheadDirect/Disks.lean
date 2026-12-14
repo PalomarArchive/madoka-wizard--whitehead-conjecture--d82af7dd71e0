@@ -41,13 +41,19 @@ theorem label_end (p : P) (t : ℕ) (ht : t < X.k (X.owner p)) :
 theorem used_ends (e : E × Bool) (used : U.Uses e.1) :
     ∃ i, ∃ p ∈ X.occ (X.letter i), e ∈ X.flags i p := by
   obtain ⟨p,t,ht,h⟩ := used
-  by_cases b : (U.endAt p t).2 = e.2
+  rcases end_cases (U.endAt p t).2 e.2 with b|b
   · exact ⟨W.start p,p,(W.occurs _ _).mpr rfl,(U.flags_start p e).mpr
       ⟨t,ht,Prod.ext h b⟩⟩
-  · have hb : (!(U.endAt p t).2) = e.2 := by
-      cases h₁ : (U.endAt p t).2 <;> cases h₂ : e.2 <;> simp_all
-    exact ⟨X.opp (W.start p),p,(W.occurs _ _).mpr (X.letter_opp _).symm,
-      (U.flags_end p e).mpr ⟨t,ht,Prod.ext h hb⟩⟩
+  · exact ⟨X.opp (W.start p),p,(W.occurs _ _).mpr (X.letter_opp _).symm,
+      (U.flags_end p e).mpr ⟨t,ht,Prod.ext h b⟩⟩
+
+private theorem flag_cases {i : D} {p : P} {e : E × Bool}
+    (hp : p ∈ X.occ (X.letter i)) (he : e ∈ X.flags i p) :
+    (i = W.start p ∧ ∃ t, t < X.k (X.owner p) ∧ U.endAt p t = e) ∨
+    (i = X.opp (W.start p) ∧ ∃ t, t < X.k (X.owner p) ∧ reverseEnd (U.endAt p t) = e) := by
+  rcases X.same_or_opposite ((W.occurs _ _).mp hp).symm with rfl|rfl
+  · exact .inl ⟨rfl,(U.flags_start _ _).mp he⟩
+  · exact .inr ⟨rfl,(U.flags_end _ _).mp he⟩
 
 /-- The edge set of the union of closed faces can be read from either the
 disk parametrizations or the source darts at occurrences in target words. -/
@@ -57,12 +63,7 @@ theorem uses_iff (e : E) : U.Uses e ↔ X.Uses e := by
     obtain ⟨i,p,hp,he⟩ := U.used_ends (e,true) h
     exact ⟨i,p,hp,true,he⟩
   · rintro ⟨i,p,hp,b,h⟩
-    rcases X.same_or_opposite ((W.occurs _ _).mp hp).symm with hi|hi
-    · subst i
-      obtain ⟨t,ht,he⟩ := (U.flags_start _ _).mp h
-      exact ⟨p,t,ht,congrArg Prod.fst he⟩
-    · subst i
-      obtain ⟨t,ht,he⟩ := (U.flags_end _ _).mp h
+    rcases U.flag_cases hp h with ⟨_,t,ht,he⟩|⟨_,t,ht,he⟩ <;>
       exact ⟨p,t,ht,congrArg Prod.fst he⟩
 
 include U in
@@ -71,16 +72,12 @@ theorem turns (back : ∀ p, X.other (W.start (W.next p)) (W.next p) = X.opp (W.
   reduced := reduced
   used e h := U.used_ends e ((U.uses_iff _).mpr h)
   realized i p hp e he := by
-    rcases X.same_or_opposite ((W.occurs _ _).mp hp).symm with h|h
-    · subst i
-      obtain ⟨q,rfl⟩ := X.predecessor W p
-      obtain ⟨t,ht,rfl⟩ := (U.flags_start _ _).mp he
+    rcases U.flag_cases hp he with ⟨rfl,t,ht,rfl⟩|⟨rfl,t,ht,rfl⟩
+    · obtain ⟨q,rfl⟩ := X.predecessor W p
       have hh : t < X.k (X.owner q) := by rwa [W.same] at ht
       exact ⟨U.labels _ _ ht,reverseEnd (U.endAt q t),
         (U.uses_iff _).mp ⟨q,t,hh,rfl⟩,U.joins _ _ hh,(U.label_end q t hh).trans (back q).symm⟩
-    · subst i
-      obtain ⟨t,ht,rfl⟩ := (U.flags_end _ _).mp he
-      have hh : t < X.k (X.owner (W.next p)) := by rwa [W.same]
+    · have hh : t < X.k (X.owner (W.next p)) := by rwa [W.same]
       exact ⟨U.label_end _ _ ht,U.endAt (W.next p) t,
         (U.uses_iff _).mp ⟨W.next p,t,hh,rfl⟩,(U.joins _ _ ht).symm,
         (U.labels _ _ hh).trans (W.turn p).symm⟩

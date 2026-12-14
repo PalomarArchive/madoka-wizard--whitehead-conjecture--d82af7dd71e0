@@ -85,23 +85,11 @@ section Target
 open Rose.Charts
 variable {Z : Type u} [TopologicalSpace Z] (r : C(m.tgt.carrier,Z))
 
-private def roseFaces (A B : Type) : A ≃ Cell.{u} A B 2 where
-  toFun := Cell.face
-  invFun := fun | .face j => j
-  left_inv _ := rfl
-  right_inv c := by cases c; rfl
-
-private def roseEdges (A B : Type) : B ≃ Cell.{u} A B 1 where
-  toFun := Cell.edge
-  invFun := fun | .edge l => l
-  left_inv _ := rfl
-  right_inv c := by cases c; rfl
-
 def targetSurvivingFaces :
     letI := Rose.Charts.cw P.tgt.marking
     ComponentCW.K (P.tgt.marking.subcomplex F L (P.tgt.support F L h)) r 2 ≃
       {j : Fin m.faces // j ∉ F} :=
-  surviving (roseFaces.{u} (Fin m.faces) (Fin m.letters))
+  surviving (GraphSpace.Charts.faces.{u} (V := Unit) (E := Fin m.letters) (J := Fin m.faces))
     (s := fun i => i ∈ Rose.Marking.retained F L 2)
     (p := fun j => j ∈ F) (fun _ => Iff.rfl)
 
@@ -109,19 +97,19 @@ def targetSurvivingEdges :
     letI := Rose.Charts.cw P.tgt.marking
     ComponentCW.K (P.tgt.marking.subcomplex F L (P.tgt.support F L h)) r 1 ≃
       {l : Fin m.letters // l ∉ L} :=
-  surviving (roseEdges.{u} (Fin m.faces) (Fin m.letters))
+  surviving (GraphSpace.Charts.edges.{u} (V := Unit) (E := Fin m.letters) (J := Fin m.faces))
     (s := fun i => i ∈ Rose.Marking.retained F L 1)
     (p := fun l => l ∈ L) (fun _ => Iff.rfl)
 
 @[simp] theorem keep_target_face (j : {j : Fin m.faces // j ∉ F}) :
     letI := Rose.Charts.cw P.tgt.marking
     ComponentCW.keep (P.tgt.marking.subcomplex F L (P.tgt.support F L h)) r 2
-      ((P.targetSurvivingFaces F L h r).symm j) = Cell.face j.val := rfl
+      ((P.targetSurvivingFaces F L h r).symm j) = GraphSpace.Charts.Cell.face j.val := rfl
 
 @[simp] theorem keep_target_edge (l : {l : Fin m.letters // l ∉ L}) :
     letI := Rose.Charts.cw P.tgt.marking
     ComponentCW.keep (P.tgt.marking.subcomplex F L (P.tgt.support F L h)) r 1
-      ((P.targetSurvivingEdges F L h r).symm l) = Cell.edge l.val := rfl
+      ((P.targetSurvivingEdges F L h r).symm l) = GraphSpace.Charts.Cell.edge l.val := rfl
 
 /-- Every target quotient still has exactly one vertex. -/
 @[instance_reducible] def targetSurvivingVertex :
@@ -130,7 +118,7 @@ def targetSurvivingEdges :
   letI := Rose.Charts.cw P.tgt.marking
   change Unique (Set.range fun v : Cell.{u} (Fin m.faces) (Fin m.letters) 0 =>
     r (EdgeMap.point (X := m.tgt.carrier) v).val)
-  refine ⟨⟨⟨_,Set.mem_range_self Cell.point⟩⟩,?_⟩
+  refine ⟨⟨⟨_,Set.mem_range_self (GraphSpace.Charts.Cell.point ())⟩⟩,?_⟩
   rintro ⟨_,v,rfl⟩
   cases v
   rfl

@@ -1,5 +1,6 @@
 import CyclicTowers.Realization
 import CyclicTowers.Indicability
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 
 /-!
 # The direct theorem, finite presentation tests and transfer along coverings
@@ -14,6 +15,17 @@ open Topology CyclicTowers.Topology
 open scoped Topology.Homotopy
 namespace WhiteheadDirect
 universe u
+
+/-- A homotopy equivalence identifies the fundamental groups at corresponding points. -/
+theorem equiv_no_cyclic {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : ContinuousMap.HomotopyEquiv X Y) (x : X)
+    (hx : ¬ MapsOntoZ (FundamentalGroup X x)) :
+    ¬ MapsOntoZ (FundamentalGroup Y (e x)) := by
+  let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv e
+  let φ : FundamentalGroup X x ≃* FundamentalGroup Y (e x) :=
+    E.fullyFaithfulFunctor.mulEquivEnd (FundamentalGroupoid.mk x)
+  rintro ⟨χ,hχ⟩
+  exact hx ⟨χ.comp φ.toMonoidHom,hχ.comp φ.surjective⟩
 
 /-- The finite-source hypothesis excludes infinite cyclic quotients. -/
 def NullMaps (B : Stage.{u}) : Prop :=

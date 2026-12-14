@@ -1,4 +1,6 @@
-import WhiteheadDirect.ReattachData
+import CyclicTowers.DiskPort
+import WhiteheadDirect.PeriodArcs
+import WhiteheadDirect.QuotientMoves
 
 /-!
 # Attaching a finite family of disks to a compact Hausdorff space

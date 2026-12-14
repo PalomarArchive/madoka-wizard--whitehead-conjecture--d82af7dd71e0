@@ -1,4 +1,5 @@
-import WhiteheadDirect.GraphSpaceData
+import WhiteheadDirect.CellChart
+import WhiteheadDirect.GraphSpace
 
 /-!
 # Cell structure on an attachment over a finite graph
@@ -14,6 +15,32 @@ open OAI.EilenbergGanea.CWCover (Disk diskCenter)
 open OAI.EilenbergGanea.CWCollar
 open scoped unitInterval
 noncomputable section
+namespace WhiteheadDirect.Rose.Charts
+
+def time : C(Disk 1,I) :=
+  ⟨fun z => TwoSphere.unpack z 0, (continuous_apply _).comp TwoSphere.unpack.continuous⟩
+
+theorem time_injective : Function.Injective time := by
+  intro z w h
+  have he : TwoSphere.unpack z = TwoSphere.unpack w := by
+    funext i
+    rw [Fin.eq_zero i]
+    exact h
+  exact (TwoSphere.pack_unpack z).symm.trans
+    ((congrArg TwoSphere.pack he).trans (TwoSphere.pack_unpack w))
+
+theorem time_onto (s : I) : ∃ z, time z = s := by
+  refine ⟨TwoSphere.pack (fun _ : Fin 1 => s),?_⟩
+  exact congrFun (TwoSphere.unpack_pack (fun _ : Fin 1 => s)) 0
+
+theorem time_boundary (z : Disk 1) (hz : z.val ∈ sphere 0 1) :
+    time z = 0 ∨ time z = 1 := by
+  obtain ⟨i,hi⟩ := TwoSphere.unpack_rim hz
+  rw [Fin.eq_zero i] at hi
+  exact hi
+
+end WhiteheadDirect.Rose.Charts
+
 namespace WhiteheadDirect.GraphSpace.Charts
 open Rose.Charts (time time_onto time_boundary time_injective)
 universe u
@@ -117,52 +144,18 @@ theorem higher {k : ℕ} (c : Cell.{u} V E J n) (d : Cell.{u} V E J k)
     change a.chart j x = (m.base (G.path e (time y))).val at he
     exact a.interior j x hx (he.symm ▸ Subtype.property _)
 
-open scoped Classical in
-def total (c : Cell.{u} V E J n) (z : Fin n → ℝ) : X :=
-  if h : z ∈ closedBall 0 1 then diskMap m n c ⟨z,h⟩ else diskMap m n c (diskCenter n)
+abbrev total (c : Cell.{u} V E J n) := CellChart.total (diskMap m n c)
 
 theorem total_apply (c : Cell.{u} V E J n) (z : Fin n → ℝ) (hz : z ∈ closedBall 0 1) :
-    total m c z = diskMap m n c ⟨z,hz⟩ := by
-  simp [total,hz]
+    total m c z = diskMap m n c ⟨z,hz⟩ :=
+  CellChart.total_apply (diskMap m n c) z hz
 
-theorem total_continuous (c : Cell.{u} V E J n) :
-    ContinuousOn (total m c) (closedBall 0 1) := by
-  apply continuousOn_iff_continuous_restrict.mpr
-  have he : (closedBall 0 1).domRestrict (total m c) = (diskMap m n c : Disk n → X) := by
-    funext z
-    exact total_apply m c _ z.property
-  rw [he]
-  exact (diskMap m n c).continuous
-
-theorem unique (c : Cell.{u} V E J n) {x y : Fin n → ℝ}
-    (hx : x ∈ ball 0 1) (hy : y ∈ closedBall 0 1) (he : total m c x = total m c y) :
-    x = y := by
-  rw [total_apply m c _ (ball_subset_closedBall hx),total_apply m c _ hy] at he
-  have hn : ‖x‖ < 1 := by simpa only [mem_ball,dist_zero_right] using hx
-  exact congrArg Subtype.val
-    (same m c c ⟨x,ball_subset_closedBall hx⟩ ⟨y,hy⟩ hn he).2
+private theorem disk_unique (c : Cell.{u} V E J n) (x y : Disk n) (hx : ‖x.val‖ < 1)
+    (he : diskMap m n c x = diskMap m n c y) : x = y :=
+  (same m c c x y hx he).2
 
 def chart (n : ℕ) (c : Cell.{u} V E J n) : PartialEquiv (Fin n → ℝ) X :=
-  Set.InjOn.toPartialEquiv (total m c) (ball 0 1)
-    (fun _ hx _ hy he => unique m c hx (ball_subset_closedBall hy) he)
-
-theorem inverse_continuous [T2Space X] (c : Cell.{u} V E J n) :
-    ContinuousOn (chart m n c).symm (chart m n c).target := by
-  apply _root_.continuousOn_iff.mpr
-  intro x hx t ht hxt
-  let B : Set (Fin n → ℝ) := closedBall 0 1 \ t
-  have hc : IsCompact B := (isCompact_closedBall _ _).diff ht
-  have him := hc.image_of_continuousOn ((total_continuous m c).mono sdiff_subset)
-  refine ⟨(total m c '' B)ᶜ,him.isClosed.isOpen_compl,?_,?_⟩
-  · rintro ⟨z,hz,he⟩
-    have eq := unique m c ((chart m n c).map_target hx) hz.1
-      (((chart m n c).right_inv hx).trans he.symm)
-    exact hz.2 (eq ▸ hxt)
-  · rintro y ⟨hy,hyt⟩
-    by_contra hn
-    exact hy ⟨(chart m n c).symm y,
-      ⟨ball_subset_closedBall ((chart m n c).map_target hyt),hn⟩,
-      (chart m n c).right_inv hyt⟩
+  CellChart.ofDisk (diskMap m n c) (disk_unique m c)
 
 theorem separate :
     (univ : Set (Σ n, Cell.{u} V E J n)).PairwiseDisjoint
@@ -237,7 +230,8 @@ variable [Finite J] [Finite E] [Finite V] [T2Space X]
 
 @[instance_reducible] def cw : CWComplex (univ : Set X) :=
   CWComplex.mkFinite _ (Cell.{u} V E J) (chart m) eventually_empty finite_cells
-    (fun _ _ => rfl) (fun _ => total_continuous m) (fun _ => inverse_continuous m)
+    (fun _ _ => rfl) (fun n c => CellChart.continuous (diskMap m n c))
+    (fun n c => CellChart.ofDisk_inverse (diskMap m n c) (disk_unique m c))
     (separate m) (frontier m) (cover m)
 
 def stage : Stage.{u} where
@@ -251,14 +245,5 @@ theorem finiteStage : CWComplex.Finite (stage m).carrier :=
     finite_cell := finite_cells (V := V) (E := E) (J := J) }
 
 def homeo : X ≃ₜ (stage m).carrier := (Homeomorph.Set.univ X).symm
-
-attribute [local instance] Stage.internal
-
-theorem map_stage (n : ℕ) (i : Cell.{u} V E J n) (z : Disk n) :
-    RelCWComplex.map (C := (univ : Set (stage m).carrier)) n i z.val =
-      homeo m (diskMap m n i z) := by
-  apply Subtype.ext
-  exact (RetainedCW.internal_value (stage m) n i z.val (mem_univ _)).trans
-    (total_apply m i z.val z.property)
 
 end WhiteheadDirect.GraphSpace.Charts

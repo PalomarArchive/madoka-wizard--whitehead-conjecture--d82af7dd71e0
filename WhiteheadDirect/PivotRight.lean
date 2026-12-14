@@ -1,5 +1,4 @@
 import WhiteheadDirect.PivotFinal
-import WhiteheadDirect.PivotScale
 import WhiteheadDirect.PlanLoops
 import WhiteheadDirect.PlanDrop
 
@@ -25,28 +24,20 @@ theorem rightSource (d : Scale (P.expandWords H) (m.newKeep i H)) :
       (∀ j z, q (S.A.disks.chart j z) = N.A.disks.chart j (Pause.phi (d.time j.1) z)) ∧
       ∀ x, q (S.A.base x).val = (N.A.base (g.f x)).val := by
   obtain ⟨g⟩ := (m.pivotDrop i H).map S.G N.G
-  have retain (j : Fin m.faces) (k : Fin (m.X.k j)) (a : m.expandPos H) (u v : List (m.expandPos H))
-      (word : P.expandWords H j = u ++ a :: v) (ha : m.newKeep i H a = true) (t s : I)
-      (time : (s : ℝ) * (((P.expandWords H j).filter (m.newKeep i H)).length : ℝ) =
-        ((v.filter (m.newKeep i H)).length : ℝ) + (t : ℝ)) :
-      N.A.disks.chart ⟨j,k⟩ (Rose.square s 0) =
-        (N.A.base (g.f ((P.expand H ess).walk S.G (m.expandEnds H a k.val) t))).val := by
-    obtain ⟨p,x,y,rfl,w,h⟩ := keep_interval (m.includePos i H) (P.new_list i H ess j)
-      a u v word ha t s time
+  have rim : S.Compatible g N.A.disks N.A.base (Equiv.refl _) d := by
+    refine S.compatible_of_intervals g N.A.disks N.A.base (Equiv.refl _) d
+      (P.new_list i H ess) (m.pivot_erased i H) ?_ N.sides
+    intro j k p u v w t s h
     have own := (P.pivot_mem i H j p).mp (by simp [w])
     have eq := m.pivot_lift i H p k.val (by rw [own]; exact k.isLt)
-    refine (N.bottom j k p x y w t s h).trans ?_
-    change (N.A.base ((P.finalPlan i H ess hi ho).walk N.G (m.pivotEnds i H p k.val) t)).val = _
+    refine (N.bottom j k p u v w t s h).trans ?_
+    change (N.A.base ((P.finalPlan i H ess hi ho).walk N.G (m.pivotEnds i H p k.val) t)).val =
+      (N.A.base (g.f ((P.expand H ess).walk S.G (m.expandEnds H (m.includePos i H p) k.val) t))).val
     rw [← eq]
-    obtain ⟨hx,he⟩ := m.pivotDrop_keep i H (m.pivotEnds i H p k.val).1
-    unfold Plan.walk
-    rw [show ∀ z, g.f (S.G.path (m.includeE i (m.pivotEnds i H p k.val).1) z) =
-      N.G.path (m.pivotEnds i H p k.val).1 z from fun z => by
-        have hg := g.keep ⟨_,hx⟩ z
-        rw [he] at hg
-        exact hg]
-  obtain ⟨q,hq,chart,sur,paths,_⟩ := S.drop g N.A.disks N.A.base (Equiv.refl _) (m.newKeep i H)
-    d.time d.ne d.mono d.zero d.one d.scale (m.pivot_erased i H) retain N.sides
+    exact congrArg (fun x => (N.A.base x).val)
+      (g.keep_symm (m.pivotEnds i H p k.val).1
+        (if (m.pivotEnds i H p k.val).2 then t else σ t)).symm
+  obtain ⟨q,hq,chart,sur,paths,_⟩ := S.drop g N.A.disks N.A.base (Equiv.refl _) d rim
   exact ⟨q,g,sur,paths,chart,hq⟩
 
 theorem final_vertex (v : m.pivotV i H) :

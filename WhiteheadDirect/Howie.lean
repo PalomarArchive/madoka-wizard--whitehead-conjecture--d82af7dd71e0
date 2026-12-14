@@ -1,12 +1,12 @@
 import WhiteheadDirect.Balance
+import IdentitySystem.Solution
 
 /-!
 # Exact specialization of the nonsingular systems theorem
 
-The external assertion is stated using an overgroup, simultaneous solutions
-and rational independence of the exponent rows. Here we prove that this
-form of the assertion supplies the precise input used in the proof of (A).
-There is no use of a one-equation theorem in this implication.
+The full statement is recorded here to explain the reduction to the
+identity matrix. The unconditional proof in WhiteheadDirect.IdentityBridge
+uses only the formalized identity case.
 -/
 
 open CyclicTowers.Presentation
@@ -40,28 +40,12 @@ theorem solution_iff_injective (w : Fin m → Equation G (Fin n)) :
     have h : e (Monoid.Coprod.inl g) = 1 :=
       hle ((solutionMap_eq_one w g).mp (MonoidHom.mem_ker.mp hg))
     simpa [e] using h
-  · intro inj
-    let N := Subgroup.normalClosure (Set.range w)
-    let q := QuotientGroup.mk' N
-    let x := fun j : Fin n => q (Monoid.Coprod.inr (FreeGroup.of j))
-    refine ⟨_,_,solutionMap w,x,inj,?_⟩
-    have equal : Monoid.Coprod.lift (solutionMap w) (FreeGroup.lift x) = q := by
-      apply Monoid.Coprod.hom_ext
-      · apply MonoidHom.ext
-        intro g
-        rw [MonoidHom.comp_apply, Monoid.Coprod.lift_apply_inl]
-        rfl
-      · refine FreeGroup.ext_hom _ _ fun j => ?_
-        rw [MonoidHom.comp_apply, Monoid.Coprod.lift_apply_inr, FreeGroup.lift_apply_of]
-        rfl
-    intro i
-    rw [equal]
-    exact (QuotientGroup.eq_one_iff _).mpr (Subgroup.subset_normalClosure (Set.mem_range_self i))
+  · exact IdentitySystem.solution_of_injective w
 
 def exponentRows (w : Fin m → Equation G (Fin n)) (i : Fin m) (j : Fin n) : ℚ :=
   ((exponent j (w i)).toAdd : ℚ)
 
-/-- The finite statement in reference [2], restricted to small groups. -/
+/-- Howie's conjecture for finite systems over small groups. -/
 def Howie : Prop :=
   ∀ (G : Type) [Group G] (m n : ℕ) (w : Fin m → Equation G (Fin n)),
     LinearIndependent ℚ (exponentRows w) → SimultaneousSolution w

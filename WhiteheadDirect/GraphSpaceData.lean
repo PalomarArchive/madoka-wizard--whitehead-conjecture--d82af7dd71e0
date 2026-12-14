@@ -1,11 +1,13 @@
-import WhiteheadDirect.ReattachData
+import WhiteheadDirect.GraphSpace
+import WhiteheadDirect.CollapseCharts
+import WhiteheadDirect.ConseqCells
+import WhiteheadDirect.PeriodArcs
+import WhiteheadDirect.EdgeMap
 
 /-!
-# Finite oriented graphs with parametrized cells
+# Attaching disks to a parametrized graph
 
-The two signs of an edge give its initial and terminal vertices. The
-geometric realization remembers the whole path on each edge. After
-attaching disks, these paths and vertices must be the actual CW charts.
+The vertex, edge and disk charts must agree with the given data.
 -/
 
 open Topology CyclicTowers.Topology
@@ -14,22 +16,6 @@ open scoped unitInterval
 noncomputable section
 namespace WhiteheadDirect
 universe u
-
-structure GraphSpace (V E : Type) (v : E × Bool → V) where
-  space : Type u
-  [top : TopologicalSpace space]
-  [hausdorff : T2Space space]
-  [compact : CompactSpace space]
-  point : V → space
-  path : E → C(I,space)
-  zero : ∀ e, path e 0 = point (v (e,true))
-  one : ∀ e, path e 1 = point (v (e,false))
-  pinj : Function.Injective point
-  away : ∀ e t i, path e t = point i → t = 0 ∨ t = 1
-  disj : ∀ e f s t, s ≠ 0 → s ≠ 1 → path e s = path f t → e = f ∧ s = t
-  cover : ∀ x, (∃ i, point i = x) ∨ ∃ e t, path e t = x
-
-attribute [instance] GraphSpace.top GraphSpace.hausdorff GraphSpace.compact
 
 namespace GraphSpace
 

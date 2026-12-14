@@ -1,4 +1,4 @@
-import WhiteheadDirect.GraphSpace
+import WhiteheadDirect.RetainedStage
 import WhiteheadDirect.GraphSpaceCW
 import WhiteheadDirect.GraphSpaceDisks
 
@@ -11,7 +11,8 @@ including both ends of each oriented edge.
 -/
 
 open Set Topology CyclicTowers.Topology
-open OAI.EilenbergGanea.CWCover (diskCenter)
+open OAI.EilenbergGanea.CWCover (Disk diskCenter)
+open OAI.EilenbergGanea.CWCollar
 open scoped unitInterval
 noncomputable section
 namespace WhiteheadDirect.GraphSpace
@@ -19,10 +20,24 @@ universe u
 
 attribute [local instance] Stage.internal
 
-variable {V E J : Type} {v : E × Bool → V} (G : GraphSpace.{u} V E v)
+variable {V E J : Type} {v : E × Bool → V}
   [Finite V] [Finite E] [Finite J]
 
-theorem attachDisks (r : J → C(Period.S,G.space)) : Nonempty (G.Attached r) := by
+namespace Charts
+
+variable {X : Type u} [TopologicalSpace X] [T2Space X]
+    {G : GraphSpace.{u} V E v} {a : Attachment X J 2} (m : Atlas G a)
+
+theorem map_stage (n : ℕ) (i : Cell.{u} V E J n) (z : Disk n) :
+    RelCWComplex.map (C := (univ : Set (stage m).carrier)) n i z.val =
+      homeo m (diskMap m n i z) := by
+  apply Subtype.ext
+  exact (RetainedCW.internal_value (stage m) n i z.val (mem_univ _)).trans
+    (total_apply m i z.val z.property)
+
+end Charts
+
+theorem attachDisks (G : GraphSpace.{u} V E v) (r : J → C(Period.S,G.space)) : Nonempty (G.Attached r) := by
   let e := Homeomorph.refl (G.filled r).space
   let m : Charts.Atlas G (Filled.disks G r e) := ⟨Filled.base G r e⟩
   let h := Charts.homeo m

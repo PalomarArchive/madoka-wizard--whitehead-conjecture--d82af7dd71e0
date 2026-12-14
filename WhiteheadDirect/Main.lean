@@ -1,8 +1,8 @@
 import WhiteheadDirect.PolygonalComplete
 import WhiteheadDirect.Rational
 import WhiteheadDirect.ConseqSpaces
-import WhiteheadDirect.RoseSpace
-import WhiteheadDirect.RoseCW
+import WhiteheadDirect.WordRose
+import Mathlib.GroupTheory.FreeGroup.Reduce
 
 /-!
 Theorems stated for ordinary Hausdorff CW complexes in dimension at most two.
@@ -15,13 +15,33 @@ open scoped Topology.Homotopy
 namespace WhiteheadDirect
 universe u
 
+private theorem word_product {L : Type} (w : List (L × Bool)) :
+    (w.map Plan.letter).prod = FreeGroup.mk w := by
+  induction w with
+  | nil => rfl
+  | cons a t ih =>
+    have ha : Plan.letter a = FreeGroup.mk [a] := by rcases a with ⟨l,_|_⟩ <;> rfl
+    rw [List.map_cons,List.prod_cons,ih,ha,FreeGroup.mul_mk]
+    rfl
+
 /-- The presentation tests are available unconditionally, with their
 own finite connected CW structure. -/
 theorem presentation_spaces : Rose.Spaces.{u} := by
-  intro L hL r _
-  obtain ⟨X,t,hx,_,a,⟨m⟩⟩ := Rose.build.{u} L r
+  classical
+  intro L hL r hr
+  let w (j : L) := (r j).toWord
+  have ne (j : L) : w j ≠ [] := by
+    intro he
+    apply relator_ne_one_of_injective hr.1 j
+    exact (FreeGroup.mk_toWord (x := r j)).symm.trans (congrArg FreeGroup.mk he)
+  obtain ⟨B⟩ := wordRose.{u} w ne
+  have eq : WordRose.relator w = r := by
+    funext j
+    exact (word_product (w j)).trans FreeGroup.mk_toWord
+  let m : Rose.Marking B.disks r :=
+    ⟨B.pt,B.b,B.loop,eq ▸ WordRose.reads B.b w ne B.loop B.interval,B.bottom,B.sides⟩
   obtain ⟨c,fin,two,conn⟩ := m.stage
-  exact ⟨X,t,hx,c,a,⟨m⟩,fin,two,conn⟩
+  exact ⟨B.stage.carrier,inferInstance,inferInstance,c,B.disks,⟨m⟩,fin,two,conn⟩
 
 theorem NullMaps.locally_indicable {B : Stage.{u}} (h : NullMaps B) (x : B.carrier) :
     LocallyIndicable (FundamentalGroup B.carrier x) :=

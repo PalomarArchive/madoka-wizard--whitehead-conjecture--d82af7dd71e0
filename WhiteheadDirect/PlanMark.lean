@@ -18,7 +18,7 @@ attribute [local instance] Stage.internal
 namespace Model.TargetData
 
 section Relabel
-variable {X : Type*} [TopologicalSpace X] [T2Space X] {D E : Type} [Finite D]
+variable {X : Type*} [TopologicalSpace X] [T2Space X] {D E : Type*} [Finite D]
 
 def renumberDisks (a : Attachment X E 2) [CompactSpace a.lower] (e : D ≃ E) :
     Attachment X D 2 where
@@ -63,9 +63,6 @@ end Model.TargetData
 variable {V E L J R K : Type}
 namespace Plan
 variable {W : Plan V E L J R K}
-
-def letter (a : L × Bool) : FreeGroup L :=
-  if a.2 then FreeGroup.of a.1 else (FreeGroup.of a.1)⁻¹
 
 def relator (W : Plan V E L J R K) (j : J) : FreeGroup L :=
   ((W.word j).map Plan.letter).prod

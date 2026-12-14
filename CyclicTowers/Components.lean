@@ -16,16 +16,12 @@ variable {D A V E J P : Type*} (X : Diagram D A V E J P)
 
 theorem same_or_opposite {i j : D} (he : X.letter i = X.letter j) :
     i = j ∨ i = X.opp j := by
-  by_cases h : (X.direction i).2 = (X.direction j).2
-  · exact .inl (X.direction.injective (Prod.ext he h))
+  rcases end_cases (X.direction j).2 (X.direction i).2 with h|h
+  · exact .inl (X.direction.injective (Prod.ext he h.symm))
   · right
     apply X.direction.injective
     rw [opp,Equiv.apply_symm_apply]
-    apply Prod.ext
-    · exact he
-    change (X.direction i).2 = (!(X.direction j).2)
-    revert h
-    cases (X.direction i).2 <;> cases (X.direction j).2 <;> simp
+    exact Prod.ext he h.symm
 
 /-- Transitivity of the successor on each nonempty word supplies
 predecessors without assuming that all occurrence types are finite. -/

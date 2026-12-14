@@ -1,22 +1,78 @@
 # Whitehead's asphericity conjecture in Lean 4
 
-Let $K$ be a subcomplex of an aspherical Hausdorff CW complex $L$ of
-dimension at most two. The [main theorem](WhiteheadDirect/Whitehead.lean#L40-L46)
-settles Whitehead's conjecture by proving that $K$ is aspherical.
-It also shows that the inclusion $i \colon K \hookrightarrow L$ induces
-a homomorphism on fundamental groups with locally indicable kernel.
-For every $x \in K$,
+We prove that every map from a finite connected two-complex with vanishing
+first rational homology to a subcomplex of a contractible two-complex is
+nullhomotopic. Consequently, subcomplexes of aspherical two-complexes are
+aspherical, which proves the Whitehead asphericity conjecture.
+
+This repository contains a complete Lean 4 formalization of our results.
+
+The [paper](paper/whitehead_conjecture.pdf) is by Laurent Bartholdi,
+Vasily Ionin, Artem Kuzminskiy and Roman Mikhailov.
+The [LaTeX source](paper/whitehead_conjecture.tex) is also available.
+
+## Main results
+
+Throughout, a two-complex is a Hausdorff CW complex of dimension at most two.
+Let $L$ be a two-complex, let $K$ be a subcomplex of $L$, and write
+$i \colon K \hookrightarrow L$ for the inclusion. Let $X$ be a finite
+connected two-complex.
+
+**[Theorem A](WhiteheadDirect/Whitehead.lean#L20-L30).** If $L$ is contractible
+and $H_1(X;\mathbb{Q}) = 0$, then every map $X \to K$ is nullhomotopic.
+
+**[Corollary B](WhiteheadDirect/Whitehead.lean#L33-L37).** If $L$ is contractible,
+then $K$ is aspherical and $\pi_1(K,x)$ is locally indicable for every $x \in K$.
+
+**[Corollary C](WhiteheadDirect/Whitehead.lean#L40-L46).** If $L$ is aspherical,
+then $K$ is aspherical and, for every $x \in K$, the kernel of
 
 $$
-\pi_n(K,x) = 0 \quad (n \ge 2),
-\qquad
-\ker\bigl(i_* \colon \pi_1(K,x) \to \pi_1(L,x)\bigr)
-\text{ is locally indicable}.
+i_* \colon \pi_1(K,x) \longrightarrow \pi_1(L,i(x))
 $$
 
-In other words, every nontrivial finitely generated subgroup of this
-kernel surjects onto $\mathbb{Z}$. Both $K$ and $L$ may be infinite
-or disconnected.
+is locally indicable. The first assertion settles the Whitehead asphericity
+conjecture.
+
+A space is [aspherical](CyclicTowers/Topology.lean#L515-L516) if all its
+homotopy groups in degrees at least two vanish at every base point.
+A group is [locally indicable](CyclicTowers/Topology.lean#L391-L392) if
+each of its nontrivial finitely generated subgroups surjects onto $\mathbb{Z}$.
+The Lean statements allow $K$ and $L$ to be infinite or disconnected.
+
+When $L$ is contractible, Theorem A with $X = S^2$ gives $\pi_2(K,x) = 0$.
+Applying the same theorem to [finite presentation complexes](WhiteheadDirect/ConseqSpaces.lean#L121-L139)
+gives local indicability. For aspherical $L$, apply Corollary B to the
+preimage of $K$ in the universal cover of the component of $L$ containing
+$x$. The [proof guide](docs/Proof.md) explains how this gives Corollary C.
+
+## A note on the formalization
+
+The only non-elementary input to the proof is Howie's conjecture on the
+solvability of nonsingular systems of equations over arbitrary groups.
+OpenAI proved it in a [preprint dated October 5, 2026](https://github.com/openai/math/blob/main/preprints/Nonsingular-systems-of-equations-over-arbitrary-groups-October-5-2026/nonsingular-systems-over-arbitrary-groups.pdf).
+
+Let $G$ be any group, let $F_n$ be the free group on $x_1,\ldots,x_n$, and
+let $w_1,\ldots,w_m \in G \ast F_n$. Write $a_{ij}$ for the exponent sum of
+$x_j$ in $w_i$. If the matrix $(a_{ij})$ has rank $m$ over $\mathbb{Q}$,
+then the natural homomorphism
+
+$$
+G \longrightarrow
+\frac{G \ast F_n}{\langle\!\langle w_1,\ldots,w_m \rangle\!\rangle}
+$$
+
+is injective. The denominator denotes the normal closure of the relators.
+Equivalently, the equations $w_1 = \cdots = w_m = 1$ have a simultaneous
+solution in a group containing $G$.
+
+The [Lean formalization accompanying OpenAI's proof](https://github.com/openai/math/blob/main/lean/docs/256.md)
+covers only one equation in one variable with exponent sum $1$ or $-1$.
+Our argument requires arbitrary $G$ and arbitrarily many variables, but
+it suffices to take $m = n$ and the exponent-sum matrix equal to the identity
+$I_n$. We [formalize this case](IdentitySystem/Main.lean#L39-L54) in this repository
+and [apply it directly](WhiteheadDirect/IdentityBridge.lean#L24-L33), so
+the proof requires no axioms beyond Lean's standard ones.
 
 ## Build
 
@@ -32,36 +88,6 @@ The project uses [Lean 4.36.0](lean-toolchain) and
 The default build includes an [axiom audit](WhiteheadDirect/Audit.lean)
 that permits only `propext`, `Classical.choice` and `Quot.sound`.
 
-## Main results
-
-Both conclusions follow from a theorem about maps. Let $S$ be a subcomplex
-of a contractible CW complex $E$, and let $X$ be a finite connected CW
-complex. Assume that $X$ and $E$ are Hausdorff and have dimension at most
-two. If $\pi_1(X)$ has no infinite cyclic quotient, the
-[map theorem](WhiteheadDirect/Whitehead.lean#L16-L17) says that
-every map $X \to S$ is nullhomotopic.
-
-The [proof](docs/Proof.md) compares polygonal maps by face multiplicity,
-word length and number of distinct letters. In a minimal counterexample,
-[counting marked darts](CyclicTowers/Counting.lean#L454-L463) in the union
-of the closed source faces forces its Euler characteristic to be at most
-zero. The [source hypothesis](WhiteheadDirect/CellEuler.lean#L55) forces
-it to be positive.
-
-Taking $X = S^2$ gives $\pi_2(S) = 0$. Applying the same theorem to
-[finite presentation complexes](WhiteheadDirect/ConseqSpaces.lean#L128-L146)
-with invertible rational exponent matrices gives local indicability
-of $\pi_1(S)$.
-
-| Result | Lean declaration |
-| --- | --- |
-| Every subcomplex of $L$ is aspherical | [`WhiteheadDirect.aspherical_subcomplex`](WhiteheadDirect/Whitehead.lean#L51-L55) |
-| The inclusion kernel is locally indicable | [`WhiteheadDirect.whitehead`](WhiteheadDirect/Whitehead.lean#L40-L46) |
-| The second homotopy group of $K$ vanishes | [`WhiteheadDirect.piTwo_subcomplex`](WhiteheadDirect/Whitehead.lean#L58-L63) |
-| For contractible $L$, the whole group $\pi_1(K,x)$ is locally indicable | [`WhiteheadDirect.corollaryB`](WhiteheadDirect/Whitehead.lean#L33-L37) |
-| Maps $X \to S$ are nullhomotopic if $\mathbb{Q} \otimes_{\mathbb{Z}} \pi_1(X)_{\mathrm{ab}} = 0$ | [`WhiteheadDirect.theoremA`](WhiteheadDirect/Whitehead.lean#L20-L30) |
-| Group equations with identity exponent matrix have a common solution in an overgroup | [`IdentitySystem.identity_solvable`](IdentitySystem/Main.lean#L49-L52) |
-
 ## Definitions and usage
 
 | Mathematical object | Lean declaration | Source |
@@ -71,7 +97,13 @@ of $\pi_1(S)$.
 | Local indicability | `LocallyIndicable` | [`Topology.lean`](CyclicTowers/Topology.lean#L391-L392) |
 | Rationalized abelianization | `RationalAbelianization` | [`Rational.lean`](WhiteheadDirect/Rational.lean#L20-L21) |
 
-The following example uses just the asphericity conclusion.
+In Theorem A, Lean expresses the condition $H_1(X;\mathbb{Q}) = 0$ as
+$\mathbb{Q} \otimes_{\mathbb{Z}} \pi_1(X,x)_{\mathrm{ab}} = 0$.
+This [rules out an infinite cyclic quotient](WhiteheadDirect/Rational.lean#L72-L80)
+of $\pi_1(X,x)$, which is the hypothesis used in the proof.
+
+The following example uses just the [asphericity conclusion](WhiteheadDirect/Whitehead.lean#L51-L55)
+of Corollary C.
 
 ```lean
 import WhiteheadDirect.Whitehead

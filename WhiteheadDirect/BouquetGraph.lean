@@ -1,4 +1,4 @@
-import WhiteheadDirect.GraphSpaceData
+import WhiteheadDirect.GraphSpace
 
 /-!
 # Orienting the edges of a bouquet as a graph

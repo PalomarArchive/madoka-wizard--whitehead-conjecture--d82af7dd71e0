@@ -3,6 +3,7 @@ import WhiteheadDirect.ProjectDisks
 import WhiteheadDirect.GraphDrop
 import WhiteheadDirect.GraphForest
 import WhiteheadDirect.Plan
+import WhiteheadDirect.PivotScale
 
 /-!
 # Collapsing components of the erased edges in a polygonal plan
@@ -23,50 +24,43 @@ universe u v
 
 attribute [local instance] Stage.internal
 
-variable {V E L J R K V' E' : Type} [Finite E] {W : Plan V E L J R K}
+variable {V E L J R K V' E' : Type} {W : Plan V E L J R K}
     (S : W.Space.{u}) {v' : E' × Bool → V'} {F : GraphSpace.{v} V' E' v'}
     {D : GraphDrop W.vertex v'} {Y K' : Type*} [TopologicalSpace Y]
 
-theorem drop (g : D.Map S.G F) (b : Attachment Y K' 2) (base : F.space ≃ₜ b.lower)
-    (idx : K ≃ K') (keep : R → Bool) (time : J → C(I,I))
-    (ne : ∀ j, (W.w j).filter keep ≠ []) (mono : ∀ j, Monotone (time j))
-    (zero : ∀ j, time j 0 = 0) (one : ∀ j, time j 1 = 1)
-    (scale : ∀ j (u : List R) (p : R) (v : List R), W.w j = u ++ p :: v → ∀ s t : I,
-      (s : ℝ) * ((W.w j).length : ℝ) = (v.length : ℝ) + (t : ℝ) →
-      (time j s : ℝ) * (((W.w j).filter keep).length : ℝ) =
-        ((v.filter keep).length : ℝ) + (if keep p then (t : ℝ) else 0))
+variable (g : D.Map S.G F) (b : Attachment Y K' 2) (base : F.space ≃ₜ b.lower)
+    (idx : K ≃ K') {keep : R → Bool} (d : Scale W.w keep)
+
+/-- The graph and disk projections agree on every boundary point. -/
+def Compatible : Prop :=
+  ∀ j (z : Disk 2), ‖z.val‖ = 1 → ∀ x : S.G.space,
+    S.A.disks.chart (W.face j) z = (S.A.base x).val →
+    b.chart (idx (W.face j)) (Pause.phi (d.time j.1) z) = (base (g.f x)).val
+
+/-- On the source it suffices to check surviving intervals in the shorter word. -/
+theorem compatible_of_intervals {Q : Type} {w : J → List Q} {inc : Q → R}
+    (kept : ∀ j, (W.w j).filter keep = (w j).map inc)
     (erased : ∀ p t, t < W.k (W.owner p) → keep p = false → (W.ends p t).1 ∈ D.R)
-    (retain : ∀ j (k : Fin (W.k j)) p u v, W.w j = u ++ p :: v → keep p = true →
-      ∀ t s : I, (s : ℝ) * (((W.w j).filter keep).length : ℝ) =
-        ((v.filter keep).length : ℝ) + (t : ℝ) →
+    (retain : ∀ j (k : Fin (W.k j)) p u v, w j = u ++ p :: v →
+      ∀ t s : I, (s : ℝ) * ((w j).length : ℝ) = (v.length : ℝ) + (t : ℝ) →
       b.chart (idx (W.face ⟨j,k⟩)) (Rose.square s 0) =
-        (base (g.f (W.walk S.G (W.ends p k.val) t))).val)
+        (base (g.f (W.walk S.G (W.ends (inc p) k.val) t))).val)
     (sides : ∀ a s r, s = 0 ∨ s = 1 ∨ r = 1 →
       b.chart a (Rose.square s r) = b.chart a (Rose.square 0 0)) :
-    ∃ q : C(S.A.stage.carrier,Y),
-      (∀ x, q (S.A.base x).val = (base (g.f x)).val) ∧
-      (∀ j z, q (S.A.disks.chart (W.face j) z) =
-        b.chart (idx (W.face j)) (Pause.phi (time j.1) z)) ∧
-      Function.Surjective q ∧ PathConnectedFibres q ∧
-      (Set.InjOn W.vertex {a | a.1 ∈ D.R} → ForestCollapse q) := by
+    S.Compatible g b base idx d := by
   classical
-  let l : C(S.A.disks.lower,b.lower) := ⟨fun x => base (g.f (S.A.base.symm x)),
-    base.continuous.comp (g.f.continuous.comp S.A.base.symm.continuous)⟩
-  have lab (x : S.G.space) : l (S.A.base x) = base (g.f x) := by
-    change base (g.f (S.A.base.symm (S.A.base x))) = _
-    rw [S.A.base.symm_apply_apply]
-  -- Only the restriction of this function to the lower space is used.
   let eval (a : K) (x : S.A.stage.carrier) : Y :=
-    if h : x ∈ S.A.disks.lower then (l ⟨x,h⟩).val else b.chart (idx a) (Rose.square 0 0)
+    if h : x ∈ S.A.disks.lower then (base (g.f (S.A.base.symm ⟨x,h⟩))).val
+    else b.chart (idx a) (Rose.square 0 0)
   have eval_base (a : K) (x : S.G.space) :
       eval a (S.A.base x).val = (base (g.f x)).val := by
     unfold eval
     rw [dite_eq_left (S.A.base x).property]
-    exact congrArg Subtype.val (lab x)
+    exact congrArg (fun y => (base (g.f y)).val) (S.A.base.symm_apply_apply x)
   have bottom (j : J) (k : Fin (W.k j)) (s : I) :
       eval (W.face ⟨j,k⟩) (S.A.disks.chart (W.face ⟨j,k⟩) (Rose.square s 0)) =
-      b.chart (idx (W.face ⟨j,k⟩)) (Rose.square (time j s) 0) := by
-    refine dropIntervals _ keep (ne j) (time j) (mono j) (zero j) (one j) (scale j)
+      b.chart (idx (W.face ⟨j,k⟩)) (Rose.square (d.time j s) 0) := by
+    refine dropIntervals _ keep (d.ne j) (d.time j) (d.mono j) (d.zero j) (d.one j) (d.scale j)
       (fun r => eval (W.face ⟨j,k⟩) (S.A.disks.chart (W.face ⟨j,k⟩) (Rose.square r 0)))
       (fun r => b.chart (idx (W.face ⟨j,k⟩)) (Rose.square r 0)) ?_ ?_ s
     · intro p u v w gone x y hx hx' hy hy'
@@ -79,25 +73,42 @@ theorem drop (g : D.Map S.G F) (b : Attachment Y K' 2) (base : F.space ≃ₜ b.
       rw [S.bottom j k p u v w tx x (add_sub_cancel _ _).symm,
         S.bottom j k p u v w ty y (add_sub_cancel _ _).symm,eval_base,eval_base]
       exact congrArg (fun z => (base z).val) ((g.erase e _).trans (g.erase e _).symm)
-    · intro p u v w kept t x r hx hr
-      rw [S.bottom j k p u v w t x hx,eval_base,retain j k p u v w kept t r hr]
-  let τ (a : K) := time (W.face.symm a).1
+    · intro p u v he hp t x r hx hr
+      rw [S.bottom j k p u v he t x hx,eval_base]
+      obtain ⟨q,a,c,rfl,word,h⟩ := keep_interval inc (kept j) p u v he hp t r hr
+      exact (retain j k q a c word t r h).symm
+  rintro ⟨j,k⟩ z hz x hx
+  have h := dropRim (d.time j) (d.zero j) (d.one j)
+    (fun w => eval (W.face ⟨j,k⟩) (S.A.disks.chart (W.face ⟨j,k⟩) w))
+    (b.chart (idx (W.face ⟨j,k⟩))) (bottom j k)
+    (fun u v hs => congrArg (eval _) (S.sides _ u v hs)) (sides _) z hz
+  exact h.symm.trans ((congrArg (eval _) hx).trans (eval_base _ x))
+
+theorem drop [Finite E] (compatible : S.Compatible g b base idx d) :
+    ∃ q : C(S.A.stage.carrier,Y),
+      (∀ x, q (S.A.base x).val = (base (g.f x)).val) ∧
+      (∀ j z, q (S.A.disks.chart (W.face j) z) =
+        b.chart (idx (W.face j)) (Pause.phi (d.time j.1) z)) ∧
+      Function.Surjective q ∧ PathConnectedFibres q ∧
+      (Set.InjOn W.vertex {a | a.1 ∈ D.R} → ForestCollapse q) := by
+  classical
+  let l : C(S.A.disks.lower,b.lower) := ⟨fun x => base (g.f (S.A.base.symm x)),
+    base.continuous.comp (g.f.continuous.comp S.A.base.symm.continuous)⟩
+  have lab (x : S.G.space) : l (S.A.base x) = base (g.f x) := by
+    change base (g.f (S.A.base.symm (S.A.base x))) = _
+    rw [S.A.base.symm_apply_apply]
+  let τ (a : K) := d.time (W.face.symm a).1
   have rim (a : K) (z : Disk 2) (hz : ‖z.val‖ = 1) :
       b.chart (idx a) (Pause.phi (τ a) z) =
         (l ⟨S.A.disks.chart a z,S.A.disks.boundary a z hz⟩).val := by
-    obtain ⟨⟨j,k⟩,rfl⟩ := W.face.surjective a
-    have hτ : τ (W.face ⟨j,k⟩) = time j := by simp [τ]
-    rw [hτ]
-    have h := dropRim (time j) (zero j) (one j)
-      (fun w => eval (W.face ⟨j,k⟩) (S.A.disks.chart (W.face ⟨j,k⟩) w))
-      (b.chart (idx (W.face ⟨j,k⟩))) (bottom j k)
-      (fun u v hs => congrArg (eval _) (S.sides _ u v hs)) (sides _) z hz
-    refine h.symm.trans ?_
-    unfold eval
-    rw [dite_eq_left (S.A.disks.boundary _ _ hz)]
+    obtain ⟨j,rfl⟩ := W.face.surjective a
+    obtain ⟨x,hx⟩ := S.A.base.surjective ⟨S.A.disks.chart (W.face j) z,S.A.disks.boundary _ _ hz⟩
+    rw [← hx,lab]
+    simp only [τ,Equiv.symm_apply_apply]
+    exact compatible j z hz x (congrArg Subtype.val hx.symm)
   obtain ⟨q,low,chart,sur,fibres⟩ := projectDisks S.A.disks b idx l τ
-    (fun a => mono (W.face.symm a).1) (fun a => zero (W.face.symm a).1)
-    (fun a => one (W.face.symm a).1) rim
+    (fun a => d.mono (W.face.symm a).1) (fun a => d.zero (W.face.symm a).1)
+    (fun a => d.one (W.face.symm a).1) rim
   have onto : Function.Surjective l := by
     intro y
     obtain ⟨x,rfl⟩ := base.surjective y

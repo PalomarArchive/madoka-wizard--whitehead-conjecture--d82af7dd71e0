@@ -1,6 +1,5 @@
 import WhiteheadDirect.PivotGraph
 import WhiteheadDirect.PivotLists
-import WhiteheadDirect.PivotScale
 import WhiteheadDirect.PlanDrop
 import WhiteheadDirect.OriginalGraph
 
@@ -37,29 +36,19 @@ theorem leftSource :
   have edge (a : m.End) (t : I) :
       (base (g.f ((P.expand H ess).walk S.G (.inl a.1,a.2) t))).val =
         m.walk P.src.edge a t := by
-    obtain ⟨h,hh⟩ := m.oldDrop_keep H a.1
-    have hg := g.keep ⟨.inl a.1,h⟩ (if a.2 then t else σ t)
-    rw [hh] at hg
-    exact (congrArg (fun x => (base x).val) hg).trans (walk_old P a t)
-  have erased (p : m.expandPos H) (t : ℕ) (_ : t < m.X.k (m.expandOwner H p))
-      (h : m.oldKeep H p = false) : (m.expandEnds H p t).1 ∈ (m.oldDrop H).R := by
-    rcases p with p|p
-    · contradiction
-    · exact trivial
-  have retain (j : Fin m.faces) (k : Fin (m.X.k j)) (p : m.expandPos H) (u v)
-      (w : (P.expand H ess).w j = u ++ p :: v) (hp : m.oldKeep H p = true)
-      (t s : I) (time : (s : ℝ) * ((((P.expand H ess).w j).filter (m.oldKeep H)).length : ℝ) =
-        ((v.filter (m.oldKeep H)).length : ℝ) + (t : ℝ)) :
-      m.faceAt (P.face ⟨j,k⟩) (Rose.square s 0) =
-        (base (g.f ((P.expand H ess).walk S.G (m.expandEnds H p k.val) t))).val := by
-    obtain ⟨q,x,y,rfl,word,hr⟩ := keep_interval _ (P.old_list H ess j) p u v w hp t s time
-    exact (P.bottom j k q x y word t s hr).trans (edge (m.disks.endAt q k.val) t).symm
-  have sides (a : RelCWComplex.cell m.src.carrier 2) (s r : I)
-      (h : s = 0 ∨ s = 1 ∨ r = 1) : b.chart a (Rose.square s r) = b.chart a (Rose.square 0 0) := by
-    obtain ⟨j,rfl⟩ := P.face.surjective a
-    exact P.sides j s r h
-  obtain ⟨p,hp,hd,_,_,hf⟩ := S.drop (D := m.oldDrop H) g b base P.face (m.oldKeep H)
-    d.time d.ne d.mono d.zero d.one d.scale erased retain sides
+    exact (congrArg (fun x => (base x).val)
+      (g.keep_symm a.1 (if a.2 then t else σ t))).trans (walk_old P a t)
+  have rim : S.Compatible g b base P.face d := by
+    refine S.compatible_of_intervals g b base P.face d (P.old_list H ess) ?_ ?_ ?_
+    · rintro (p|p) t ht h
+      · cases h
+      · exact trivial
+    · intro j k p u v word t s hr
+      exact (P.bottom j k p u v word t s hr).trans (edge (m.disks.endAt p k.val) t).symm
+    · intro a s r h
+      obtain ⟨j,rfl⟩ := P.face.surjective a
+      exact P.sides j s r h
+  obtain ⟨p,hp,hd,_,_,hf⟩ := S.drop g b base P.face d rim
   refine ⟨p,hf (m.old_matching H),hd,fun a t => (hp _).trans (edge a t),?_⟩
   intro v t
   have he := g.erase ⟨.inr v,trivial⟩ t

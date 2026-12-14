@@ -20,6 +20,16 @@ namespace WhiteheadDirect
 universe u
 noncomputable section
 
+theorem relator_ne_one_of_injective {J B : Type} {r : J → FreeGroup B}
+    (inj : Function.Injective (boundary ℚ r)) (j : J) : r j ≠ 1 := by
+  classical
+  intro he
+  have hz : (Finsupp.single j (1 : ℚ)) = 0 := by
+    apply inj
+    simp [boundary,he]
+  have := DFunLike.congr_fun hz j
+  simp at this
+
 /-- The finite identity-matrix specialization of the coefficient theorem
 is enough. Only coefficient groups with balanced rationally acyclic
 presentations will be needed. -/
@@ -256,11 +266,8 @@ theorem support_le (F : Finset J) (L : Finset A) (hs : Supported X F L) :
 the rational boundary. -/
 theorem nonempty_word (j : J) : Y.words j ≠ [] := by
   intro hj
-  have hz : (Finsupp.single j (1 : ℚ)) = 0 := by
-    apply Y.inj
-    simp [boundary,hj,readWord]
-  have := DFunLike.congr_fun hz j
-  simp at this
+  apply relator_ne_one_of_injective Y.inj j
+  simp [hj,readWord]
 
 /-- The data needed to collapse a balanced support. The next step,
 turning this algebraic information into a geometric contraction, is separate. -/

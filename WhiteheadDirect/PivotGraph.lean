@@ -57,10 +57,6 @@ theorem old_matching :
     have hb : b = c := by simpa using congrArg Bool.not hbc
     rw [hb]
 
-theorem oldDrop_keep (e : Fin m.edges) :
-    ∃ h, (m.oldDrop H).edge ⟨.inl e,h⟩ = e :=
-  ⟨fun h => h.elim,rfl⟩
-
 theorem includeE_keep (e : m.pivotE i) : m.includeE i e ∉ m.pivotR i := by
   rcases e with e|j
   · exact e.property
@@ -89,9 +85,5 @@ def pivotDrop : GraphDrop (m.expandVertex H) (m.pivotVertex i H) where
       exact Quotient.sound (glue e b c))
     exact (@Quotient.eq _ s x y).mp (congrArg f he)
   ends := by rintro ⟨e|j,h⟩ b <;> rfl
-
-theorem pivotDrop_keep (e : m.pivotE i) :
-    ∃ h, (m.pivotDrop i H).edge ⟨m.includeE i e,h⟩ = e :=
-  ⟨m.includeE_keep i e,(m.pivotEdges i).apply_symm_apply e⟩
 
 end WhiteheadDirect.Model

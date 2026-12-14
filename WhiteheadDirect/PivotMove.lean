@@ -36,17 +36,11 @@ theorem pivot (ess : m.Essential) (i : Fin m.dirs) (H : Finset (Fin m.dirs))
   obtain ⟨S⟩ := Plan.space.{u} (P.expand H ess)
   obtain ⟨T⟩ := Plan.space.{u} (P.expandTarget H ess)
   obtain ⟨N⟩ := Plan.space.{u} (P.finalPlan i H ess hi ho)
-  obtain ⟨g,ge,gd⟩ := P.expandedMap H ess S T
-  have old (j : Fin m.faces) : (P.expandWords H j).filter (m.oldKeep H) ≠ [] := by
-    change ((P.expand H ess).w j).filter _ ≠ []
-    rw [P.old_list]
-    simpa only [ne_eq,List.map_eq_nil_iff] using P.nonempty_word j
-  have new (j : Fin m.faces) : (P.expandWords H j).filter (m.newKeep i H) ≠ [] := by
-    change ((P.expand H ess).w j).filter _ ≠ []
-    rw [P.new_list]
-    simpa only [ne_eq,List.map_eq_nil_iff] using P.pivot_nonempty i H hi ho j
-  obtain ⟨p,r,hp,left⟩ := P.leftSquare H ess S T g ge gd (Scale.build _ _ old)
-  obtain ⟨q,s,hq,paths,hs,right⟩ := P.rightSquare i H ess hi ho S N T g ge gd (Scale.build _ _ new)
+  obtain ⟨g⟩ := P.expandedMap H ess S T
+  obtain ⟨p,r,hp,left⟩ := P.leftSquare H ess S T g
+    (Scale.build (P.old_list H ess) P.nonempty_word)
+  obtain ⟨q,s,hq,paths,hs,right⟩ := P.rightSquare i H ess hi ho S N T g
+    (Scale.build (P.new_list i H ess) (P.pivot_nonempty i H hi ho))
   let : CWComplex.Finite (univ : Set S.A.stage.carrier) := finite_internal _ S.A.finite
   let : CWComplex.Finite (univ : Set T.A.stage.carrier) := finite_internal _ T.A.finite
   obtain ⟨a,rfl⟩ := hp.equiv
@@ -57,9 +51,8 @@ theorem pivot (ess : m.Essential) (i : Fin m.dirs) (H : Finset (Fin m.dirs))
   refine ⟨C.model N sc (.inr v),C.marked N sc (.inr v) (P.pivotAmbient i H hi ho),
     ⟨P.pivotCounts i H ess hi ho C N sc (.inr v)⟩,?_⟩
   rintro ⟨x,hx⟩
-  have none := retract_no_cyclic (A := m.src) (B := S.A.stage) a.invFun a.toFun
-    a.left_inv m.sc hc x hx
-  have essential : ¬ g.Nullhomotopic := essential_of_projection a r (by rw [left]) ess
+  have none := equiv_no_cyclic a.symm x hx
+  have essential : ¬ g.map.Nullhomotopic := essential_of_projection a r (by rw [left]) ess
   exact ⟨⟨_,quotient_no_cyclic (A := S.A.stage) (B := N.A.stage) q S.A.finite hc hq paths _ none⟩,
     essential_of_square (g := N.f) q b (by rw [right]) essential⟩
 

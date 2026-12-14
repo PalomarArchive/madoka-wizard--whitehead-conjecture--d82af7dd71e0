@@ -1,6 +1,5 @@
 import WhiteheadDirect.PivotRight
 import WhiteheadDirect.PivotSquare
-import WhiteheadDirect.PivotTargets
 
 /-!
 # The square on the new side of the common expansion
@@ -21,55 +20,51 @@ attribute [local instance] Stage.internal
 variable {m : Model.{u}} (P : Polygon m) (i : Fin m.dirs) (H : Finset (Fin m.dirs))
     (ess : m.Essential) (hi : i ∈ H) (ho : m.X.opp i ∉ H)
     (S : (P.expand H ess).Space.{u}) (N : (P.finalPlan i H ess hi ho).Space.{u})
+    (T : (P.expandTarget H ess).Space.{u}) (g : P.ExpandedMap H ess S T)
 
-theorem projected_edge (f : (m.pivotDrop i H).Map S.G N.G)
-    (e : Fin m.edges ⊕ Fin m.vertices) (t : I) :
-    N.f (N.A.base (f.f (S.G.path e t))).val =
-      match e with
-      | .inl a => if m.X.letter (m.X.label (a,true)) = m.X.letter i then N.B.pt.val else
-          (N.B.b.edge (m.X.letter (m.X.label (a,true)))
-            (if (m.X.direction (m.X.label (a,true))).2 then t else unitInterval.symm t)).val
-      | .inr _ => (N.B.b.edge (m.X.letter i)
-          (if (m.X.direction i).2 then t else unitInterval.symm t)).val := by
-  have kept (a : m.pivotE i) :
-      f.f (S.G.path (m.includeE i a) t) = N.G.path a t := by
-    obtain ⟨h,he⟩ := m.pivotDrop_keep i H a
-    exact (f.keep ⟨_,h⟩ t).trans (congrArg (fun x => N.G.path x t) he)
-  cases e with
-  | inl a =>
-    by_cases h : m.X.letter (m.X.label (a,true)) = m.X.letter i
-    · simp only [if_pos h]
-      have he := f.erase ⟨.inl a,h⟩ t
-      exact (congrArg (fun x => N.f (N.A.base x).val) he).trans
-        (P.final_vertex i H ess hi ho N _)
-    · simp only [if_neg h]
-      let b : m.pivotE i := .inl ⟨a,h⟩
-      exact (congrArg (fun x => N.f (N.A.base x).val) (kept b)).trans (N.edge (b,true) t)
-  | inr v =>
-    exact (congrArg (fun x => N.f (N.A.base x).val) (kept (.inr v))).trans
-      (N.edge (.inr v,true) t)
-
-variable
-    (T : (P.expandTarget H ess).Space.{u}) (g : C(S.A.stage.carrier,T.A.stage.carrier))
-    (ge : ∀ a t, g (S.A.base ((P.expand H ess).walk S.G a t)).val =
-      (T.A.base ((P.expandTarget H ess).walk T.G (m.expandLabel a) t)).val)
-    (gd : ∀ j z, g (S.A.disks.chart j z) = T.A.disks.chart j.1 z)
-
-include ge gd in
 theorem rightSquare (d : Scale (P.expandWords H) (m.newKeep i H)) :
     ∃ (q : C(S.A.stage.carrier,N.A.stage.carrier)) (r : C(T.A.stage.carrier,N.B.stage.carrier)),
-      Function.Surjective q ∧ PathConnectedFibres q ∧ ForestCollapse r ∧ N.f.comp q = r.comp g := by
-  obtain ⟨q,f,hq,paths,dq,eq⟩ := P.rightSource i H ess hi ho S N d
-  obtain ⟨r,hr,dr,er⟩ := P.rightTarget i H ess hi ho T N d
-  refine ⟨q,r,hq,paths,hr,P.square H ess S T g ge gd _ _ ?_ ?_⟩
-  · intro a t
-    rw [ContinuousMap.comp_apply,eq,P.projected_edge i H ess hi ho S N f]
-    cases a with
-    | inl a => exact (er (.inl (m.X.letter (m.X.label (a,true))))
-        (if (m.X.direction (m.X.label (a,true))).2 then t else unitInterval.symm t)).symm
-    | inr v => exact (er (.inr ()) t).symm
-  · intro j z
-    rw [ContinuousMap.comp_apply,dq,dr]
-    exact N.disk j _
+      Function.Surjective q ∧ PathConnectedFibres q ∧ ForestCollapse r ∧ N.f.comp q = r.comp g.map := by
+  obtain ⟨q,h,hq,paths,dq,eq⟩ := P.rightSource i H ess hi ho S N d
+  let : CompactSpace N.B.disks.lower := Rose.compact_graph N.B.b
+  let sign (l : Fin m.letters) := if l = m.X.letter i then (m.X.direction i).2 else true
+  let F := N.B.b.asGraph sign
+  obtain ⟨f⟩ := (m.baseNew i H hi ho).map T.G F
+  let l : C(T.G.space,N.B.disks.lower) := f.f
+  have keep (a) (ha : a ≠ m.X.letter i) (t) :
+      l (T.G.path (.inl a) t) = N.B.b.edge a t := by
+    refine (f.keep ⟨.inl a,mt (m.baseNew_mem_inl i H hi ho a).mp ha⟩ t).trans ?_
+    change (N.B.b.asGraph sign).path a t = _
+    rw [Rose.Bouquet.asGraph_path]
+    simp [sign,ha]
+    rfl
+  have join (t) : l (T.G.path (.inr ()) t) =
+      N.B.b.edge (m.X.letter i) (if (m.X.direction i).2 then t else σ t) := by
+    refine (f.keep ⟨.inr (),m.baseNew_mem_inr i H hi ho ()⟩ t).trans ?_
+    change (N.B.b.asGraph sign).path (m.X.letter i) t = _
+    rw [Rose.Bouquet.asGraph_path]
+    simp [sign]
+    rfl
+  have retained (a : m.pivotE i) (t : I) :
+      (N.f.comp q) (S.A.base (S.G.path (m.includeE i a) t)).val =
+        (N.B.b.edge (m.pivotLabel i (a,true)).1
+          (if (m.pivotLabel i (a,true)).2 then t else σ t)).val := by
+    rw [ContinuousMap.comp_apply,eq]
+    exact (congrArg (fun x => N.f (N.A.base x).val) (h.keep_symm a t)).trans (N.edge (a,true) t)
+  obtain ⟨r,hr,forest⟩ := g.square (N.f.comp q) N.B.disks f (Homeomorph.refl _) d
+    (by
+      rintro (a|v) t
+      · let j := m.X.letter (m.X.label (a,true))
+        let s := if (m.X.direction (m.X.label (a,true))).2 then t else σ t
+        by_cases ha : j = m.X.letter i
+        · have erase : l (T.G.path (.inl j) s) = N.B.pt :=
+            f.erase ⟨_,(m.baseNew_mem_inl i H hi ho j).mpr ha⟩ s
+          rw [ContinuousMap.comp_apply,eq]
+          exact (congrArg (fun x => N.f (N.A.base x).val) (h.erase ⟨.inl a,ha⟩ t)).trans
+            ((P.final_vertex i H ess hi ho N _).trans (congrArg Subtype.val erase.symm))
+        · exact (retained (.inl ⟨a,ha⟩) t).trans (congrArg Subtype.val (keep j ha s).symm)
+      · exact (retained (.inr v) t).trans (congrArg Subtype.val (join t).symm))
+    (by intro j z; rw [ContinuousMap.comp_apply,dq]; exact N.disk j _)
+  exact ⟨q,r,hq,paths,forest (m.baseNew_matching i H hi ho),hr⟩
 
 end WhiteheadDirect.Model.Polygon

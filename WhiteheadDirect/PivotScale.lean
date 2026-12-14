@@ -18,10 +18,14 @@ structure Scale {J R : Type} (w : J → List R) (keep : R → Bool) where
     (time j s : ℝ) * (((w j).filter keep).length : ℝ) =
       ((v.filter keep).length : ℝ) + (if keep p then (t : ℝ) else 0)
 
-def Scale.build {J R : Type} (w : J → List R) (keep : R → Bool)
-    (ne : ∀ j, (w j).filter keep ≠ []) : Scale w keep :=
-  let ht := fun j => pauseTime _ _ (ne j)
-  ⟨fun j => (ht j).choose,ne,fun j => (ht j).choose_spec.1,
+/-- A nonempty projected word supplies the same time change on source and target. -/
+def Scale.build {J R Q : Type} {w : J → List R} {keep : R → Bool} {v : J → List Q}
+    {inc : Q → R} (eq : ∀ j, (w j).filter keep = (v j).map inc)
+    (ne : ∀ j, v j ≠ []) : Scale w keep :=
+  have h : ∀ j, (w j).filter keep ≠ [] :=
+    fun j => by simpa only [eq,ne_eq,List.map_eq_nil_iff] using ne j
+  let ht := fun j => pauseTime _ _ (h j)
+  ⟨fun j => (ht j).choose,h,fun j => (ht j).choose_spec.1,
     fun j => (ht j).choose_spec.2.1,fun j => (ht j).choose_spec.2.2.1,
     fun j => (ht j).choose_spec.2.2.2⟩
 

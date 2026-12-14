@@ -59,11 +59,14 @@ def expandTarget (ess : m.Essential) :
   joins p _ _ := P.baseJoin H ess p
   onto := Function.surjective_id
 
+structure ExpandedMap (S : (P.expand H ess).Space.{u}) (T : (P.expandTarget H ess).Space.{u}) where
+  map : C(S.A.stage.carrier,T.A.stage.carrier)
+  edge : ∀ a t, map (S.A.base ((P.expand H ess).walk S.G a t)).val =
+    (T.A.base ((P.expandTarget H ess).walk T.G (m.expandLabel a) t)).val
+  disk : ∀ j z, map (S.A.disks.chart j z) = T.A.disks.chart j.1 z
+
 theorem expandedMap (S : (P.expand H ess).Space.{u}) (T : (P.expandTarget H ess).Space.{u}) :
-    ∃ g : C(S.A.stage.carrier,T.A.stage.carrier),
-      (∀ a t, g (S.A.base ((P.expand H ess).walk S.G a t)).val =
-        (T.A.base ((P.expandTarget H ess).walk T.G (m.expandLabel a) t)).val) ∧
-      ∀ j z, g (S.A.disks.chart j z) = T.A.disks.chart j.1 z := by
+    Nonempty (P.ExpandedMap H ess S T) := by
   obtain ⟨f,_,edge⟩ := m.expandedGraph H S.G T.G
   have walk (a : (Fin m.edges ⊕ Fin m.vertices) × Bool) (t : I) :
       f ((P.expand H ess).walk S.G a t) =
@@ -98,7 +101,7 @@ theorem expandedMap (S : (P.expand H ess).Space.{u}) (T : (P.expandTarget H ess)
     obtain ⟨x,hx,hy⟩ := agree
     exact hy.trans ((base x).symm.trans (congrArg l (Subtype.ext hx.symm)))
   obtain ⟨g,hl,hd⟩ := Cells.glue S.A.disks l (fun j => T.A.disks.chart j.1) rim
-  refine ⟨g,?_,hd⟩
+  refine ⟨⟨g,?_,hd⟩⟩
   intro a t
   rw [hl,base,walk]
 
