@@ -124,3 +124,82 @@ Use `import WhiteheadDirect` for the full library. The [proof map](docs/Proof.md
 explains how the group equations enter the geometric argument. The
 [development notes](docs/Development.md) cover individual build targets,
 axiom checks and source credits.
+
+## Statement conventions and comparison with Whitehead's question
+
+The three declarations selected for Palomar are Theorem A and Corollaries B
+and C above. Theorem A asserts nullhomotopy of every map from a finite
+connected two-complex with vanishing first rational homology to a subcomplex
+of a contractible two-complex. Corollary B gives asphericity and local
+indicability for subcomplexes of contractible two-complexes. Corollary C
+gives asphericity for subcomplexes of aspherical two-complexes, together with
+local indicability of the kernel of the induced fundamental-group map.
+
+Whitehead's 1941 question asks whether every subcomplex of an aspherical
+two-dimensional complex is aspherical. The first conclusion of Corollary C
+is this assertion. The Lean statement does not assume that the subcomplex
+or ambient complex is finite or connected; it states higher-homotopy
+vanishing and the kernel conclusion at every base point.
+
+The formal statement uses a Hausdorff space with a Mathlib CW structure on
+`Set.univ` and no cells above dimension two. Asphericity means that all
+homotopy groups in degrees at least two vanish. The paper's introduction
+uses the equivalent contractible-universal-cover definition for connected
+CW complexes; that equivalence is not part of this formalization. Likewise,
+the first-rational-homology hypothesis is represented by
+`Subsingleton (ℚ ⊗[ℤ] Additive (Group.Abelianization (FundamentalGroup X x)))`;
+the comparison with singular homology is not formalized. Theorem A places
+its source and ambient space in the same universe. These are explicit
+statement conventions and scope qualifications, not additional mathematical
+hypotheses hidden in the proof.
+
+The group-theoretic input is proved within this repository in the case of
+an identity exponent-sum matrix. The full nonsingular-matrix theorem of
+the cited OpenAI preprint is not formalized here. None of the three
+advertised Lean theorems assumes that theorem as a hypothesis or axiom.
+
+## Literature and provenance
+
+The account below follows the introduction and bibliography of
+[`paper/whitehead_conjecture.tex`](paper/whitehead_conjecture.tex).
+Whitehead posed the question in *On adding relations to homotopy groups*,
+Annals of Mathematics (2) **42** (1941), 409–428. Earlier positive results
+under restrictions on the fundamental group include Cockcroft,
+*On two-dimensional aspherical complexes* (1954), Adams, *A new proof of a
+theorem of W. H. Cockcroft* (1955), and Howie, *On locally indicable groups*
+(1982). Bogley's *J. H. C. Whitehead's asphericity question* (1993),
+pp. 309–334 in LMS Lecture Note Series 197, provides a survey.
+
+The connection with equations over groups is developed in Howie's
+*On pairs of 2-complexes and systems of equations over groups*,
+Journal für die reine und angewandte Mathematik **324** (1981), 165–174.
+The paper uses the OpenAI preprint *Nonsingular systems of equations over
+arbitrary groups* (5 October 2026). Its accompanying formalization covers
+one equation in one variable; the present development proves the
+identity-matrix system case used by its argument. The question also connects
+to the asphericity of ribbon-disc complements, discussed in Howie's
+*On the asphericity of ribbon disc complements* (1985), and to
+Bestvina–Brady's *Morse theory and finiteness properties of groups* (1997).
+These connections place the result in geometric topology, algebraic
+topology and combinatorial group theory.
+
+The informal proof is the authors' preprint, not a refereed publication.
+The formalization reuses and adapts material from OpenAI Math at
+`0a7d702ba75db81ba09de7600adeefcd637588c1` and Tau Ceti at
+`22551463964c5558f34eb05c0bf847b3daa36760`; see the retained file headers,
+`NOTICE`, and [development notes](docs/Development.md).
+The repository is released under Apache-2.0 with the authors' consent.
+
+## Production and review
+
+Vasily Ionin is the formalization author. Laurent Bartholdi is the
+responsible maintainer for this Palomar preparation. The maintainer credits
+Astra 6.3 and Claude Opus 5.2 with mathematics and writing. The paper's
+existing AI-use statement specifically names ChatGPT 6.3 Astra for assistance
+with the main proofs and initial manuscript.
+
+TODO(maintainers): describe any AI assistance used specifically for the
+original Lean development, and the human statement/proof review completed
+before submission. Mathematical/manuscript assistance alone does not
+establish either of those facts. The Palomar automated review, if later
+requested, is separate from human review and from mechanical checking.
