@@ -1,10 +1,11 @@
 # Whitehead's asphericity conjecture in Lean 4
 
 Let $K$ be a subcomplex of an aspherical Hausdorff CW complex $L$ of
-dimension at most two. Whitehead's conjecture asserts that $K$ is
-aspherical. The [main theorem](WhiteheadDirect/Whitehead.lean#L40-L46)
-also describes the kernel of the map induced by the inclusion
-$i \colon K \hookrightarrow L$. For every $x \in K$,
+dimension at most two. The [main theorem](WhiteheadDirect/Whitehead.lean#L40-L46)
+settles Whitehead's conjecture by proving that $K$ is aspherical.
+It also shows that the inclusion $i \colon K \hookrightarrow L$ induces
+a homomorphism on fundamental groups with locally indicable kernel.
+For every $x \in K$,
 
 $$
 \pi_n(K,x) = 0 \quad (n \ge 2),
