@@ -1,0 +1,71 @@
+import WhiteheadDirect.CapPlan
+import WhiteheadDirect.Tile
+
+/-!
+# The inner cone of a simplicial cap
+-/
+open Set Topology
+open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
+open scoped unitInterval Classical
+noncomputable section
+namespace WhiteheadDirect
+universe u
+
+variable {K L F : Type u} {D : Simplices K L}
+
+namespace CapPlan
+open Tile
+variable (P : CapPlan D F) (j : F) (i : Fin (P.n j))
+local notation "N" => RimGrid.next (P.grid j)
+local notation "A" => P.old (P.p j i)
+local notation "B" => P.old (P.p j (N i))
+local notation "U" => P.ring j i
+local notation "V" => P.ring j (N i)
+local notation "C₀" => P.center j
+
+theorem diff : U ≠ V := by
+  rw [ne_eq,P.ring_inj]
+  exact ((P.grid j).apart i).symm
+
+def core (r s : I) : P.shape.Space where
+  val := wt C₀ (1-r) + wt U ((r : ℝ)*(1-s)) + wt V ((r : ℝ)*s)
+  property := by
+    refine ⟨.inr (⟨j,i⟩,0),Tile.mem (a := C₀) (b := U) (c := V)
+      ?_ ?_ ?_ (sub_nonneg.mpr r.2.2) (mul_nonneg r.2.1 (sub_nonneg.mpr s.2.2))
+      (mul_nonneg r.2.1 s.2.1) (by ring)⟩ <;> simp [shape,tile]
+
+theorem continuous_core : Continuous fun z : I × I => P.core j i z.1 z.2 := by
+  apply Tile.continuous_tile (.inr (⟨j,i⟩,0))
+  · exact ((continuous_wt _ (by fun_prop)).add (continuous_wt _ (by fun_prop))).add
+      (continuous_wt _ (by fun_prop))
+  · intro z
+    obtain ⟨r,s⟩ := z
+    exact Tile.mem (a := C₀) (b := U) (c := V)
+      (by simp [shape,tile]) (by simp [shape,tile]) (by simp [shape,tile])
+      (sub_nonneg.mpr r.2.2) (mul_nonneg r.2.1 (sub_nonneg.mpr s.2.2))
+      (mul_nonneg r.2.1 s.2.1) (by ring)
+
+theorem core_zero (s : I) : (P.core j i 0 s).val = wt C₀ 1 := by simp [core]
+theorem core_one (s : I) : (P.core j i 1 s).val = wt U (1-s) + wt V s := by simp [core]
+
+theorem core_join (r : I) : P.core j i r 1 = P.core j (N i) r 0 := by
+  apply Simplices.Space.ext
+  simp [core]
+
+theorem core_onto (y : P.shape.simplex (.inr (⟨j,i⟩,0))) :
+    ∃ r s, (P.core j i r s).val = y.val := by
+  obtain ⟨a,b,c,ha,hb,hc,one,eq⟩ := Tile.cover (a := C₀) (b := U) (c := V)
+    (by ext; simp [shape,tile]) (P.center_ne_ring j j _) (P.diff j i) y
+  let r : I := ⟨b+c,add_nonneg hb hc,by linarith⟩
+  have ex : ∃ s : I, (b+c) * (s : ℝ) = c := by
+    rcases (add_nonneg hb hc).eq_or_lt with h|h
+    · exact ⟨0,by rw [← h,zero_mul]; linarith⟩
+    · exact ⟨⟨c/(b+c),div_nonneg hc h.le,(div_le_iff₀ h).mpr (by linarith)⟩,
+        mul_div_cancel₀ _ h.ne'⟩
+  obtain ⟨s,hs⟩ := ex
+  exact ⟨r,s,by
+    simp only [core,r,eq,hs,show 1-(b+c)=a by linarith,
+      show (b+c)*(1-(s : ℝ))=b by linarith]⟩
+
+end CapPlan
+end WhiteheadDirect

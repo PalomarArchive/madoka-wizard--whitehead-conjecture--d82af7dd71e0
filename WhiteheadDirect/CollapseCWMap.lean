@@ -1,0 +1,129 @@
+import WhiteheadDirect.Preimage
+import WhiteheadDirect.ComponentCW
+import WhiteheadDirect.RetainedStage
+
+/-!
+# Canonical source and target of a supported collapse
+
+A single support determines both quotients and their CW structures. The
+new map is the descent of the original map. The construction precedes
+the choice of an ordering and parametrizations for the surviving words.
+-/
+open Set Topology CyclicTowers.Topology
+noncomputable section
+namespace WhiteheadDirect.Model.Polygon
+universe u
+
+variable {m : Model.{u}} (P : Polygon m) (F : Finset (Fin m.faces))
+    (L : Finset (Fin m.letters)) (h : Supported m.X F L)
+
+private theorem compactStage (A : Stage) (hf : CWComplex.Finite A.carrier) :
+    CompactSpace A.carrier :=
+  isCompact_iff_compactSpace.mp (CyclicTowers.CWStage.finite_compact A.carrier)
+
+def projectSource :=
+  letI := compactStage m.src m.sf
+  letI := P.preimageLocal F L h
+  QuotientMoves.source m.f (P.tgt.closed F L h)
+
+def projectTarget :=
+  letI := compactStage m.tgt m.tf
+  QuotientMoves.target (P.tgt.closed F L h)
+
+theorem sourceCW :
+    letI := m.src.internal
+    let D := P.preimage F L h
+    let p := (P.projectSource F L h).proj
+    RetainedCW p (ComponentCW.K D p) (ComponentCW.keep D p) := by
+  letI := m.src.internal
+  letI : CWComplex.Finite (univ : Set m.src.carrier) := finite_internal _ m.sf
+  let p := P.projectSource F L h
+  exact ComponentCW.retained_components (X := m.src.carrier) m.src.dim (P.preimage F L h) p.proj
+    p.quotient.surjective p.fibers
+
+theorem targetCW :
+    letI := Rose.Charts.cw P.tgt.marking
+    let D := P.tgt.marking.subcomplex F L (P.tgt.support F L h)
+    let q := (P.projectTarget F L h).proj
+    RetainedCW q (ComponentCW.K D q) (ComponentCW.keep D q) := by
+  letI := Rose.Charts.cw P.tgt.marking
+  letI : CWComplex.Finite (univ : Set m.tgt.carrier) := P.tgt.marking.finiteCW
+  let q := P.projectTarget F L h
+  exact ComponentCW.retained_single (X := m.tgt.carrier) (Rose.Charts.no_cells (J := Fin m.faces) (L := Fin m.letters))
+    (P.tgt.marking.subcomplex F L (P.tgt.support F L h)) q.proj
+    ⟨q.quotient.surjective,q.fibers⟩
+
+def sourceStage : Stage.{u} :=
+  letI := m.src.internal
+  (P.sourceCW F L h).stage
+
+def targetStage : Stage.{u} :=
+  letI := Rose.Charts.cw P.tgt.marking
+  (P.targetCW F L h).stage
+
+def sourceProj : C(m.src.carrier,(P.sourceStage F L h).carrier) :=
+  letI := m.src.internal
+  (P.sourceCW F L h).project
+
+def targetProj : C(m.tgt.carrier,(P.targetStage F L h).carrier) :=
+  letI := Rose.Charts.cw P.tgt.marking
+  (P.targetCW F L h).project
+
+def quotientMap : C((P.sourceStage F L h).carrier,(P.targetStage F L h).carrier) :=
+  letI := m.src.internal
+  letI := Rose.Charts.cw P.tgt.marking
+  letI := compactStage m.src m.sf
+  letI := compactStage m.tgt m.tf
+  letI := P.preimageLocal F L h
+  let e := (P.sourceCW F L h).homeo
+  let r := (P.targetCW F L h).homeo
+  let g := QuotientMoves.collapsed m.f (P.tgt.closed F L h)
+  ⟨r ∘ g ∘ e.symm,r.continuous.comp (g.continuous.comp e.symm.continuous)⟩
+
+theorem quotient_commutes :
+    (P.targetProj F L h).comp m.f =
+      (P.quotientMap F L h).comp (P.sourceProj F L h) := by
+  letI := m.src.internal
+  letI := Rose.Charts.cw P.tgt.marking
+  letI := compactStage m.src m.sf
+  letI := compactStage m.tgt m.tf
+  letI := P.preimageLocal F L h
+  exact ContinuousMap.ext fun x => congrArg (P.targetCW F L h).homeo
+    (DFunLike.congr_fun (QuotientMoves.collapse_square m.f (P.tgt.closed F L h)) x)
+
+theorem quotient_surjective : Function.Surjective (P.quotientMap F L h) := by
+  letI := m.src.internal
+  letI := Rose.Charts.cw P.tgt.marking
+  intro y
+  obtain ⟨x,rfl⟩ := ((P.targetCW F L h).ontoProject.comp m.onto) y
+  exact ⟨_,(DFunLike.congr_fun (P.quotient_commutes F L h) x).symm⟩
+
+theorem quotient_connected : ConnectedSpace (P.sourceStage F L h).carrier := by
+  letI := m.src.internal
+  letI := Rose.Charts.cw P.tgt.marking
+  letI := m.sc
+  exact (P.sourceCW F L h).ontoProject.connectedSpace (P.sourceProj F L h).continuous
+
+theorem quotient_paths : FoldPaths (P.sourceProj F L h) := by
+  letI := m.src.internal
+  letI := Rose.Charts.cw P.tgt.marking
+  letI := compactStage m.src m.sf
+  letI := P.preimageLocal F L h
+  exact (P.projectSource F L h).transport_paths (P.sourceCW F L h).homeo
+    (QuotientMoves.source_paths m.f (P.tgt.closed F L h))
+
+/-- Renumbering and reparametrization compatible with the induced map. -/
+def Rechart (n : Model.{u}) : Prop :=
+  ∃ (e : (P.sourceStage F L h).carrier ≃ₜ n.src.carrier)
+    (r : (P.targetStage F L h).carrier ≃ₜ n.tgt.carrier),
+      ∀ x, r (P.quotientMap F L h x) = n.f (e x)
+
+theorem component {n : Model.{u}} (w : P.Rechart F L h n) :
+    ComponentModel m n (P.tgt.closed F L h) := by
+  letI := m.src.internal
+  letI := Rose.Charts.cw P.tgt.marking
+  obtain ⟨e,r,comm⟩ := w
+  exact ⟨P.preimageLocal F L h, (P.sourceCW F L h).homeo.trans e,
+    (P.targetCW F L h).homeo.trans r,fun x => comm ((P.sourceCW F L h).homeo x)⟩
+
+end WhiteheadDirect.Model.Polygon

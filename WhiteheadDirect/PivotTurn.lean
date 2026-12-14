@@ -1,0 +1,97 @@
+import WhiteheadDirect.PivotCounts
+
+/-!
+# Indexing the turns that cross a pivot cut
+
+Index a turn by the position traversed immediately after it. The
+direction inside the cut is either the start of this position or
+the terminal direction of the preceding position. These alternatives
+recover exactly the two orientations in the weighted crossing count.
+-/
+
+open Finset
+noncomputable section
+namespace WhiteheadDirect.Model
+universe u
+
+variable (m : Model.{u}) (H : Finset (Fin m.dirs))
+
+def crosses (p : Fin m.positions) : Prop :=
+  (m.W.start p ∈ H ∧ m.X.other (m.W.start p) p ∉ H) ∨
+    (m.X.other (m.W.start p) p ∈ H ∧ m.W.start p ∉ H)
+
+instance (p : Fin m.positions) : Decidable (m.crosses H p) := by
+  unfold crosses
+  infer_instance
+
+theorem cross_next (p : Fin m.positions) :
+    m.crosses H (m.W.next p) ↔
+      (m.W.start (m.W.next p) ∈ H ∧ m.X.opp (m.W.start p) ∉ H) ∨
+      (m.X.opp (m.W.start p) ∈ H ∧ m.W.start (m.W.next p) ∉ H) := by
+  rw [crosses,m.back]
+
+private def successor : Equiv.Perm (Fin m.positions) := by
+  have h : Function.Surjective m.W.next := m.X.predecessor m.W
+  exact Equiv.ofBijective _ ⟨Finite.injective_iff_surjective.mpr h,h⟩
+
+private def crossPair (p : Fin m.positions) : Σ _ : Fin m.dirs, Fin m.positions :=
+  if m.W.start p ∈ H then ⟨m.W.start p,p⟩ else
+    let q := m.successor.symm p
+    ⟨m.X.opp (m.W.start q),q⟩
+
+private def crossPos (a : Σ _ : Fin m.dirs, Fin m.positions) :=
+  if a.1 = m.W.start a.2 then a.2 else m.W.next a.2
+
+private theorem pair_mem (p : Fin m.positions) (hp : m.crosses H p) :
+    m.crossPair H p ∈ m.pivotCrossings H := by
+  rcases hp with ⟨h,k⟩|⟨h,k⟩
+  · rw [crossPair,if_pos h,pivotCrossings,mem_sigma,mem_filter]
+    exact ⟨h,(m.W.occurs _ _).mpr rfl,k⟩
+  · let q := m.successor.symm p
+    have eq : m.W.next q = p := m.successor.apply_symm_apply p
+    have he := m.back q
+    rw [eq] at he
+    rw [crossPair,if_neg k,pivotCrossings,mem_sigma,mem_filter]
+    rw [he] at h
+    exact ⟨h,(m.W.occurs _ _).mpr (m.X.letter_opp _).symm,by
+      change m.X.other (m.X.opp (m.W.start q)) q ∉ H
+      rw [m.W.turn,eq]
+      exact k⟩
+
+private theorem pos_mem (a : Σ _ : Fin m.dirs, Fin m.positions)
+    (ha : a ∈ m.pivotCrossings H) : m.crosses H (m.crossPos a) ∧ m.crossPair H (m.crossPos a) = a := by
+  obtain ⟨i,p⟩ := a
+  simp only [pivotCrossings,mem_sigma,mem_filter] at ha
+  obtain ⟨hi,hp,ho⟩ := ha
+  rcases m.X.same_or_opposite ((m.W.occurs _ _).mp hp).symm with h|h
+  · subst i
+    simp only [crossPos,if_true,crossPair,hi]
+    exact ⟨.inl ⟨hi,ho⟩,trivial⟩
+  · subst i
+    rw [m.W.turn] at ho
+    have prev : m.successor.symm (m.W.next p) = p := m.successor.symm_apply_apply p
+    simp only [crossPos,if_neg (opposite_ne m.X _),cross_next,crossPair,if_neg ho,prev]
+    exact ⟨.inr ⟨hi,ho⟩,trivial⟩
+
+def crossIndex : {p : Fin m.positions // m.crosses H p} ≃ ↥(m.pivotCrossings H) where
+  toFun p := ⟨m.crossPair H p.val,m.pair_mem H _ p.property⟩
+  invFun a := ⟨m.crossPos a.val,(m.pos_mem H _ a.property).1⟩
+  left_inv p := by
+    apply Subtype.ext
+    change m.crossPos (m.crossPair H p.val) = p.val
+    unfold crossPair
+    split
+    · simp [crossPos]
+    · simp only [crossPos,if_neg (opposite_ne m.X _)]
+      exact m.successor.apply_symm_apply p.val
+  right_inv a := Subtype.ext (m.pos_mem H _ a.property).2
+
+theorem cross_owner (p : {p : Fin m.positions // m.crosses H p}) :
+    m.X.owner (m.crossIndex H p).val.2 = m.X.owner p.val := by
+  change m.X.owner (m.crossPair H p.val).2 = _
+  unfold crossPair
+  split
+  · rfl
+  · exact (m.W.same _).symm.trans (congrArg m.X.owner (m.successor.apply_symm_apply _))
+
+end WhiteheadDirect.Model

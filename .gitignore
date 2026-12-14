@@ -1,0 +1,10 @@
+/.lake/
+/lake-packages/
+/.venv/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db
+/work/
+/outputs/
