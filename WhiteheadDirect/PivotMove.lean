@@ -31,8 +31,8 @@ theorem pivot (ess : m.Essential) (i : Fin m.dirs) (H : Finset (Fin m.dirs))
     ∃ n : Model.{u}, Marked n ∧ Nonempty (PivotCounts m n i H) ∧
       (m.NoZ → n.NoZ ∧ n.Essential) := by
   obtain ⟨v⟩ := m.has_vertex
-  haveI : Nonempty (Fin m.vertices) := ⟨v⟩
-  haveI : Nonempty (m.pivotV i H) := ⟨m.pivotPoint i H (v,true)⟩
+  have : Nonempty (Fin m.vertices) := ⟨v⟩
+  have : Nonempty (m.pivotV i H) := ⟨m.pivotPoint i H (v,true)⟩
   obtain ⟨S⟩ := Plan.space.{u} (P.expand H ess)
   obtain ⟨T⟩ := Plan.space.{u} (P.expandTarget H ess)
   obtain ⟨N⟩ := Plan.space.{u} (P.finalPlan i H ess hi ho)

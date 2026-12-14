@@ -45,7 +45,7 @@ theorem ambient_of_span {J A : Type} (q : J → FreeGroup A) (F : Finset J) (L :
   obtain ⟨I,U,w,hi,hg⟩ := H.restrict_data F L s compat
   have hm := erased_independent s _ surj hi hg
   have hs : Subsingleton (Old (erase ∘ Ambient.rest q w F L)) := by
-    letI := hg
+    let := hg
     exact (forward_onto s (Ambient.rest q w F L)).subsingleton
   rw [rest_erase] at hm hs
   exact ⟨I,U,_,hm,hs⟩

@@ -26,8 +26,8 @@ theorem graph_image (x : EdgeMap.graph m.src.carrier) : m.f x.val ∈ P.tgt.disk
     exact Subtype.property _
   rcases EdgeMap.cover x with ⟨v,rfl⟩|⟨e,t,rfl⟩
   · by_cases he : Nonempty (Fin m.edges)
-    · letI : CWComplex.Finite (univ : Set m.src.carrier) := finite_internal _ m.sf
-      letI := m.sc
+    · let : CWComplex.Finite (univ : Set m.src.carrier) := finite_internal _ m.sf
+      let := m.sc
       obtain ⟨g,b,hg⟩ := EdgeMap.vertex_incident (X := m.src.carrier)
         m.src.dim (P.src.edge he.some) v
       obtain ⟨i,rfl⟩ := P.src.edge.surjective g

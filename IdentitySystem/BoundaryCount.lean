@@ -1,6 +1,5 @@
 import IdentitySystem.Euler
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
+import IdentitySystem.AnalysisImports
 
 /-! The numerical part of the boundary argument, including variables whose
 own row has no disks. All counts use natural numbers without subtraction. -/

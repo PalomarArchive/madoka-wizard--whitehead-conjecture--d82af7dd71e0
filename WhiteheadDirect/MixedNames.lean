@@ -60,7 +60,7 @@ theorem mixedName_old (e : m.mixedE i H) :
 theorem mixedName_left (e : ↥(mixedEdges m.X i H)) :
     m.mixedName i H (.inl e.val) = some (m.X.letter i) := by
   have he := ((mem_mixedEdges m.X m.disks.consistent i H _).mp e.property).1
-  rw [mixedName,if_neg (fun h => h.2 e.property),m.required_letter i H he]
+  rw [mixedName,ite_eq_right (fun h => h.2 e.property),m.required_letter i H he]
 
 theorem mixedName_right (e : ↥(mixedEdges m.X i H)) :
     m.mixedName i H (.inr e) = none := rfl
@@ -73,19 +73,19 @@ theorem pick_name (p : Fin m.positions) (t : ℕ) (ht : t < m.X.k (m.X.owner p))
     (m.edge_letter _).trans (congrArg m.X.letter (m.disks.labels p t ht))
   dsimp only [pickEnd]
   by_cases hp : p ∈ L
-  · rw [rename,if_pos hp]
+  · rw [rename,ite_eq_left hp]
     by_cases he : e ∈ mixedEdges m.X i H
-    · rw [dif_pos ⟨hp,he⟩]
+    · rw [dite_eq_left ⟨hp,he⟩]
       rfl
     · have h := m.needsName_of_lift i L p hp (mem_sdiff.mp hp).1 t ht
-      rw [dif_neg (fun hh => he hh.2),mixedName,if_pos ⟨h,he⟩]
+      rw [dite_eq_right (fun hh => he hh.2),mixedName,ite_eq_left ⟨h,he⟩]
   · have hn : ¬ (NeedsName m.X i L e ∧ e ∉ mixedEdges m.X i H) := by
       rintro ⟨h,he⟩
       have ho := (m.W.occurs _ p).mpr (eq.symm.trans (m.required_letter i L h))
       have hh : p ∈ H := by_contra fun h' => hp (mem_sdiff.mpr ⟨ho,h'⟩)
       exact he ((mem_mixedEdges m.X m.disks.consistent i H e).mpr
         ⟨m.needsName_of_lift i H p hh ho t ht,h⟩)
-    rw [dif_neg (fun hh => hp hh.1),mixedName,if_neg hn,rename,if_neg hp,eq]
+    rw [dite_eq_right (fun hh => hp hh.1),mixedName,ite_eq_right hn,rename,ite_eq_right hp,eq]
 
 theorem mixedName_onto (P : m.Polygon) (pos : 0 < (mixedEdges m.X i H).card) :
     Function.Surjective (m.mixedName i H) := by
@@ -96,7 +96,7 @@ theorem mixedName_onto (P : m.Polygon) (pos : 0 < (mixedEdges m.X i H).card) :
     · exact ⟨.inl e,(m.mixedName_left i H ⟨e,he⟩).trans (congrArg some ha.symm)⟩
     obtain ⟨f,hf⟩ := P.letters_onto e a
     refine ⟨.inl f,?_⟩
-    rw [mixedName,if_neg]
+    rw [mixedName,ite_eq_right]
     · exact congrArg some hf
     · exact fun h => ha (hf.symm.trans (m.required_letter i _ h.1))
 

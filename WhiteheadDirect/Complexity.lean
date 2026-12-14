@@ -271,7 +271,7 @@ theorem split_gain (a : A) (H : Finset P) {q d : ℕ} (hq : q < d) :
     splitProfile X a H q d = ((profile X d).1, (profile X d).2 +
       if 0 < (X.positions a d ∩ H).card ∧ 0 < (X.positions a d \ H).card then 1 else 0) := by
   have hb : ¬ (0 < q ∧ d ≤ q) := fun h => hq.not_ge h.2
-  simp only [splitProfile, if_neg hb, Nat.mul_zero, Nat.add_zero]
+  simp only [splitProfile, ite_eq_right hb, Nat.mul_zero, Nat.add_zero]
   apply Prod.ext
   · rfl
   · rw [profile_at X a d]
@@ -289,7 +289,7 @@ theorem split_improves {d q : ℕ} (a : A) (H : Finset P) (hd : d ∈ Icc 1 M)
     split
     · exact .inr (.inr ⟨rfl,Nat.lt_succ_self _⟩)
     · exact .inl rfl
-  · rw [split_gain X a H hq,if_pos (And.intro (card_pos.mpr hs) (card_pos.mpr ht))]
+  · rw [split_gain X a H hq,ite_eq_left (And.intro (card_pos.mpr hs) (card_pos.mpr ht))]
     exact .inr ⟨rfl,Nat.lt_succ_self _⟩
 
 variable [DecidableEq D] [Fintype E] [DecidableEq E]

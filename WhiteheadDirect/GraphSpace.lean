@@ -66,7 +66,7 @@ theorem graphSpace {V E : Type} [Finite V] [Finite E] (v : E × Bool → V) :
   let S : Set X := range p ∪ ⋃ e, range (q e)
   have hc : IsCompact S := (finite_range p).isCompact.union
     (isCompact_iUnion fun e => isCompact_range (cont e))
-  letI : CompactSpace S := isCompact_iff_compactSpace.mp hc
+  let : CompactSpace S := isCompact_iff_compactSpace.mp hc
   let h : S ≃ₜ ULift.{u} S := Homeomorph.ulift.symm
   let point (i : V) := h ⟨p i,.inl (mem_range_self i)⟩
   let path (e : E) : C(I,ULift.{u} S) :=

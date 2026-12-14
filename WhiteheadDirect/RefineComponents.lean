@@ -1,5 +1,4 @@
-import Mathlib.Topology.Connected.LocPathConnected
-import Mathlib.Data.Fintype.EquivFin
+import WhiteheadDirect.TopologyImports
 
 /-!
 # Finite refinement by path components

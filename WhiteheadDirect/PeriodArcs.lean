@@ -69,8 +69,8 @@ theorem pair_continuous {Z : Type*} [TopologicalSpace Z] {f g : Z → I}
   apply continuous_pi
   intro i
   by_cases h : i = 0
-  · simpa only [pair,h,if_true] using hf
-  · simpa only [pair,h,if_false] using hg
+  · simpa only [pair,h,ite_true] using hf
+  · simpa only [pair,h,ite_false] using hg
 
 def first : C(I,S) where
   toFun t := ⟨(pack (pair (high t) (low t))).val, by

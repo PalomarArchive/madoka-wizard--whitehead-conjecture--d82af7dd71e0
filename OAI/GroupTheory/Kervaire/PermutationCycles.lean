@@ -1,4 +1,4 @@
-import Mathlib
+import OAI.GroupTheory.Kervaire.Imports
 
 -- Standalone import for the finite permutation lemmas.
 

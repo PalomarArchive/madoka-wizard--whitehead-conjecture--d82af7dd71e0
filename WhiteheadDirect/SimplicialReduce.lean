@@ -68,7 +68,7 @@ theorem finite_map {X : Type*} [TopologicalSpace X] [CompactSpace X] (g : C(X,M.
       (e : S.Inclusion M) (p : C(X,Nerve S.sets)), ∀ x, e.map (S.nerve.symm (p x)) = g x := by
   let R := {i : J | ∃ y ∈ range g, y ∈ M.star i}
   have fin : R.Finite := M.finite_support _ (isCompact_range g.continuous)
-  letI : Finite R := fin
+  let : Finite R := fin
   let e := (Finite.equivFin R).symm
   let f := Subtype.val ∘ e
   have inj := Subtype.val_injective.comp e.injective

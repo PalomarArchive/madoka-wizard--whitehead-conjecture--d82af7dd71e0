@@ -40,7 +40,7 @@ structure PullWalk (m : Model.{u}) (A : Stage.{u}) (V E D B J R : Type) where
 namespace PullWalk
 variable {m : Model.{u}} {A : Stage.{u}} {V E D B J R : Type} (T : PullWalk m A V E D B J R)
 
-def alphabet : Alphabet m.X.direction T.dir T.letter := ⟨T.inj⟩
+theorem alphabet : Alphabet m.X.direction T.dir T.letter := ⟨T.inj⟩
 def oldEnd (a : E × Bool) : m.End := (T.edge a.1,a.2)
 def label (a : E × Bool) : D := (T.alphabet.onto (m.X.label (T.oldEnd a)) (T.hit a)).choose
 
@@ -56,7 +56,7 @@ def ends (p : R) (t : ℕ) : E × Bool :=
 theorem lifted (p : R) (t : ℕ) (ht : t < T.k (T.owner p)) :
     T.oldEnd (T.ends p t) = m.disks.endAt (T.position p) (T.copy (T.owner p) ⟨t,ht⟩) := by
   unfold ends
-  rw [dif_pos ht]
+  rw [dite_eq_left ht]
   exact Prod.ext (T.lift p ⟨t,ht⟩).choose_spec rfl
 
 theorem lifted_at (p : R) (j : J) (i : Fin (T.k j)) (own : T.owner p = j) :

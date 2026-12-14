@@ -102,7 +102,7 @@ theorem bottom (k : Fin (m.X.k j)) (p : Fin m.positions) (u v : List (Fin m.posi
   obtain ⟨hp,x,y,old,tail⟩ := filter_split _ _ _ _ _ word
   obtain ⟨r,hr⟩ := time_exists _ _ _ _ old t
   have eq := D.scale x p y old r t hr
-  rw [tail,if_pos hp] at eq
+  rw [tail,ite_eq_left hp] at eq
   have pos : 0 < (((P.tgt.positions j).filter (keepPos m L)).length : ℝ) := by
     rw [word]
     exact Nat.cast_pos.mpr (List.length_pos_iff.mpr (by simp))
@@ -110,7 +110,7 @@ theorem bottom (k : Fin (m.X.k j)) (p : Fin m.positions) (u v : List (Fin m.posi
   have mem : m.X.letter (m.W.start p) ∉ L := by simpa [keepPos] using hp
   rw [hs,← Pause.bottom,D.above]
   have val := P.quotient_bottom F L h j hj k p x y old t r hr
-  rw [if_neg mem] at val
+  rw [ite_eq_right mem] at val
   exact val
 
 theorem reads (p : Fin m.positions) (u v : List (Fin m.positions))

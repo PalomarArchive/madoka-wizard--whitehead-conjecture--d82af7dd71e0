@@ -43,10 +43,10 @@ theorem vertex_incident (hd : DimLETwo (univ : Set X)) (e : edge X) (v : vertex 
     ∃ f : edge X, ∃ b : Bool, oriented f b 0 = (point v).val := by
   classical
   by_contra hn
-  letI : CompactSpace X := isCompact_univ_iff.mp (finite_compact univ)
-  letI : Finite (vertex X) := RelCWComplex.FiniteType.finite_cell 0
+  let : CompactSpace X := isCompact_univ_iff.mp (finite_compact univ)
+  let : Finite (vertex X) := RelCWComplex.FiniteType.finite_cell 0
   let V := Skel (univ : Set X) 1
-  letI : Finite V := Finite.of_injective (fun x : V => (vertex_of_skeleton x).choose) (by
+  let : Finite V := Finite.of_injective (fun x : V => (vertex_of_skeleton x).choose) (by
     intro x y he
     have hxy := (vertex_of_skeleton x).choose_spec.trans
       ((congrArg point he).trans (vertex_of_skeleton y).choose_spec.symm)
@@ -71,7 +71,7 @@ theorem vertex_incident (hd : DimLETwo (univ : Set X)) (e : edge X) (v : vertex 
       · rw [h] at ht
         exact hn ⟨f,false,(oriented_reverse f true).trans ht⟩
     change 0 = if boundarySkel 1 f y = p then 1 else 0
-    rw [if_neg ne]
+    rw [ite_eq_right ne]
   let z := OAI.EilenbergGanea.CWCover.diskCenter 1
   have hh := graph_constant hd (extendSkel 1 l d side) (skelIncl 1 p) (charSkel 1 e z)
   rw [extendSkel_prior,extendSkel_disk] at hh

@@ -23,7 +23,7 @@ attribute [local instance] Stage.internal
 
 theorem point_eq (v : EdgeMap.vertex S.tgt.carrier) :
     (EdgeMap.point v).val = S.targetHomeo (P.targetProj F L h P.tgt.marking.pt.val) := by
-  letI := Rose.Charts.cw P.tgt.marking
+  let := Rose.Charts.cw P.tgt.marking
   let z := diskCenter 0
   let i := ComponentCW.keep (P.tgt.marking.subcomplex F L (P.tgt.support F L h))
     (P.projectTarget F L h).proj 0 v
@@ -50,13 +50,13 @@ theorem target_sides (v : EdgeMap.vertex S.tgt.carrier) (j : Fin m.faces) (hj : 
   exact eq
 
 theorem rose : Nonempty (S.RoseData face letter) := by
-  letI : Unique (EdgeMap.vertex S.tgt.carrier) :=
+  let : Unique (EdgeMap.vertex S.tgt.carrier) :=
     P.targetSurvivingVertex F L h (P.projectTarget F L h).proj
-  letI : CompactSpace S.tgt.carrier :=
+  let : CompactSpace S.tgt.carrier :=
     letI := S.tf
     isCompact_iff_compactSpace.mp (CyclicTowers.CWStage.finite_compact _)
-  letI : Finite J := Finite.of_injective _ face.injective
-  letI : Finite B := Finite.of_injective _ letter.injective
+  let : Finite J := Finite.of_injective _ face.injective
+  let : Finite B := Finite.of_injective _ letter.injective
   let d := Rose.numbered (X := S.tgt.carrier) S.tgt.dim
     (face.trans (P.newFaces F L h))
   let p : d.lower := EdgeMap.point (default : EdgeMap.vertex S.tgt.carrier)

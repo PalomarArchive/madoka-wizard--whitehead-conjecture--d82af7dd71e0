@@ -60,7 +60,7 @@ private theorem strips :
       show right z.1 = 0 from Subtype.ext (by simp [right,h]),P.band_zero]
   have first (r s : I) : f (inn r,s) = P.core j i r s := by
     unfold f
-    rw [if_pos (by dsimp [inn]; linarith [r.2.2])]
+    rw [ite_eq_left (by dsimp [inn]; linarith [r.2.2])]
     exact congrArg (fun t => P.core j i t s) (Subtype.ext (by simp [left,inn,show 2*((r : ℝ)/2) = r by ring,min_eq_left r.2.2]))
   refine ⟨⟨f,cf⟩,first,fun r s => ?_⟩
   change f (out r,s) = _
@@ -68,7 +68,7 @@ private theorem strips :
   · have eq : r = 0 := Subtype.ext h.symm
     rw [eq,← join_radius,first,P.band_zero]
   unfold f
-  rw [if_neg (by dsimp [out]; linarith)]
+  rw [ite_eq_right (by dsimp [out]; linarith)]
   exact congrArg (fun t => P.band j i t s) (Subtype.ext (by simp [right,out,show 2*((1+(r : ℝ))/2)-1 = r by ring,max_eq_left r.2.1]))
 
 structure Fill (P : CapPlan D F) where

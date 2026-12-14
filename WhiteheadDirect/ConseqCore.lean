@@ -1,6 +1,6 @@
 import CyclicTowers.Realization
 import CyclicTowers.Indicability
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
+import WhiteheadDirect.TopologyImports
 
 /-!
 # The direct theorem, finite presentation tests and transfer along coverings
@@ -91,8 +91,8 @@ theorem lifted_subcomplex {X E : Type u} [TopologicalSpace X] [TopologicalSpace 
     (P : ∀ (Y : Type u), [TopologicalSpace Y] → Prop)
     (sub : ∀ B : Stage.{u}, IsSubcomplexOfContractible B → P B.carrier) :
     P (p ⁻¹' (S : Set X) : Set E) := by
-  letI : T2Space E := t2Space hp
-  letI := cwComplex hp
+  let : T2Space E := t2Space hp
+  let := cwComplex hp
   have he : DimLETwo (Set.univ : Set E) := cwComplex_dimension_le hp 2 hd
   let T := liftedSubcomplex hp S
   exact sub (subspaceStage he T)

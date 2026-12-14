@@ -17,7 +17,7 @@ namespace CyclicTowers.CWStage
 variable {W : Type*} [TopologicalSpace W]
 
 theorem finite_compact (C : Set W) [CWComplex C] [CWComplex.Finite C] : IsCompact C := by
-  letI : Finite (Σ n, RelCWComplex.cell C n) := CWComplex.finite_cells_of_finite
+  let : Finite (Σ n, RelCWComplex.cell C n) := CWComplex.finite_cells_of_finite
   have he : (⋃ n, ⋃ i : RelCWComplex.cell C n, RelCWComplex.closedCell n i) = C :=
     CWComplex.union
   have hc := isCompact_iUnion (f := fun z : Σ n, RelCWComplex.cell C n =>
@@ -38,7 +38,7 @@ theorem relative_pair (C : Set W) [CWComplex C] [fin : CWComplex.Finite C]
     exact ⟨fun i => hn.false i.val⟩
   have num : ∀ n, Finite (cells n) := by
     intro n
-    letI := fin.finite_cell n
+    let := fin.finite_cell n
     exact Finite.of_injective (fun i : cells n => i.val) Subtype.val_injective
   have src : ∀ n i, (phi n i).source = ball 0 1 :=
     fun n i => RelCWComplex.source_eq n i.val
@@ -58,7 +58,7 @@ theorem relative_pair (C : Set W) [CWComplex C] [fin : CWComplex.Finite C]
         cases he
         exact hne rfl
   have db : ∀ n i, Disjoint (phi n i '' ball 0 1) (D : Set W) :=
-    fun _ i => D.disjoint_openCell_subcomplex_of_not_mem i.property
+    fun _ i => D.disjoint_openCell_subcomplex_of_notMem i.property
   have attaches : ∀ n i, MapsTo (phi n i) (sphere 0 1)
       ((D : Set W) ∪ ⋃ m, ⋃ (_ : m < n), ⋃ j, phi m j '' closedBall 0 1) := by
     intro n i v hv
@@ -93,7 +93,7 @@ theorem subcomplex_extension [CWComplex (univ : Set W)] [CWComplex.Finite (univ 
     (f : C(W,Y)) (h : C(I × D,Y)) (zero : ∀ d, h (0,d) = f d.val) :
     ∃ H : C(I × W,Y), (∀ w, H (0,w) = f w) ∧ ∀ t (d : D), H (t,d.val) = h (t,d) := by
   obtain ⟨rel,fin⟩ := relative_pair univ D
-  letI : CompactSpace W := ⟨finite_compact univ⟩
+  let : CompactSpace W := ⟨finite_compact univ⟩
   exact @homotopy_extension W Y _ _ _ _ (D : Set W) rel fin f h zero
 
 end CyclicTowers.CWStage
@@ -110,7 +110,7 @@ theorem contractible_subcomplex (R : Restoration q s b r p)
     (D : CWComplex.Subcomplex (univ : Set W))
     (exceptional : (D : Set W) = {w | s (p w) = b})
     (ca : ContractibleSpace (Fiber q b)) [ContractibleSpace Z] : ContractibleSpace W := by
-  letI : CompactSpace W := ⟨CWStage.finite_compact univ⟩
+  let : CompactSpace W := ⟨CWStage.finite_compact univ⟩
   apply R.contractible _ ca
   have hep : ∀ h : C(I × (↑(D : Set W)), W), (∀ d, h (0,d) = d.val) →
       ∃ H : C(I × W,W), (∀ w, H (0,w) = w) ∧ ∀ t (d : ↑(D : Set W)), H (t,d.val) = h (t,d) :=

@@ -146,7 +146,7 @@ private theorem joined_closed [LocallyPathConnectedSpace X] :
 private theorem component_closed [CompactSpace X] [T2Space X]
     {S : Set X} [LocallyPathConnectedSpace S] (hs : IsClosed S) :
     IsClosed {z : X × X | componentRelation S z.1 z.2} := by
-  letI : CompactSpace S := isCompact_iff_compactSpace.mp hs.isCompact
+  let : CompactSpace S := isCompact_iff_compactSpace.mp hs.isCompact
   let i : S × S → X × X := fun z => (z.1.val,z.2.val)
   have cont : Continuous i :=
     (continuous_subtype_val.comp continuous_fst).prodMk (continuous_subtype_val.comp continuous_snd)
@@ -249,7 +249,7 @@ theorem preimage_local (m : Model.{u}) (D : Set m.tgt.carrier)
            ∃ T : CWComplex.Subcomplex (Set.univ : Set m.src.carrier),
              (T : Set m.src.carrier) = m.f ⁻¹' D) :
     LocallyPathConnectedSpace (m.f ⁻¹' D : Set m.src.carrier) := by
-  letI := m.src.internal
+  let := m.src.internal
   obtain ⟨T,eq⟩ := sub
   rw [← eq]
   exact (subspaceStage (E := m.src.carrier) m.src.dim T).localPathConnected
@@ -269,10 +269,10 @@ theorem ComponentModel.square {m n : Model.{u}} {D : Set m.tgt.carrier}
     {hd : IsClosed D} (w : ComponentModel m n hd) :
     ∃ (p : C(m.src.carrier,n.src.carrier)) (q : C(m.tgt.carrier,n.tgt.carrier)),
       Function.Surjective p ∧ PathConnectedFibres p ∧ Collapses q D ∧ q.comp m.f = n.f.comp p := by
-  letI : CompactSpace m.src.carrier := carrier_compact _ m.sf
-  letI : CompactSpace m.tgt.carrier := carrier_compact _ m.tf
+  let : CompactSpace m.src.carrier := carrier_compact _ m.sf
+  let : CompactSpace m.tgt.carrier := carrier_compact _ m.tf
   obtain ⟨pc,e,r,comm⟩ := w
-  letI : LocallyPathConnectedSpace (m.f ⁻¹' D : Set m.src.carrier) := pc
+  let : LocallyPathConnectedSpace (m.f ⁻¹' D : Set m.src.carrier) := pc
   refine ⟨(source m.f hd).transport e,(QuotientMoves.target hd).transport r,
     (source m.f hd).transport_onto e,(source m.f hd).transport_paths e (source_paths m.f hd),
     ⟨(QuotientMoves.target hd).transport_onto r,(QuotientMoves.target hd).transport_fibers r⟩,?_⟩

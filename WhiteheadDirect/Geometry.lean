@@ -55,7 +55,7 @@ theorem collapse_equiv [T2Space Y] [T2Space Y']
     (D : CWComplex.Subcomplex (Set.univ : Set Y)) (q : C(Y,Y'))
     (sq : Collapses q D) (ctr : ContractibleSpace (D : Set Y)) :
     ∃ e : ContinuousMap.HomotopyEquiv Y Y', e.toFun = q := by
-  letI : CompactSpace Y := ⟨CyclicTowers.CWStage.finite_compact Set.univ⟩
+  let : CompactSpace Y := ⟨CyclicTowers.CWStage.finite_compact Set.univ⟩
   obtain ⟨a,⟨K⟩⟩ := (contractible_iff_id_nullhomotopic _).mp ctr
   let k : C(I × D,Y) := ⟨fun z => (K z).val, continuous_subtype_val.comp K.continuous⟩
   obtain ⟨H,z,restrict⟩ := CyclicTowers.CWStage.subcomplex_extension D
@@ -112,11 +112,11 @@ theorem quotient_no_cyclic {A B : Stage.{u}} (q : C(A.carrier,B.carrier))
     (onto : Function.Surjective q) (paths : PathConnectedFibres q) (x : A.carrier)
     (none : ¬ MapsOntoZ (FundamentalGroup A.carrier x)) :
     ¬ MapsOntoZ (FundamentalGroup B.carrier (q x)) := by
-  letI : CompactSpace A.carrier := isCompact_iff_compactSpace.mp
+  let : CompactSpace A.carrier := isCompact_iff_compactSpace.mp
     (CyclicTowers.CWStage.finite_compact A.carrier)
-  letI : LocallyPathConnectedSpace A.carrier := A.localPathConnected
-  letI : PathConnectedSpace A.carrier := .of_locallyPathConnectedSpace
-  letI : ConnectedSpace B.carrier := onto.connectedSpace q.continuous
+  let : LocallyPathConnectedSpace A.carrier := A.localPathConnected
+  let : PathConnectedSpace A.carrier := .of_locallyPathConnectedSpace
+  let : ConnectedSpace B.carrier := onto.connectedSpace q.continuous
   rintro ⟨χ,hχ⟩
   obtain ⟨E,t,p,hp,e,he,hker⟩ := topologicalCovers B (q x) χ hχ
   have hr : (FundamentalGroup.map q x).range ≤ (FundamentalGroup.mapOfEq p he).range := by

@@ -91,7 +91,7 @@ theorem height : n.height ≤ max m.height (mixedEdges m.X i H).card := by
 
 theorem other_count (a : Fin m.letters) (ha : a ≠ m.X.letter i) (d : ℕ) :
     (n.X.positions (h.letters (some a)) d).card = (m.X.positions a d).card := by
-  simpa only [Diagram.positions,lt_self_iff_false,false_and,if_false,add_zero]
+  simpa only [Diagram.positions,lt_self_iff_false,false_and,ite_false,add_zero]
     using (h.other a ha).count d
 
 theorem left_count (d : ℕ) :

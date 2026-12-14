@@ -1,7 +1,4 @@
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Order.Interval.Finset.Nat
+import CyclicTowers.CombinatoricsImports
 
 /-!
 # Simultaneous bipolar orders on nested finite graphs (Lemma 5.1)

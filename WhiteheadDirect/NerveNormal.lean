@@ -29,14 +29,14 @@ theorem normalize_map {Z : Type*} [TopologicalSpace Z] (neU : ∀ j, (U j).Nonem
     ∃ m : Model.{u}, m.Marked ∧ ∃ (p : C(A.carrier,m.src.carrier))
       (r : C(m.tgt.carrier,Z)), (∀ x, Function.Surjective (FundamentalGroup.map p x)) ∧
         f.Homotopic (r.comp (m.f.comp p)) := by
-  letI : CompactSpace A.carrier :=
+  let : CompactSpace A.carrier :=
     isCompact_iff_compactSpace.mp (CyclicTowers.CWStage.finite_compact _)
-  letI := A.localPathConnected
-  letI : PathConnectedSpace A.carrier := .of_locallyPathConnectedSpace
+  let := A.localPathConnected
+  let : PathConnectedSpace A.carrier := .of_locallyPathConnectedSpace
   obtain ⟨n,V,φ,g,C,R,hom⟩ := factor a
-  letI := R.connected
+  let := R.connected
   obtain ⟨i,_⟩ := cover V (Classical.arbitrary (Nerve V))
-  letI : Nonempty (Fin n) := ⟨i⟩
+  let : Nonempty (Fin n) := ⟨i⟩
   obtain ⟨S,points⟩ := C.plan.space_based.{u}
   obtain ⟨D⟩ := C.charts S R.ne
   let e := D.homeo (C.two two)

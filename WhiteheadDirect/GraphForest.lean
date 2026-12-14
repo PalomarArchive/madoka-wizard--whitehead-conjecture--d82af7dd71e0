@@ -109,7 +109,7 @@ theorem forest (q : C(A.stage.carrier,Y)) (R : Set E) [Finite R]
     have hi : Function.Injective (d e) := fun s t he => (eq e e s t he).2
     let h : I ≃ₜ range (d e) := Continuous.homeoOfEquivCompactToT2
       (f := Equiv.ofInjective (d e) hi) ((d e).continuous.subtype_mk _)
-    letI : ContractibleSpace I :=
+    let : ContractibleSpace I :=
       (convex_Icc (0 : ℝ) 1).contractibleSpace ⟨0,left_mem_Icc.mpr zero_le_one⟩
     exact h.symm.contractibleSpace
 

@@ -28,10 +28,10 @@ def extend (w : K → ℝ) (i : J) : ℝ :=
 
 theorem on_vertex (w : K → ℝ) (k : K) : e.extend w (e.vertex k) = w k := by
   have h : ∃ j, e.vertex j = e.vertex k := ⟨k,rfl⟩
-  rw [extend,dif_pos h,e.inj h.choose_spec]
+  rw [extend,dite_eq_left h,e.inj h.choose_spec]
 
 theorem outside (w : K → ℝ) (i : J) (h : i ∉ range e.vertex) : e.extend w i = 0 :=
-  dif_neg h
+  dite_eq_right h
 
 theorem in_simplex (l : L) (t : T) (sub : ∀ i, i ∈ D.face l → e.vertex i ∈ M.face t)
     {w : K → ℝ} (hw : w ∈ D.simplex l) : e.extend w ∈ M.simplex t := by

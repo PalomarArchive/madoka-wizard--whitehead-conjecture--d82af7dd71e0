@@ -1,7 +1,5 @@
 import CyclicTowers.Indicability
 import WhiteheadDirect.Balance
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.LinearAlgebra.TensorProduct.Tower
 
 /-!
 # Rational abelianization and cyclic quotients
@@ -39,7 +37,7 @@ theorem character_zero_of_rational (h : Subsingleton (RationalAbelianization G))
 theorem rational_of_characters (h : ∀ χ : G →* Multiplicative ℚ, ∀ g, χ g = 1) :
     Subsingleton (RationalAbelianization G) := by
   by_contra ht
-  letI : Nontrivial (RationalAbelianization G) := not_subsingleton_iff_nontrivial.mp ht
+  let : Nontrivial (RationalAbelianization G) := not_subsingleton_iff_nontrivial.mp ht
   obtain ⟨d,hd,_⟩ := Submodule.exists_le_ker_of_lt_top
     (⊥ : Submodule ℚ (RationalAbelianization G)) bot_lt_top
   let i := TensorProduct.mk ℤ ℚ (Additive (Group.Abelianization G)) 1
@@ -55,8 +53,7 @@ theorem rational_of_characters (h : ∀ χ : G →* Multiplicative ℚ, ∀ g, �
   apply LinearMap.ext
   intro v
   change d v = 0
-  induction v using TensorProduct.induction_on with
-  | zero => exact map_zero _
+  induction v using TensorProduct.inductionOn with
   | add v w hv hw => rw [map_add,hv,hw,add_zero]
   | tmul x y =>
     have he : x ⊗ₜ[ℤ] y = x • ((1 : ℚ) ⊗ₜ[ℤ] y) := by

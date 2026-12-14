@@ -25,12 +25,12 @@ variable {m : Model.{u}} (P : Polygon m)
 
 theorem connected_of_equiv {X U : Type*} [TopologicalSpace X] [TopologicalSpace U]
     (E : ContinuousMap.HomotopyEquiv U X) (hc : ConnectedSpace X) : ConnectedSpace U := by
-  letI : ConnectedSpace X := hc
+  let : ConnectedSpace X := hc
   have bridge (x : U) : connectedComponent x = connectedComponent (E.invFun (E.toFun x)) := by
     let H := E.left_inv.some.evalAt x
     exact connectedComponent_eq ((isPreconnected_range H.continuous).subset_connectedComponent
       ⟨1,H.target⟩ ⟨0,H.source⟩)
-  haveI : PreconnectedSpace U := by
+  have : PreconnectedSpace U := by
     rw [preconnectedSpace_iff_connectedComponent]
     intro x
     apply Set.eq_univ_of_forall
@@ -47,7 +47,7 @@ theorem split_mixed (i : Fin m.dirs) (H : Finset (Fin m.positions))
     (positive : 0 < (mixedEdges m.X i H).card) :
     ∃ n : Model.{u}, Marked n ∧ Nonempty (SplitReindex m n i H) ∧ Projects m n := by
   obtain ⟨a,_⟩ := Finset.card_pos.mp positive
-  haveI : Nonempty (Fin m.vertices) := ⟨m.X.vertex (a,true)⟩
+  have : Nonempty (Fin m.vertices) := ⟨m.X.vertex (a,true)⟩
   let W := P.mixedPlan i H positive
   obtain ⟨S⟩ := Plan.space.{u} W
   obtain ⟨q,s,sec,qe,se,cov,away⟩ := P.mixedGraph i H positive S

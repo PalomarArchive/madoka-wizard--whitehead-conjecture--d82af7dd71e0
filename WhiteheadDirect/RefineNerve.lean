@@ -58,7 +58,7 @@ theorem component_weight {U V : Set X} (op : IsOpen U) (b : C(X,ℝ))
     exact max_eq_right (not_lt.mp (mt (pos x).mp hout))
   have hi (x : X) (hx : x ∈ V) : f x = b x := by
     have hp := (pos x).mpr (pathComponentIn_subset hx)
-    exact (if_pos hx).trans (max_eq_left hp.le)
+    exact (ite_eq_left hx).trans (max_eq_left hp.le)
   refine ⟨⟨f,hc⟩,?_,?_,hi⟩
   · intro x
     change 0 ≤ f x

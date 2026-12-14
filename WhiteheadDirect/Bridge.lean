@@ -1,6 +1,6 @@
 import CyclicTowers.CWPair
 import CyclicTowers.Topology
-import Mathlib.Analysis.Convex.Contractible
+import WhiteheadDirect.TopologyImports
 
 /-!
 # Maps supported on a contractible set and finitely many bridges

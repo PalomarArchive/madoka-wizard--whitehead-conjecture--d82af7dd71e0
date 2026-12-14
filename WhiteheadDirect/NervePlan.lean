@@ -54,7 +54,7 @@ def k (j : C.J) := Nat.card {a : Face V φ // C.image a = j}
 
 theorem pos (j : C.J) : 0 < C.k j := by
   obtain ⟨a,ha⟩ := C.image_onto j
-  letI : Nonempty {a : Face V φ // C.image a = j} := ⟨⟨a,ha⟩⟩
+  let : Nonempty {a : Face V φ // C.image a = j} := ⟨⟨a,ha⟩⟩
   exact Nat.card_pos
 
 def copies (j : C.J) : Fin (C.k j) ≃ {a : Face V φ // C.image a = j} :=
@@ -74,7 +74,7 @@ theorem atCopy_image (j : C.J) (t : ℕ) : C.image (C.atCopy j t) = j :=
 
 theorem atCopy_eq (j : C.J) (k : Fin (C.k j)) :
     C.atCopy j k.val = C.faces ⟨j,k⟩ := by
-  rw [atCopy,dif_pos k.isLt]
+  rw [atCopy,dite_eq_left k.isLt]
 
 def ends : C.J × Fin 3 → ℕ → Edge V φ × Bool
   | (j,0),t => ((C.atCopy j t).ab,true)

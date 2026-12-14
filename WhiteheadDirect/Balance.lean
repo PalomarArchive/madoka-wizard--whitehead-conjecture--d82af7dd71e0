@@ -1,7 +1,6 @@
 import CyclicTowers.Counting
 import CyclicTowers.Presentation
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import WhiteheadDirect.AlgebraImports
 
 /-!
 # Acyclic presentations and balanced supports

@@ -110,7 +110,7 @@ variable [T2Space Y]
     (fun _ _ => rfl) h.chart_continuous h.inverse_continuous h.separate h.frontier h.covers
 
 theorem finiteCW : letI := h.cw; CWComplex.Finite (univ : Set Y) := by
-  letI := h.cw
+  let := h.cw
   exact { eventually_isEmpty_cell := h.eventually_empty, finite_cell := h.finite }
 
 theorem dimCW : letI := h.cw; CyclicTowers.Topology.DimLETwo (univ : Set Y) :=

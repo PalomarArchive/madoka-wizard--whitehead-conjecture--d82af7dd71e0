@@ -78,7 +78,7 @@ private def hor (t s : I) : I := ⟨(1 + (t : ℝ) * X s)/2,by
   have hx : |X s| ≤ 1 := (le_max_left _ _).trans_eq (rim s)
   have he : |(t : ℝ) * X s| ≤ 1 := by
     rw [abs_mul,abs_of_nonneg t.property.1]
-    exact mul_le_one₀ t.property.2 (abs_nonneg _) hx
+    exact (mul_le_of_le_one_left (abs_nonneg _) t.property.2).trans hx
   obtain ⟨hl,hu⟩ := abs_le.mp he
   constructor <;> linarith⟩
 
@@ -88,18 +88,18 @@ private def ver (t s : I) : I := ⟨(t : ℝ) * Y s,by
     have := s.property.2
     exact le_min zero_le_one (le_min (by linarith) (by linarith))
   exact ⟨mul_nonneg t.property.1 hy,
-    mul_le_one₀ t.property.2 hy ((le_max_right _ _).trans_eq (rim s))⟩⟩
+    (mul_le_of_le_one_left hy t.property.2).trans ((le_max_right _ _).trans_eq (rim s))⟩⟩
 
 def bend : C(I × I,Disk 2) :=
   TwoSphere.pack.comp ⟨fun z i => if i = 0 then hor z.1 z.2 else ver z.1 z.2,by
     apply continuous_pi
     intro i
     by_cases h : i = 0
-    · simp only [h,if_true]
+    · simp only [h,ite_true]
       unfold hor X
       apply Continuous.subtype_mk
       fun_prop
-    · simp only [h,if_false]
+    · simp only [h,ite_false]
       unfold ver Y
       apply Continuous.subtype_mk
       fun_prop⟩

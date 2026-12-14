@@ -1,5 +1,4 @@
 import WhiteheadDirect.SimplicialSpace
-import Mathlib.Topology.DiscreteSubset
 
 /-!
 # Compact subsets of the weak simplicial realization

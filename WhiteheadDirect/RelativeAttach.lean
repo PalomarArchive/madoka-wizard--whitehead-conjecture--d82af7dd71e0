@@ -131,7 +131,7 @@ private theorem cell (S : CWComplex.Subcomplex (univ : Set X))
   have ho : characteristic i z ∈ RelCWComplex.openCell n i :=
     ⟨z.val,by simpa only [Metric.mem_ball,dist_zero_right] using hz,rfl⟩
   have hi : i ∈ S.I n := by_contra fun hn =>
-    (S.disjoint_openCell_subcomplex_of_not_mem hn).notMem_of_mem_left ho hs
+    (S.disjoint_openCell_subcomplex_of_notMem hn).notMem_of_mem_left ho hs
   exact S.closedCell_subset_of_mem hi ⟨w.val,w.property,rfl⟩
 
 theorem actual (hd : DimLETwo (univ : Set X)) (S : CWComplex.Subcomplex (univ : Set X)) :

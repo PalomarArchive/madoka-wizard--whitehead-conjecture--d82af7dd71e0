@@ -1,6 +1,4 @@
-import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Separation.Hausdorff
+import CyclicTowers.TopologyImports
 open scoped unitInterval
 open Topology
 

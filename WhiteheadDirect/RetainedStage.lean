@@ -43,18 +43,18 @@ theorem internal_value (A : Stage.{u}) (n : ℕ) (i : RelCWComplex.cell A.carrie
     letI := A.internal
     (RelCWComplex.map (C := (univ : Set A.carrier)) n i z).val = RelCWComplex.map n i z := by
   classical
-  letI := A.internal
+  let := A.internal
   change (if hv : RelCWComplex.map n i z ∈ A.carrier then
       (⟨RelCWComplex.map n i z,hv⟩ : A.carrier)
     else ⟨_,RelCWComplex.openCell_subset_complex n i (RelCWComplex.map_zero_mem_openCell n i)⟩).val
       = RelCWComplex.map n i z
-  rw [dif_pos hz]
+  rw [dite_eq_left hz]
 
 theorem map_stage (n : ℕ) (i : K n) (z : Fin n → ℝ) :
     letI := h.stage.internal
     RelCWComplex.map (C := (univ : Set h.stage.carrier)) n i z =
       h.homeo (q (RelCWComplex.map n (keep n i) z)) := by
-  letI := h.stage.internal
+  let := h.stage.internal
   apply Subtype.ext
   exact internal_value h.stage n i z (mem_univ _)
 
@@ -62,7 +62,7 @@ theorem image_stage (n : ℕ) (i : K n) (S : Set (Fin n → ℝ)) :
     letI := h.stage.internal
     RelCWComplex.map (C := (univ : Set h.stage.carrier)) n i '' S =
       (h.homeo ∘ q) '' (RelCWComplex.map n (keep n i) '' S) := by
-  letI := h.stage.internal
+  let := h.stage.internal
   rw [Set.image_image]
   exact congrArg (fun f => f '' S) (funext (h.map_stage n i))
 
@@ -88,7 +88,7 @@ theorem oriented [T2Space X] (i : K 1) (b : Bool) (t : I) :
     letI := h.stage.internal
     EdgeMap.oriented (X := h.stage.carrier) i b t =
       h.homeo (q (EdgeMap.oriented (keep 1 i) b t)) := by
-  letI := h.stage.internal
+  let := h.stage.internal
   cases b with
   | false => exact h.map_stage 1 i (TwoSphere.pack (fun _ : Fin 1 => unitInterval.symm t)).val
   | true => exact h.map_stage 1 i (TwoSphere.pack (fun _ : Fin 1 => t)).val

@@ -78,7 +78,7 @@ theorem finite_cells [Finite V] [Finite E] [Finite J] (n : ℕ) : Finite (Cell.{
   | 1 => exact Finite.of_surjective edges edges.surjective
   | 2 => exact Finite.of_surjective faces faces.surjective
   | k+3 =>
-    letI : IsEmpty (Cell.{u} V E J (k+3)) := no_cells _ (by omega)
+    let : IsEmpty (Cell.{u} V E J (k+3)) := no_cells _ (by omega)
     infer_instance
 
 variable {X : Type u} [TopologicalSpace X]

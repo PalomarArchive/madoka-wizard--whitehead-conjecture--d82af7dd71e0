@@ -102,9 +102,9 @@ private theorem singleton_chart (v : V) (x : (complex a b).simplex (.inl v)) :
   funext j
   change x.val j = if j = v then 1 else 0
   by_cases hj : j = v
-  · rw [if_pos hj,hj]
+  · rw [ite_eq_left hj,hj]
     simpa [complex] using x.property.2.1
-  · rw [if_neg hj]
+  · rw [ite_eq_right hj]
     exact x.property.2.2 _ (by simp [complex,hj])
 
 include dist in

@@ -13,7 +13,7 @@ variable {K L X : Type*} [TopologicalSpace X]
 def wt (a : K) (s : ℝ) (i : K) := if i = a then s else 0
 @[simp] theorem wt_zero (a : K) : wt a 0 = 0 := by ext; simp [wt]
 @[simp] theorem at_wt (a : K) (s : ℝ) : wt a s a = s := by simp [wt]
-theorem off {a b : K} (h : a ≠ b) (s : ℝ) : wt b s a = 0 := if_neg h
+theorem off {a b : K} (h : a ≠ b) (s : ℝ) : wt b s a = 0 := ite_eq_right h
 
 theorem add (a : K) (s t : ℝ) : wt a s + wt a t = wt a (s + t) := by
   ext i

@@ -41,8 +41,8 @@ theorem project (edge : Fin m.edges) (g : C(m.src.carrier,B.stage.carrier))
   have onGraph (x : EdgeMap.graph m.src.carrier) :
       ∃ y : B.disks.lower, g x.val = y.val ∧ m.f x.val = l y := by
     rcases EdgeMap.cover x with ⟨v,rfl⟩|⟨e,t,rfl⟩
-    · letI : CWComplex.Finite (univ : Set m.src.carrier) := finite_internal _ m.sf
-      letI := m.sc
+    · let : CWComplex.Finite (univ : Set m.src.carrier) := finite_internal _ m.sf
+      let := m.sc
       obtain ⟨e,b,he⟩ := EdgeMap.vertex_incident (X := m.src.carrier)
         m.src.dim (P.src.edge edge) v
       obtain ⟨i,rfl⟩ := P.src.edge.surjective e

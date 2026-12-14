@@ -76,9 +76,9 @@ structure of dimension at most two on the given Hausdorff space. -/
 theorem Marking.stage [T2Space X] [Finite J] [Finite L] (m : Marking a r) :
     ∃ c : CWComplex (Set.univ : Set X), letI := c
     CWComplex.Finite (Set.univ : Set X) ∧ DimLETwo (Set.univ : Set X) ∧ ConnectedSpace X := by
-  letI : PathConnectedSpace X :=
+  let : PathConnectedSpace X :=
     ⟨⟨m.pt.val⟩,fun x y => (m.joined x).symm.trans (m.joined y)⟩
-  letI : CWComplex (Set.univ : Set X) := Charts.cw m
+  let : CWComplex (Set.univ : Set X) := Charts.cw m
   exact ⟨Charts.cw m,m.finiteCW,Charts.no_cells (J := J) (L := L),inferInstance⟩
 
 end WhiteheadDirect.Rose

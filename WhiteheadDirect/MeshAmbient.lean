@@ -45,7 +45,7 @@ theorem Cover.presentation {Y : Type*} {K : Type} [LinearOrder K]
     (refines : ∀ x, ∃ y, ∀ i, x ∈ U i → y ∈ V (f i)) :
     Ambient.{u} (Nerve.relation U) := by
   have conn (i : J) : IsConnected (V i) := by
-    letI := m.simple i
+    let := m.simple i
     exact isConnected_iff_connectedSpace.mpr inferInstance
   obtain ⟨v,_⟩ := m.cov (Classical.arbitrary X)
   obtain ⟨p,hp,triv⟩ := paths V m.op m.cov conn v

@@ -53,7 +53,7 @@ theorem double (P Q : ℕ → J) (o : J) (n : ℕ) :
     have a : (n * 2 + 1) / 2 = n := by omega
     have b : (n * 2 - 1) / 2 = n - 1 := by omega
     simp only [Nat.add_sub_cancel,a,b,Nat.mul_div_cancel _ (by decide : 0 < 2),
-      Nat.succ_ne_zero,if_false,mul_eq_zero,OfNat.ofNat_ne_zero,or_false,strip,
+      Nat.succ_ne_zero,ite_false,mul_eq_zero,OfNat.ofNat_ne_zero,or_false,strip,
       (h.dup _ _).1,(h.dup _ _).2,sub_zero,add_zero]
 
 theorem refine (P Q : ℕ → J) (o : J) {m n : ℕ} (le : n ≤ m) :
@@ -79,7 +79,7 @@ theorem telescope (P Q R : ℕ → J) (o : J) (n : ℕ)
     obtain ⟨x,hp,hq,hr,ha,hb,hd⟩ := inside n n.lt_succ_self
     have he := h.change hp hq hr ha hb hd
     specialize ih (fun k hk => inside k (Nat.lt_succ_of_lt hk))
-    simp only [scan,Finset.sum_range_succ,Nat.succ_ne_zero,if_false,Nat.add_sub_cancel] at ih ⊢
+    simp only [scan,Finset.sum_range_succ,Nat.succ_ne_zero,ite_false,Nat.add_sub_cancel] at ih ⊢
     linarith
 
 end Cocycle

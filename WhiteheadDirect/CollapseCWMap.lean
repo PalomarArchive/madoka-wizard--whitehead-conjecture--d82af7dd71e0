@@ -35,8 +35,8 @@ theorem sourceCW :
     let D := P.preimage F L h
     let p := (P.projectSource F L h).proj
     RetainedCW p (ComponentCW.K D p) (ComponentCW.keep D p) := by
-  letI := m.src.internal
-  letI : CWComplex.Finite (univ : Set m.src.carrier) := finite_internal _ m.sf
+  let := m.src.internal
+  let : CWComplex.Finite (univ : Set m.src.carrier) := finite_internal _ m.sf
   let p := P.projectSource F L h
   exact ComponentCW.retained_components (X := m.src.carrier) m.src.dim (P.preimage F L h) p.proj
     p.quotient.surjective p.fibers
@@ -46,8 +46,8 @@ theorem targetCW :
     let D := P.tgt.marking.subcomplex F L (P.tgt.support F L h)
     let q := (P.projectTarget F L h).proj
     RetainedCW q (ComponentCW.K D q) (ComponentCW.keep D q) := by
-  letI := Rose.Charts.cw P.tgt.marking
-  letI : CWComplex.Finite (univ : Set m.tgt.carrier) := P.tgt.marking.finiteCW
+  let := Rose.Charts.cw P.tgt.marking
+  let : CWComplex.Finite (univ : Set m.tgt.carrier) := P.tgt.marking.finiteCW
   let q := P.projectTarget F L h
   exact ComponentCW.retained_single (X := m.tgt.carrier) (Rose.Charts.no_cells (J := Fin m.faces) (L := Fin m.letters))
     (P.tgt.marking.subcomplex F L (P.tgt.support F L h)) q.proj
@@ -83,32 +83,32 @@ def quotientMap : C((P.sourceStage F L h).carrier,(P.targetStage F L h).carrier)
 theorem quotient_commutes :
     (P.targetProj F L h).comp m.f =
       (P.quotientMap F L h).comp (P.sourceProj F L h) := by
-  letI := m.src.internal
-  letI := Rose.Charts.cw P.tgt.marking
-  letI := compactStage m.src m.sf
-  letI := compactStage m.tgt m.tf
-  letI := P.preimageLocal F L h
+  let := m.src.internal
+  let := Rose.Charts.cw P.tgt.marking
+  let := compactStage m.src m.sf
+  let := compactStage m.tgt m.tf
+  let := P.preimageLocal F L h
   exact ContinuousMap.ext fun x => congrArg (P.targetCW F L h).homeo
     (DFunLike.congr_fun (QuotientMoves.collapse_square m.f (P.tgt.closed F L h)) x)
 
 theorem quotient_surjective : Function.Surjective (P.quotientMap F L h) := by
-  letI := m.src.internal
-  letI := Rose.Charts.cw P.tgt.marking
+  let := m.src.internal
+  let := Rose.Charts.cw P.tgt.marking
   intro y
   obtain ⟨x,rfl⟩ := ((P.targetCW F L h).ontoProject.comp m.onto) y
   exact ⟨_,(DFunLike.congr_fun (P.quotient_commutes F L h) x).symm⟩
 
 theorem quotient_connected : ConnectedSpace (P.sourceStage F L h).carrier := by
-  letI := m.src.internal
-  letI := Rose.Charts.cw P.tgt.marking
-  letI := m.sc
+  let := m.src.internal
+  let := Rose.Charts.cw P.tgt.marking
+  let := m.sc
   exact (P.sourceCW F L h).ontoProject.connectedSpace (P.sourceProj F L h).continuous
 
 theorem quotient_paths : PathConnectedFibres (P.sourceProj F L h) := by
-  letI := m.src.internal
-  letI := Rose.Charts.cw P.tgt.marking
-  letI := compactStage m.src m.sf
-  letI := P.preimageLocal F L h
+  let := m.src.internal
+  let := Rose.Charts.cw P.tgt.marking
+  let := compactStage m.src m.sf
+  let := P.preimageLocal F L h
   exact (P.projectSource F L h).transport_paths (P.sourceCW F L h).homeo
     (QuotientMoves.source_paths m.f (P.tgt.closed F L h))
 
@@ -120,8 +120,8 @@ def Rechart (n : Model.{u}) : Prop :=
 
 theorem component {n : Model.{u}} (w : P.Rechart F L h n) :
     ComponentModel m n (P.tgt.closed F L h) := by
-  letI := m.src.internal
-  letI := Rose.Charts.cw P.tgt.marking
+  let := m.src.internal
+  let := Rose.Charts.cw P.tgt.marking
   obtain ⟨e,r,comm⟩ := w
   exact ⟨P.preimageLocal F L h, (P.sourceCW F L h).homeo.trans e,
     (P.targetCW F L h).homeo.trans r,fun x => comm ((P.sourceCW F L h).homeo x)⟩

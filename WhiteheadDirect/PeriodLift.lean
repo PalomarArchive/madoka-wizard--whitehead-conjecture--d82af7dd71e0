@@ -1,6 +1,4 @@
 import WhiteheadDirect.ConseqCube
-import Mathlib.Topology.Covering.AddCircle
-import Mathlib.Topology.ContinuousMap.Algebra
 
 /-!
 # Lifting circle-valued maps
@@ -88,7 +86,7 @@ def winding (e : Fiber x) : FundamentalGroup Circle x →* Multiplicative ℤ wh
 theorem lift {X : Type*} [TopologicalSpace X] [ConnectedSpace X] [LocallyPathConnectedSpace X]
     (x : X) (hn : ¬ MapsOntoZ (FundamentalGroup X x)) (f : C(X,Circle)) :
     ∃ g : C(X,ℝ), ∀ z, (g z : Circle) = f z := by
-  letI : PathConnectedSpace X := .of_locallyPathConnectedSpace
+  let : PathConnectedSpace X := .of_locallyPathConnectedSpace
   obtain ⟨t,ht⟩ := onto (f x)
   let e : Fiber (f x) := ⟨t,ht⟩
   let p : C(ℝ,Circle) := ⟨proj,cover.continuous⟩

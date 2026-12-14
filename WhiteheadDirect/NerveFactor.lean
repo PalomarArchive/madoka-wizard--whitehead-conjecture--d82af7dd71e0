@@ -48,7 +48,7 @@ theorem epi : CoverEpi g (star V) where
   cover := cover V
   opened := opened V
   simple i := by
-    letI := star_contractible V i (r.ne i)
+    let := star_contractible V i (r.ne i)
     infer_instance
   source i := r.exactStar i ▸ r.path i
   overlap i j h := by
@@ -60,7 +60,7 @@ theorem connected [PathConnectedSpace X] : PathConnectedSpace (Nerve V) := by
   have meet (y : Nerve V) : ∃ x, Joined y (g x) := by
     obtain ⟨i,hi⟩ := cover V y
     obtain ⟨x,hx⟩ := (r.epi.source i).nonempty
-    letI := star_contractible V i (r.ne i)
+    let := star_contractible V i (r.ne i)
     exact ⟨x, (isPathConnected_iff_pathConnectedSpace.mpr
       (inferInstance : PathConnectedSpace (star V i))).joinedIn y hi (g x) hx |>.joined⟩
   refine ⟨⟨g (Classical.arbitrary X)⟩,fun a b => ?_⟩

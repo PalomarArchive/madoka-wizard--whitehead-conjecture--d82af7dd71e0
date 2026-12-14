@@ -29,20 +29,20 @@ theorem onto (ne : ∀ i, (V i).Nonempty)
     refine .inl ⟨i,Subtype.ext (funext fun k => ?_)⟩
     rw [vertex_val]
     by_cases hk : k = i
-    · rw [hk,if_pos rfl,total]
-    · rw [if_neg hk,off k (by simp [hk])]
+    · rw [hk,ite_eq_left rfl,total]
+    · rw [ite_eq_right hk,off k (by simp [hk])]
   · have ne₁₂ : e.val.1 ≠ e.val.2 := fun eq => e.property.1.ne (congrArg φ eq)
     rw [Finset.sum_pair ne₁₂] at total
     let t : I := ⟨y.val e.val.2,y.property.1 _,by linarith [y.property.1 e.val.1]⟩
     refine .inr (.inl ⟨e,t,Subtype.ext (funext fun k => ?_)⟩)
     rw [line_val]
     by_cases hk : k = e.val.1
-    · rw [hk,if_pos rfl,if_neg ne₁₂,add_zero]
+    · rw [hk,ite_eq_left rfl,ite_eq_right ne₁₂,add_zero]
       change 1 - y.val e.val.2 = _
       linarith
     by_cases hl : k = e.val.2
-    · rw [if_neg hk,if_pos hl,zero_add,hl]
-    · rw [if_neg hk,if_neg hl,zero_add,off k (by simp [hk,hl])]
+    · rw [ite_eq_right hk,ite_eq_left hl,zero_add,hl]
+    · rw [ite_eq_right hk,ite_eq_right hl,zero_add,off k (by simp [hk,hl])]
   · have ne₁₂ : a.val.1 ≠ a.val.2.1 := fun eq => a.property.1.ne (congrArg φ eq)
     have ne₂₃ : a.val.2.1 ≠ a.val.2.2 := fun eq => a.property.2.1.ne (congrArg φ eq)
     have ne₁₃ : a.val.1 ≠ a.val.2.2 := fun eq =>
@@ -53,12 +53,12 @@ theorem onto (ne : ∀ i, (V i).Nonempty)
     refine .inr (.inr ⟨a,z,Subtype.ext (funext fun k => ?_)⟩)
     rw [tri_val,hb,hc]
     by_cases hk : k = a.val.1
-    · rw [hk,if_pos rfl,if_neg ne₁₂,if_neg ne₁₃]
+    · rw [hk,ite_eq_left rfl,ite_eq_right ne₁₂,ite_eq_right ne₁₃]
       linarith
     by_cases hl : k = a.val.2.1
-    · rw [if_neg hk,if_pos hl,hl,if_neg ne₂₃,zero_add,add_zero]
+    · rw [ite_eq_right hk,ite_eq_left hl,hl,ite_eq_right ne₂₃,zero_add,add_zero]
     by_cases hm : k = a.val.2.2
-    · rw [if_neg hk,if_neg hl,if_pos hm,zero_add,zero_add,hm]
-    · rw [if_neg hk,if_neg hl,if_neg hm,zero_add,zero_add,off k (by simp [hk,hl,hm])]
+    · rw [ite_eq_right hk,ite_eq_right hl,ite_eq_left hm,zero_add,zero_add,hm]
+    · rw [ite_eq_right hk,ite_eq_right hl,ite_eq_right hm,zero_add,zero_add,off k (by simp [hk,hl,hm])]
 
 end WhiteheadDirect.Nerve.Coloring

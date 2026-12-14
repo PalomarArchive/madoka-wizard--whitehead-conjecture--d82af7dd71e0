@@ -35,8 +35,8 @@ theorem maps_edge (a : m.End) :
     MapsTo m.f (RelCWComplex.openCell (C := (univ : Set m.src.carrier)) 1 (P.src.edge a.1))
       (RelCWComplex.openCell (C := (univ : Set m.tgt.carrier)) 1
         (GraphSpace.Charts.Cell.edge (m.X.letter (m.X.label a)))) := by
-  letI := m.src.internal
-  letI := Rose.Charts.cw P.tgt.marking
+  let := m.src.internal
+  let := Rose.Charts.cw P.tgt.marking
   intro x hx
   have hr := RelCWComplex.openCell_subset_closedCell (C := (univ : Set m.src.carrier))
     1 (P.src.edge a.1) hx
@@ -67,8 +67,8 @@ theorem maps_face (j : Σ j : Fin m.faces, Fin (m.X.k j)) :
     MapsTo m.f (RelCWComplex.openCell (C := (univ : Set m.src.carrier)) 2 (P.face j))
       (RelCWComplex.openCell (C := (univ : Set m.tgt.carrier)) 2
         (GraphSpace.Charts.Cell.face j.1)) := by
-  letI := m.src.internal
-  letI := Rose.Charts.cw P.tgt.marking
+  let := m.src.internal
+  let := Rose.Charts.cw P.tgt.marking
   rintro _ ⟨z,hz,rfl⟩
   refine ⟨z,hz,?_⟩
   exact (Rose.Charts.total_apply P.tgt.marking (.face j.1) z
@@ -81,13 +81,13 @@ private theorem selected_iff {n : ℕ} (i : Rose.Charts.Cell.{u} (Fin m.faces) (
     {x : m.tgt.carrier} (hx : letI := Rose.Charts.cw P.tgt.marking
       x ∈ RelCWComplex.openCell (C := (univ : Set m.tgt.carrier)) n i) :
     x ∈ P.tgt.marking.selected F L ↔ i ∈ Rose.Marking.retained F L n := by
-  letI := Rose.Charts.cw P.tgt.marking
+  let := Rose.Charts.cw P.tgt.marking
   let D := P.tgt.marking.subcomplex F L (P.tgt.support F L h)
   change x ∈ (D : Set m.tgt.carrier) ↔ i ∈ D.I n
   constructor
   · intro hm
     by_contra hn
-    exact (D.disjoint_openCell_subcomplex_of_not_mem hn).notMem_of_mem_left hx hm
+    exact (D.disjoint_openCell_subcomplex_of_notMem hn).notMem_of_mem_left hx hm
   · intro hi
     exact D.openCell_subset_of_mem hi hx
 
@@ -96,8 +96,8 @@ theorem edge_preimage_iff (a : m.End) {x : m.src.carrier}
     (hx : letI := m.src.internal
       x ∈ RelCWComplex.openCell (C := (univ : Set m.src.carrier)) 1 (P.src.edge a.1)) :
     m.f x ∈ P.tgt.marking.selected F L ↔ m.X.letter (m.X.label a) ∈ L := by
-  letI := m.src.internal
-  letI := Rose.Charts.cw P.tgt.marking
+  let := m.src.internal
+  let := Rose.Charts.cw P.tgt.marking
   exact P.selected_iff F L h (.edge _) (P.maps_edge a hx)
 
 include h in
@@ -105,8 +105,8 @@ theorem face_preimage_iff (j : Σ j : Fin m.faces, Fin (m.X.k j)) {x : m.src.car
     (hx : letI := m.src.internal
       x ∈ RelCWComplex.openCell (C := (univ : Set m.src.carrier)) 2 (P.face j)) :
     m.f x ∈ P.tgt.marking.selected F L ↔ j.1 ∈ F := by
-  letI := m.src.internal
-  letI := Rose.Charts.cw P.tgt.marking
+  let := m.src.internal
+  let := Rose.Charts.cw P.tgt.marking
   exact P.selected_iff F L h (.face _) (P.maps_face j hx)
 
 include h in
@@ -115,7 +115,7 @@ theorem preimage_whole :
     ∀ n (i : RelCWComplex.cell (univ : Set m.src.carrier) n) (x y : m.src.carrier),
       x ∈ RelCWComplex.openCell n i → y ∈ RelCWComplex.openCell n i →
       m.f x ∈ P.tgt.marking.selected F L → m.f y ∈ P.tgt.marking.selected F L := by
-  letI := m.src.internal
+  let := m.src.internal
   intro n i x y hx hy he
   match n with
   | 0 =>
@@ -155,7 +155,7 @@ theorem preimage_carrier : letI := m.src.internal
 include h in
 theorem preimageLocal :
     LocallyPathConnectedSpace (m.f ⁻¹' P.tgt.marking.selected F L : Set m.src.carrier) := by
-  letI := m.src.internal
+  let := m.src.internal
   exact m.preimage_local _ ⟨P.preimage F L h,rfl⟩
 
 end WhiteheadDirect.Model.Polygon

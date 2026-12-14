@@ -106,7 +106,7 @@ theorem pause_fibres {α Y : Type*} (l : List α) (hl : l ≠ []) (keep : α →
           ((v.filter keep).length : ℝ) + (scaled z - v.length) := by
       let r : I := ⟨scaled z - v.length,sub_nonneg.mpr hb.1,sub_le_iff_le_add'.mpr hb.2⟩
       have hh := formula p u v e r z (add_sub_cancel _ _).symm
-      rw [plateau z hz,if_pos hk] at hh
+      rw [plateau z hz,ite_eq_left hk] at hh
       exact hh
     have hh := add_left_cancel ((read x hx hxd).symm.trans (read y hy hyd))
     have he : scaled x = scaled y := sub_left_inj.mp hh

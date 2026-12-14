@@ -1,5 +1,5 @@
 -- Excerpt for the weighted band permutation, independent of spectral analysis.
-import Mathlib
+import OAI.GroupTheory.Kervaire.Imports
 
 namespace OAI
 noncomputable section

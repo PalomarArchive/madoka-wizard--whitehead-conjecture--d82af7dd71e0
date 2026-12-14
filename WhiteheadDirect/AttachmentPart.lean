@@ -50,7 +50,7 @@ def attachmentPart : Attachment X J n where
   disjoint j k z w hz hw h :=
     (a.disjoint (.inl j) (.inl k) z w hz hw h).imp_left Sum.inl.inj
   quotient := by
-    letI : CompactSpace (partSpace a) := isCompact_iff_compactSpace.mp (partSpace_closed a).isCompact
+    let : CompactSpace (partSpace a) := isCompact_iff_compactSpace.mp (partSpace_closed a).isCompact
     refine IsQuotientMap.of_surjective_continuous ?_
       (continuous_sum_dom.mpr ⟨continuous_subtype_val,
         continuous_sigma fun j => (a.chart (.inl j)).continuous⟩)

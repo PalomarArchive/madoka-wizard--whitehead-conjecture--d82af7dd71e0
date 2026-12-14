@@ -1,7 +1,4 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Tactic.Ring
-import Mathlib.Data.Rat.Lemmas
+import WhiteheadDirect.AlgebraImports
 
 /-!
 The integral period homomorphism of the two-cell attaching maps need not

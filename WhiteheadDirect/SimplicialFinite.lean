@@ -42,9 +42,9 @@ private theorem continuous_ofNerve : Continuous D.ofNerve := by
   let piece (a : Set.range D.face) := {y : Nerve D.sets | ∀ i, i ∉ a.val → y.val i = 0}
   have closed (a : Set.range D.face) : IsClosed (piece a) := by
     unfold piece
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     refine isClosed_iInter fun i => ?_
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     exact isClosed_iInter fun _ =>
       isClosed_eq ((continuous_apply i).comp continuous_subtype_val) continuous_const
   have cov : (⋃ a, piece a) = univ := by
@@ -55,7 +55,7 @@ private theorem continuous_ofNerve : Continuous D.ofNerve := by
   rw [← continuousOn_univ, ← cov]
   refine (locallyFinite_of_finite piece).continuousOn_iUnion closed ?_
   rintro ⟨_,t,rfl⟩
-  apply continuousOn_iff_continuous_restrict.mpr
+  apply continuousOn_iff_continuous_domRestrict.mpr
   let r (y : piece ⟨D.face t,t,rfl⟩) : D.simplex t :=
     ⟨y.val.val,D.supported y.val t y.property⟩
   have h : Continuous r := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _

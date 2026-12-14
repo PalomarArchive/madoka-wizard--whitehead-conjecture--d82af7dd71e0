@@ -100,7 +100,7 @@ theorem Cocycle.refined [ContractibleSpace X] (h : Cocycle U c)
   have result := h.telescope (P a) (P b) (P r) o (2^m) step
   unfold d
   rw [compare_eq h _ _ _ lb lr,compare_eq h _ _ _ la lr,compare_eq h _ _ _ la lb]
-  simpa only [P,if_neg (by positivity : 2^m ≠ (0 : ℕ)),scale_last _ la,scale_last _ lb,
+  simpa only [P,ite_eq_right (by positivity : 2^m ≠ (0 : ℕ)),scale_last _ la,scale_last _ lb,
     scale_last _ lr,φ] using result
 
 end WhiteheadDirect.Mesh

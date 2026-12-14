@@ -2,7 +2,6 @@ import WhiteheadDirect.PolygonalComplete
 import WhiteheadDirect.Rational
 import WhiteheadDirect.ConseqSpaces
 import WhiteheadDirect.WordRose
-import Mathlib.GroupTheory.FreeGroup.Reduce
 
 /-!
 Theorems stated for ordinary Hausdorff CW complexes in dimension at most two.

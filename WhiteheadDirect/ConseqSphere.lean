@@ -92,7 +92,7 @@ theorem eventually_empty : ∀ᶠ n in Filter.atTop, IsEmpty (Cell.{u} n) :=
   Filter.eventually_atTop.mpr ⟨3, fun n hn => no_cell n hn⟩
 
 theorem finite_cells (n : ℕ) : Finite (Cell.{u} n) := by
-  letI : Subsingleton (Cell.{u} n) := by
+  let : Subsingleton (Cell.{u} n) := by
     constructor
     intro i j
     cases i <;> cases j <;> rfl
@@ -208,7 +208,7 @@ theorem section_of_cover {E : Type*} [TopologicalSpace E]
     intro x y heq
     rcases same_fiber heq with heq | ⟨hx,hy⟩
     · exact congrArg g heq
-    letI := rim_connected
+    let := rim_connected
     refine hp.const_of_comp (g.comp rimMap).continuous ?_ ⟨x.val,hx⟩ ⟨y.val,hy⟩
     intro a b
     exact (congrFun hg (rimMap a)).trans
@@ -234,10 +234,10 @@ theorem covering_injective {E : Type*} [TopologicalSpace E] [PreconnectedSpace E
 Freeness of deck translation contradicts the preceding one-sheet result. -/
 theorem no_epi (x : stage.{u}.carrier) : ¬ MapsOntoZ (FundamentalGroup stage.carrier x) := by
   rintro ⟨χ,hχ⟩
-  letI : ConnectedSpace stage.{u}.carrier := connected
+  let : ConnectedSpace stage.{u}.carrier := connected
   obtain ⟨E, _, p, ⟨hp, hs, hc, D, h0, _, hd, hu⟩, e, _, _⟩ :=
     topologicalCovers stage x χ hχ
-  letI := hc
+  let := hc
   have h1 : D 1 e = e := covering_injective hp hs (hd 1 e)
   exact zero_ne_one ((hu e e rfl).unique (h0 e) h1)
 

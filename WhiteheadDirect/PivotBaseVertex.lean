@@ -59,9 +59,9 @@ theorem expandedGraph
     ⟨follow (e,true),by
       unfold follow
       by_cases h : (m.expandLabel (e,true)).2 = true
-      · simp only [if_pos h]
+      · simp only [ite_eq_left h]
         exact (T.path _).continuous
-      · simp only [if_neg h]
+      · simp only [ite_eq_right h]
         exact (T.path _).continuous.comp unitInterval.continuous_symm⟩
   have last (e) : d e 1 = T.point (m.expandVertex H (e,false)).2 := by
     change follow (e,true) 1 = _

@@ -53,7 +53,7 @@ theorem point_injective : Function.Injective G.point := by
 
 theorem onto (hf : CWComplex.Finite A.carrier) (hc : ConnectedSpace A.carrier) (e : E) :
     Function.Surjective G.vertex := by
-  letI : CWComplex.Finite (univ : Set A.carrier) := Model.finite_internal A hf
+  let : CWComplex.Finite (univ : Set A.carrier) := Model.finite_internal A hf
   intro v
   obtain ⟨i,b,he⟩ := EdgeMap.vertex_incident (X := A.carrier) A.dim (G.edge e) (G.vert v)
   obtain ⟨a,rfl⟩ := G.edge.surjective i

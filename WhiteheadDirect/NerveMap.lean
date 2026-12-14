@@ -37,7 +37,7 @@ private theorem positive (y : Nerve V) (k : K) :
     · split
       · exact y.property.1 _
       · exact le_rfl
-    · rwa [if_pos rfl]
+    · rwa [ite_eq_left rfl]
 
 include h in
 private theorem weights_mem (y : Nerve V) : weights φ y ∈ Nerve U := by
@@ -61,9 +61,9 @@ def map (h : ∀ j, V j ⊆ U (φ j)) : C(Nerve V,Nerve U) where
     refine Continuous.subtype_mk (continuous_pi fun k => ?_) _
     refine continuous_finsetSum _ fun j _ => ?_
     by_cases hj : φ j = k
-    · simp only [hj,if_true]
+    · simp only [hj,ite_true]
       exact (continuous_apply j).comp continuous_subtype_val
-    · simp only [if_neg hj]
+    · simp only [ite_eq_right hj]
       exact continuous_const
 
 theorem map_apply (y : Nerve V) (k : K) :

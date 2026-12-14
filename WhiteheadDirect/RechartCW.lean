@@ -126,7 +126,7 @@ variable [T2Space X] [fin : CWComplex.Finite (univ : Set X)]
     h.source h.continuous_chart h.inverse_continuous h.separate h.lower h.cover
 
 theorem finiteCW : letI := h.cw; CWComplex.Finite (univ : Set X) := by
-  letI := h.cw
+  let := h.cw
   exact { eventually_isEmpty_cell := fin.eventually_isEmpty_cell, finite_cell := fin.finite_cell }
 
 theorem dimCW (hd : DimLETwo (univ : Set X)) :

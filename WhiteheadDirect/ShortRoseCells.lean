@@ -101,7 +101,7 @@ def numbered [CompactSpace X] [Finite J] (hd : DimLETwo (univ : Set X))
     interior := fun j => a.interior (e j)
     disjoint := fun j k z w hz hw h => (a.disjoint (e j) (e k) z w hz hw h).imp_left fun he => e.injective he
     quotient := by
-      letI : CompactSpace a.lower := isCompact_iff_compactSpace.mp a.closed_lower.isCompact
+      let : CompactSpace a.lower := isCompact_iff_compactSpace.mp a.closed_lower.isCompact
       refine IsQuotientMap.of_surjective_continuous ?_
         (continuous_sum_dom.mpr ⟨continuous_subtype_val,
           continuous_sigma fun j => (a.chart (e j)).continuous⟩)
@@ -126,8 +126,8 @@ def bottomPath (a : Attachment X J 2) (p : a.lower) (j : J)
     apply continuous_pi
     intro i
     by_cases hi : i = 0
-    · simp only [hi,if_true]; exact continuous_id
-    · simp only [hi,if_false]; exact continuous_const
+    · simp only [hi,ite_true]; exact continuous_id
+    · simp only [hi,ite_false]; exact continuous_const
   source' := Subtype.ext (sides _ _ (.inl rfl))
   target' := Subtype.ext (sides _ _ (.inr (.inl rfl)))
 

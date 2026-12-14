@@ -114,7 +114,7 @@ theorem moveVertices (f : C(Nerve U,Z)) (w : J → Z)
   | empty => exact ⟨f,.refl _,by simp⟩
   | @insert i s hi ih =>
     obtain ⟨g,hg,eg⟩ := ih
-    obtain ⟨k,hk,ek,rest⟩ := moveVertex U ne g i (w i) (by rw [eg,if_neg hi]; exact track i)
+    obtain ⟨k,hk,ek,rest⟩ := moveVertex U ne g i (w i) (by rw [eg,ite_eq_right hi]; exact track i)
     refine ⟨k,hg.trans hk,fun j => ?_⟩
     by_cases h : j = i
     · simp [h,ek]

@@ -32,8 +32,8 @@ theorem Polygon.letters_onto {m : Model.{u}} (P : Polygon m) (e : Fin m.edges) :
   obtain ⟨x,hx⟩ := P.graphMap_onto (b.edge l r)
   have hits : ∃ (a : m.End) (t : I), x.val = m.walk P.src.edge a t := by
     rcases EdgeMap.cover x with ⟨v,hv⟩|⟨g,t,hg⟩
-    · letI : CWComplex.Finite (Set.univ : Set m.src.carrier) := finite_internal _ m.sf
-      letI := m.sc
+    · let : CWComplex.Finite (Set.univ : Set m.src.carrier) := finite_internal _ m.sf
+      let := m.sc
       obtain ⟨g,d,hd⟩ := EdgeMap.vertex_incident (X := m.src.carrier)
         m.src.dim (P.src.edge e) v
       obtain ⟨a,rfl⟩ := P.src.edge.surjective g
@@ -105,14 +105,14 @@ theorem pureNames (P : m.Polygon) (sub : H ⊆ m.X.occ (m.X.letter i))
   · obtain ⟨p,hp⟩ := early
     obtain ⟨q,hq⟩ := late
     rintro (_|a)
-    · exact ⟨_,(reads q 0 (m.pos _)).trans (if_pos hq)⟩
+    · exact ⟨_,(reads q 0 (m.pos _)).trans (ite_eq_left hq)⟩
     · by_cases ha : a = m.X.letter i
       · have out : p ∉ L := fun h => (mem_sdiff.mp h).2 hp
         refine ⟨_,(reads p 0 (m.pos _)).trans ?_⟩
-        rw [rename,if_neg out,(m.W.occurs _ p).mp (sub hp),ha]
+        rw [rename,ite_eq_right out,(m.W.occurs _ p).mp (sub hp),ha]
       · obtain ⟨e,he⟩ := P.letters_onto (m.disks.endAt p 0).1 a
         have hn : ¬ NeedsName m.X i L e := fun h => ha (he.symm.trans (orig e h))
-        exact ⟨e,(if_neg hn).trans (congrArg some he)⟩
+        exact ⟨e,(ite_eq_right hn).trans (congrArg some he)⟩
   · intro e
     unfold name
     split

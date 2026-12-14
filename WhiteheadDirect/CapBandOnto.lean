@@ -63,13 +63,13 @@ private theorem left (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
       · exact ⟨⟨c/(b+c),div_nonneg hc h.le,(div_le_iff₀ h).mpr (by linarith)⟩,
           mul_div_cancel₀ _ h.ne'⟩
     obtain ⟨s,hs⟩ := ex
-    have eq : P.v j i r s = c := by rw [v,if_pos same,h,hs]
+    have eq : P.v j i r s = c := by rw [v,ite_eq_left same,h,hs]
     refine ⟨r,s,?_⟩
     simp only [band,bandVal,eq,h,add_sub_cancel_right]
     rw [same,Tile.add,sub_add_cancel]
   · let s : I := ⟨c,hc,by linarith⟩
     have eq : P.v j i r s = c := by
-      rw [v,if_neg same,h,min_eq_left (by dsimp [s]; linarith)]
+      rw [v,ite_eq_right same,h,min_eq_left (by dsimp [s]; linarith)]
     refine ⟨r,s,?_⟩
     simp [band,bandVal,eq,r,s,show 1-a-c=b by linarith]
 
@@ -91,7 +91,7 @@ theorem band_second_onto (y : P.shape.simplex (.inr (⟨j,i⟩,2))) :
   let r : I := ⟨a+b,add_nonneg ha hb,by linarith⟩
   let s : I := ⟨b+c,add_nonneg hb hc,by linarith⟩
   have h : 1 - (r : ℝ) = c := by dsimp [r]; linarith
-  have eq : P.v j i r s = c := by rw [v,if_neg same,h,min_eq_right (by dsimp [s]; linarith)]
+  have eq : P.v j i r s = c := by rw [v,ite_eq_right same,h,min_eq_right (by dsimp [s]; linarith)]
   refine ⟨r,s,?_⟩
   simp [band,bandVal,eq,r,s,show 1-(a+b)=c by linarith]
 

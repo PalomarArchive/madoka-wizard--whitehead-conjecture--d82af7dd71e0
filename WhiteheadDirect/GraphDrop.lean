@@ -94,29 +94,29 @@ theorem map [Finite E] [Finite V] : Nonempty (D.Map G F) := by
   have zero (e : E) : q e 0 = F.point (D.point (v (e,true))) := by
     by_cases h : e ∈ D.R
     · unfold q
-      rw [dif_pos h]
+      rw [dite_eq_left h]
       rfl
     · unfold q
-      rw [dif_neg h,F.zero,← D.ends]
+      rw [dite_eq_right h,F.zero,← D.ends]
   have one (e : E) : q e 1 = F.point (D.point (v (e,false))) := by
     by_cases h : e ∈ D.R
     · unfold q
-      rw [dif_pos h]
+      rw [dite_eq_left h]
       exact congrArg F.point (D.erased_ends ⟨e,h⟩ false)
     · unfold q
-      rw [dif_neg h,F.one,← D.ends]
+      rw [dite_eq_right h,F.one,← D.ends]
   obtain ⟨f,vertices,path⟩ := G.glue (fun i => F.point (D.point i)) q zero one
   have erase (e : D.R) (t : I) :
       f (G.path e.val t) = F.point (D.point (v (e.val,true))) := by
     rw [path]
     unfold q
-    rw [dif_pos e.property]
+    rw [dite_eq_left e.property]
     rfl
   have keep (e : {e // e ∉ D.R}) (t : I) :
       f (G.path e.val t) = F.path (D.edge e) t := by
     rw [path]
     unfold q
-    rw [dif_neg e.property]
+    rw [dite_eq_right e.property]
   refine ⟨⟨f,?_,vertices,erase,keep⟩⟩
   intro y
   rcases F.cover y with ⟨j,rfl⟩|⟨e,t,rfl⟩

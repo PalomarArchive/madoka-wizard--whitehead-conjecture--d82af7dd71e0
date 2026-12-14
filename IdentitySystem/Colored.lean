@@ -1,8 +1,4 @@
 import IdentitySystem
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Setoid.Basic
-import Mathlib.SetTheory.Cardinal.Finite
 
 /-! Finite colored diagrams for a family of words of unequal lengths. -/
 noncomputable section

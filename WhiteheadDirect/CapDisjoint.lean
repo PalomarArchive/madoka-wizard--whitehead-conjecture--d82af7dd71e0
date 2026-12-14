@@ -74,7 +74,7 @@ private theorem sector
 private theorem core_at_center (j k : F) (i : Fin (P.n j)) (l : Fin (P.n k)) (s t w : I)
     (eq : P.core j i 0 s = P.core k l t w) : j = k ∧ t = 0 := by
   have h := P.core_center j i 0 s j
-  rw [eq,P.core_center,if_pos rfl] at h
+  rw [eq,P.core_center,ite_eq_left rfl] at h
   split at h
   · exact ⟨by assumption,Subtype.ext (by linarith)⟩
   · norm_num at h

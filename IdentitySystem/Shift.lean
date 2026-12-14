@@ -1,7 +1,4 @@
-import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Matrix.Mul
-import Mathlib.LinearAlgebra.Matrix.Trace
+import IdentitySystem.AlgebraImports
 
 /-! A finite weighted permutation over a possibly noncommutative semiring.
 Only the mixer entries have to commute with the corresponding weights. -/

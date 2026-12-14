@@ -1,5 +1,4 @@
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.LocallyConstant.Basic
+import WhiteheadDirect.TopologyImports
 
 open Set Topology
 noncomputable section
@@ -30,7 +29,7 @@ private abbrev flatTopology (U : J → Set X) (op : ∀ i, IsOpen (U i))
     intro S T hS hT i a
     convert (hS i a).inter (hT i a) using 1
     ext x
-    simp only [mem_setOf_eq, mem_inter_iff]
+    simp only [mem_ofPred_eq, mem_inter_iff]
     tauto
   isOpen_sUnion := by
     intro S hS i a
@@ -60,7 +59,7 @@ theorem flatLocal (U : J → Set X) (op : ∀ i, IsOpen (U i))
       coord j z = g i j * coord i z := by
     dsimp only [coord]
     rw [← mul_assoc, law _ _ _ z.base (hc _) hi hj]
-  letI : TopologicalSpace (FlatPoint X G) := flatTopology U op s
+  let : TopologicalSpace (FlatPoint X G) := flatTopology U op s
   have sheet_open (i : J) (a : G) : IsOpen (sheet i a) := by
     intro j b
     change IsOpen {x | x ∈ U j ∧ x ∈ U i ∧ coord i (s j b x) = a}
@@ -99,9 +98,9 @@ theorem flatLocal (U : J → Set X) (op : ∀ i, IsOpen (U i))
         convert h i a using 1
         ext y
         exact ⟨fun hy => ⟨hd hy,hy,hd hy,section_coord i a y⟩, fun hy => hy.2.1⟩
-    letI : Nonempty (X → FlatPoint X G) := ⟨fun y => ⟨y,1⟩⟩
-    letI : TopologicalSpace G := ⊥
-    letI : DiscreteTopology G := ⟨rfl⟩
+    let : Nonempty (X → FlatPoint X G) := ⟨fun y => ⟨y,1⟩⟩
+    let : TopologicalSpace G := ⊥
+    let : DiscreteTopology G := ⟨rfl⟩
     refine (IsEvenlyCovered.of_trivialization (t :=
       IsOpen.trivializationDiscrete (sheet i) (U i) (op i) opened inj sur disj all)
       ?_).to_isEvenlyCovered_preimage
@@ -127,7 +126,7 @@ theorem flatGlobal (U : J → Set X) (op : ∀ i, IsOpen (U i))
   obtain ⟨p,hp,ht⟩ := flatLocal U op cov g law
   choose a ha using fun i => (conn i).nonempty
   have constant (i : J) (x : X) (hx : x ∈ U i) : p i (a i) = p i x := by
-    letI : ConnectedSpace (U i) := isConnected_iff_connectedSpace.mp (conn i)
+    let : ConnectedSpace (U i) := isConnected_iff_connectedSpace.mp (conn i)
     have h : IsLocallyConstant (fun y : U i => p i y.val) := by
       apply (IsLocallyConstant.iff_exists_open _).mpr
       intro y

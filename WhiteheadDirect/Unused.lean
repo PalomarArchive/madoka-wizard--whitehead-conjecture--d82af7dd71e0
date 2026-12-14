@@ -32,8 +32,8 @@ variable [CWComplex.Finite (Set.univ : Set X)]
 theorem wind (h : FreeArc C e) :
     ∃ f : C(X,Period.Circle), (∀ x ∈ (C : Set X), f x = 0) ∧
       ∀ t, f (e t) = Period.proj t.val := by
-  letI : CompactSpace X := isCompact_univ_iff.mp (CyclicTowers.CWStage.finite_compact univ)
-  letI : CompactSpace C := isCompact_iff_compactSpace.mp C.closed.isCompact
+  let : CompactSpace X := isCompact_univ_iff.mp (CyclicTowers.CWStage.finite_compact univ)
+  let : CompactSpace C := isCompact_iff_compactSpace.mp C.closed.isCompact
   let q : C(C ⊕ I,X) := ⟨Sum.elim Subtype.val e,
     continuous_sum_dom.mpr ⟨continuous_subtype_val,e.continuous⟩⟩
   let m : C(C ⊕ I,Period.Circle) := ⟨Sum.elim (fun _ => 0) (fun t => Period.proj t.val),

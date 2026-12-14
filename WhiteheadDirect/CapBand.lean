@@ -51,7 +51,7 @@ theorem band_first (r s : I) (h : A = B ∨ (s : ℝ) ≤ 1 - (r : ℝ)) :
   have low : wt A ((r : ℝ) - (s-P.v j i r s)) + wt B ((s : ℝ)-P.v j i r s) = wt A r := by
     by_cases he : A = B
     · rw [he,Tile.add,sub_add_cancel]
-    · have eq : P.v j i r s = s := by rw [v,if_neg he,min_eq_left (h.resolve_left he)]
+    · have eq : P.v j i r s = s := by rw [v,ite_eq_right he,min_eq_left (h.resolve_left he)]
       rw [eq,sub_self,sub_zero,wt_zero,add_zero]
   unfold bandVal
   dsimp only
@@ -62,7 +62,7 @@ theorem band_first (r s : I) (h : A = B ∨ (s : ℝ) ≤ 1 - (r : ℝ)) :
 
 theorem band_second (r s : I) (h : A ≠ B ∧ 1 - (r : ℝ) ≤ (s : ℝ)) :
     P.bandVal j i r s ∈ P.shape.simplex (.inr (⟨j,i⟩,2)) := by
-  have eq : P.v j i r s = 1 - (r : ℝ) := by rw [v,if_neg h.1,min_eq_right h.2]
+  have eq : P.v j i r s = 1 - (r : ℝ) := by rw [v,ite_eq_right h.1,min_eq_right h.2]
   unfold bandVal
   dsimp only
   rw [eq,sub_self,wt_zero,add_zero]
@@ -96,9 +96,9 @@ theorem continuous_band : Continuous fun z : I × I => P.band j i z.1 z.2 := by
   have cover : S ∪ T = univ := eq_univ_of_forall (fun z => le_total (z.2 : ℝ) (1 - (z.1 : ℝ)))
   rw [← continuousOn_univ,← cover]
   apply ContinuousOn.union_of_isClosed _ _ cs ct
-  · exact continuousOn_iff_continuous_restrict.mpr (Tile.continuous_tile _ _
+  · exact continuousOn_iff_continuous_domRestrict.mpr (Tile.continuous_tile _ _
       (hc.comp continuous_subtype_val) (fun z : S => P.band_first j i _ _ (.inr z.2)))
-  · exact continuousOn_iff_continuous_restrict.mpr (Tile.continuous_tile _ _
+  · exact continuousOn_iff_continuous_domRestrict.mpr (Tile.continuous_tile _ _
       (hc.comp continuous_subtype_val) (fun z : T => P.band_second j i _ _ ⟨e,z.2⟩))
 
 end CapPlan

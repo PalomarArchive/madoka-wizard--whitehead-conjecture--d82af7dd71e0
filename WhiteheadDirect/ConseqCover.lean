@@ -97,8 +97,8 @@ theorem covering [LocallyPathConnectedSpace X] (good : GoodNeighborhoods X) (x :
     refine Set.mem_iUnion.mpr ⟨z.path.trans (mk j.somePath).symm, j.somePath,
       by rintro _ ⟨t,rfl⟩; exact j.somePath_mem t, ?_⟩
     rw [trans_assoc, symm_trans, trans_refl]
-  letI : TopologicalSpace (Path.Homotopic.Quotient x a) := ⊥
-  letI : DiscreteTopology (Path.Homotopic.Quotient x a) := ⟨rfl⟩
+  let : TopologicalSpace (Path.Homotopic.Quotient x a) := ⊥
+  let : DiscreteTopology (Path.Homotopic.Quotient x a) := ⟨rfl⟩
   cases isEmpty_or_nonempty (Path.Homotopic.Quotient x a) with
   | inl he =>
     have hh : proj x ⁻¹' U = ∅ := by
@@ -132,7 +132,7 @@ theorem covering [LocallyPathConnectedSpace X] (good : GoodNeighborhoods X) (x :
       refine ⟨fun h => (h.preimage (proj x).continuous).inter (sheet_open hu i),fun h => ?_⟩
       have hh := proj_open x _ h
       rwa [Set.image_preimage_inter,Set.inter_eq_left.mpr (hv.trans (sur i))] at hh
-    letI : Nonempty (X → Point x) := ⟨fun _ => root x⟩
+    let : Nonempty (X → Point x) := ⟨fun _ => root x⟩
     refine (IsEvenlyCovered.of_trivialization (t :=
       IsOpen.trivializationDiscrete S U hu op inj sur disj allS) ?_).to_isEvenlyCovered_preimage
     rw [IsOpen.trivializationDiscrete_baseSet]

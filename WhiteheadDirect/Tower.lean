@@ -22,7 +22,7 @@ lift takes values in a single fiber and hence is constant. -/
 theorem NullMaps.cover (h : NullMaps B) {p : C(A.carrier,B.carrier)}
     (hp : IsCoveringMap p) : NullMaps A := by
   intro P fin conn a none f
-  letI : ConnectedSpace P.carrier := conn
+  let : ConnectedSpace P.carrier := conn
   obtain ⟨z,⟨H⟩⟩ := h P fin conn a none (p.comp f)
   have h0 : ∀ x, H (0,x) = p (f x) := H.apply_zero
   let L := hp.liftHomotopy H.toContinuousMap f h0
@@ -61,10 +61,10 @@ its fundamental group. -/
 theorem DirectTheorem.sub_nullMaps (h : DirectTheorem.{u}) (hb : NullMaps B)
     (S : CWComplex.Subcomplex B.carrier) : NullMaps (B.sub S) := by
   intro P fin conn a none f
-  letI : ConnectedSpace P.carrier := conn
-  letI : LocallyPathConnectedSpace P.carrier := P.localPathConnected
-  letI : PathConnectedSpace P.carrier := .of_locallyPathConnectedSpace
-  letI := B.internal
+  let : ConnectedSpace P.carrier := conn
+  let : LocallyPathConnectedSpace P.carrier := P.localPathConnected
+  let : PathConnectedSpace P.carrier := .of_locallyPathConnectedSpace
+  let := B.internal
   let g := (B.embedding S).comp f
   have hg := hb P fin conn a none g
   obtain ⟨E,_,p,hp,hc,e,he⟩ := pointed_cover (X := B.carrier) B.dim (g a) (hb.piTwo (g a))

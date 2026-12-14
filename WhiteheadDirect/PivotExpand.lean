@@ -84,7 +84,7 @@ theorem expand_next_inr (p : m.turnPos H) :
   have he : P.expandWords H j = (u.flatMap (m.expandBlock H) ++ [.inl p.val]) ++
       .inr p :: v.flatMap (m.expandBlock H) := by
     rw [expandWords,w,List.flatMap_append,List.flatMap_cons,List.append_assoc]
-    rw [expandBlock,dif_pos p.property]
+    rw [expandBlock,dite_eq_left p.property]
     rfl
   rw [(P.expandCycle H).order _ _ _ _ he,← List.append_assoc,List.getLast?_concat]
   rfl

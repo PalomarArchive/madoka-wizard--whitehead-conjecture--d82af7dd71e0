@@ -41,7 +41,7 @@ theorem based [PathConnectedSpace (Nerve V)] (ne : ∀ i, (V i).Nonempty)
       exact ⟨p.map (b.comp C.push).continuous⟩
     · exact ⟨Path.refl _⟩
   obtain ⟨d,h,hd⟩ := moveVertices U neU b w path
-  exact ⟨d,z,h,fun i => (hd _).trans (if_pos (mem_range_self i))⟩
+  exact ⟨d,z,h,fun i => (hd _).trans (ite_eq_left (mem_range_self i))⟩
 
 theorem based_factor [PathConnectedSpace (Nerve V)] (neU : ∀ j, (U j).Nonempty)
     (D : C.Charts S ne) (points : ∀ i, S.f (S.A.base (S.G.point i)).val = S.B.pt.val)

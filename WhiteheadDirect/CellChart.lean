@@ -40,7 +40,7 @@ theorem total_apply (z : Fin n → ℝ) (hz : z ∈ closedBall 0 1) :
     total f z = f ⟨z,hz⟩ := by simp [total,hz]
 
 theorem continuous : ContinuousOn (total f) (closedBall 0 1) := by
-  apply continuousOn_iff_continuous_restrict.mpr
+  apply continuousOn_iff_continuous_domRestrict.mpr
   have eq : (closedBall 0 1).domRestrict (total f) = (f : Disk n → X) :=
     funext fun z => total_apply f _ z.property
   rw [eq]

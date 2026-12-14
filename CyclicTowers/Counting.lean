@@ -1,10 +1,4 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.Ring
+import CyclicTowers.CombinatoricsImports
 
 open Finset
 

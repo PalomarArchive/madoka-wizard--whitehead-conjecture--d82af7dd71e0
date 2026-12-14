@@ -30,8 +30,8 @@ private theorem continuous_elapsed (l : List α) : Continuous (elapsed keep l) :
     change Continuous (fun x => elapsed keep (p :: v) x)
     simp only [elapsed]
     cases h : keep p
-    · simpa only [Bool.false_eq_true,if_false,add_zero] using ih
-    · simp only [if_true]
+    · simpa only [Bool.false_eq_true,ite_false,add_zero] using ih
+    · simp only [ite_true]
       exact ih.add (continuous_const.max (continuous_const.min
         (continuous_id.sub continuous_const)))
 

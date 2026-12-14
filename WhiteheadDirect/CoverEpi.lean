@@ -1,5 +1,4 @@
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.Subpath
+import WhiteheadDirect.TopologyImports
 
 /-!
 # Surjectivity on fundamental groups from an open cover
@@ -35,7 +34,7 @@ private theorem local_lift (i : J) {x y : X} (p : Path (f x) (f y)) (hp : range 
   have hx := hp p.source_mem_range
   have hy := hp p.target_mem_range
   obtain ⟨r,hr⟩ := (h.source i).joinedIn x hx y hy
-  letI := h.simple i
+  let := h.simple i
   let aux (q : Path (f x) (f y)) (hq : range q ⊆ V i) :
       Path (⟨f x,hx⟩ : V i) ⟨f y,hy⟩ :=
     ⟨⟨fun t => ⟨q t,hq (mem_range_self t)⟩,q.continuous.subtype_mk _⟩,

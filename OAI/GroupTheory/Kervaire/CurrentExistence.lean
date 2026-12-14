@@ -71,7 +71,7 @@ lemma mem_range_of_integral_invariant {f₀ f₁ : S → E} {j₀ j₁ : S → �
     rw [hx₀, hφy, one_mul]
     exact (hpos x₀ hx₀).ne'
   have hgt : 0 < ∫ x, φ (f₀ x) * j₀ x ∂μ :=
-    ((hφ.continuous.comp hf₀).mul hj₀).integral_pos_of_hasCompactSupport_nonneg_nonzero
+    ((hφ.continuous.comp hf₀).mul hj₀).integral_pos_of_hasCompactSupport_nonneg_ne_zero
       (HasCompactSupport.of_compactSpace _) hnonneg hnonzero
   have hz : (∫ x, φ (f₁ x) * j₁ x ∂μ) = 0 := by
     apply integral_eq_zero_of_ae

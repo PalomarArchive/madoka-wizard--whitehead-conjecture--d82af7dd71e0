@@ -1,6 +1,4 @@
-import Mathlib.GroupTheory.Coprod.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Data.ZMod.Basic
+import CyclicTowers.GroupImports
 
 /-!
 Adapted from OpenAI, openai/math, commit 0a7d702ba75db81ba09de7600adeefcd637588c1

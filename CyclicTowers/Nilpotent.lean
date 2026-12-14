@@ -1,5 +1,4 @@
 import CyclicTowers.Presentation
-import Mathlib.GroupTheory.Nilpotent
 
 /-!
 # Identity exponent matrices and central extensions
@@ -150,7 +149,7 @@ theorem obstruction_in_lower_central (w : Fin m → Equation G (Fin m))
   intro g hg
   apply Subgroup.mem_iInf.mpr
   intro n
-  letI := quotient_lower_nilpotent G n
+  let := quotient_lower_nilpotent G n
   apply (QuotientGroup.eq_one_iff _).mp
   exact character_kills_obstruction w
     (solve_nilpotent w hw (QuotientGroup.mk' ((⊤ : Subgroup G).lowerCentralSeries n)))

@@ -3,7 +3,9 @@
 We prove that every map from a finite connected two-complex with vanishing
 first rational homology to a subcomplex of a contractible two-complex is
 nullhomotopic. Consequently, subcomplexes of aspherical two-complexes are
-aspherical, which proves the Whitehead asphericity conjecture.
+aspherical; this proves the Whitehead asphericity conjecture. The proof
+relies on the solvability of nonsingular systems of equations over arbitrary
+groups.
 
 This repository contains a complete Lean 4 formalization of our results.
 
@@ -34,9 +36,9 @@ $$
 is locally indicable. The first assertion settles the Whitehead asphericity
 conjecture.
 
-A space is [aspherical](CyclicTowers/Topology.lean#L515-L516) if all its
+A space is [aspherical](CyclicTowers/Topology.lean#L508-L509) if all its
 homotopy groups in degrees at least two vanish at every base point.
-A group is [locally indicable](CyclicTowers/Topology.lean#L391-L392) if
+A group is [locally indicable](CyclicTowers/Topology.lean#L384-L385) if
 each of its nontrivial finitely generated subgroups surjects onto $\mathbb{Z}$.
 The Lean statements allow $K$ and $L$ to be infinite or disconnected.
 
@@ -92,14 +94,14 @@ that permits only `propext`, `Classical.choice` and `Quot.sound`.
 
 | Mathematical object | Lean declaration | Source |
 | --- | --- | --- |
-| Dimension at most two | `DimLETwo` | [`Topology.lean`](CyclicTowers/Topology.lean#L438-L439) |
-| Vanishing of all higher homotopy groups | `Aspherical` | [`Topology.lean`](CyclicTowers/Topology.lean#L515-L516) |
-| Local indicability | `LocallyIndicable` | [`Topology.lean`](CyclicTowers/Topology.lean#L391-L392) |
-| Rationalized abelianization | `RationalAbelianization` | [`Rational.lean`](WhiteheadDirect/Rational.lean#L20-L21) |
+| Dimension at most two | `DimLETwo` | [`Topology.lean`](CyclicTowers/Topology.lean#L431-L432) |
+| Vanishing of all higher homotopy groups | `Aspherical` | [`Topology.lean`](CyclicTowers/Topology.lean#L508-L509) |
+| Local indicability | `LocallyIndicable` | [`Topology.lean`](CyclicTowers/Topology.lean#L384-L385) |
+| Rationalized abelianization | `RationalAbelianization` | [`Rational.lean`](WhiteheadDirect/Rational.lean#L18-L19) |
 
 In Theorem A, Lean expresses the condition $H_1(X;\mathbb{Q}) = 0$ as
 $\mathbb{Q} \otimes_{\mathbb{Z}} \pi_1(X,x)_{\mathrm{ab}} = 0$.
-This [rules out an infinite cyclic quotient](WhiteheadDirect/Rational.lean#L72-L80)
+This [rules out an infinite cyclic quotient](WhiteheadDirect/Rational.lean#L69-L77)
 of $\pi_1(X,x)$, which is the hypothesis used in the proof.
 
 The following example uses just the [asphericity conclusion](WhiteheadDirect/Whitehead.lean#L51-L55)

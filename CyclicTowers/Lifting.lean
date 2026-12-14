@@ -1,5 +1,4 @@
 import CyclicTowers.Topology
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 /-!
 # Finite lifts in a cyclic tower
@@ -97,7 +96,7 @@ theorem OnCells.strict {f : C(A.carrier,B.carrier)} (h : OnCells A B f)
 theorem CyclicCover.no_section {X E : Type*} [TopologicalSpace X] [TopologicalSpace E]
     {p : C(E,X)} (hp : CyclicCover p) (s : C(X,E)) (hs : ∀ x, p (s x) = x) : False := by
   obtain ⟨hc, -, hE, D, h0, -, hD, hu⟩ := hp
-  letI : PathConnectedSpace E := hE
+  let : PathConnectedSpace E := hE
   let e := Classical.arbitrary E
   have hex : (s ∘ p : E → E) = id := by
     apply hc.eq_of_comp_eq (s.continuous.comp p.continuous) continuous_id _ (s (p e))
@@ -168,7 +167,7 @@ theorem Piecewise.lift {f : C(P,B.carrier)} (h : Piecewise s B f)
     exact (e ⟨g x,hj⟩).property
   have heq : k = ⟨n,l⟩ := Stage.part_unique hfx hl
   subst k
-  letI : PreconnectedSpace (s.part i) :=
+  let : PreconnectedSpace (s.part i) :=
     isPreconnected_iff_preconnectedSpace.mp (s.connected i).isPreconnected
   let F : C(s.part i,B.cell l) := ⟨fun z => ⟨f z.val, show f z.val ∈ B.part ⟨n,l⟩ from hk ▸ Set.mem_image_of_mem f z.property⟩,
     (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
@@ -275,8 +274,8 @@ theorem finite_terminal [CompactSpace P] [ConnectedSpace P] {f : C(P,B.carrier)}
     intro x
     obtain ⟨y,rfl⟩ := hg x
     exact ⟨r y,DFunLike.congr_fun ht y⟩
-  letI : Finite (D.sub S).Cells := (hpc.bound hr).1
-  letI : CompactSpace (D.sub S).carrier := hr.compactSpace r.continuous
+  let : Finite (D.sub S).Cells := (hpc.bound hr).1
+  let : CompactSpace (D.sub S).carrier := hr.compactSpace r.continuous
   have hgrow := strict_growth hp hcell S hsur
   rw [ha] at hgrow
   have tower : Tower (D.sub S) B (q.comp t) :=
@@ -293,7 +292,7 @@ its image by an isomorphic copy of the infinite cyclic group. -/
 theorem character_trivial {G : Type*} [Group G] (h : ¬ MapsOntoZ G)
     (χ : G →* Multiplicative ℤ) (g : G) : χ g = 1 := by
   by_contra hg
-  haveI : Nontrivial χ.range := ⟨χ.rangeRestrict g, 1,
+  have : Nontrivial χ.range := ⟨χ.rangeRestrict g, 1,
     fun he => hg (congrArg (fun z : χ.range => z.val) he)⟩
   obtain ⟨e⟩ := LinearOrderedCommGroup.isCyclic_iff_nonempty_equiv_int.mp
     (inferInstance : IsCyclic χ.range)

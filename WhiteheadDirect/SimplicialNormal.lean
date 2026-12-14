@@ -4,7 +4,6 @@ import WhiteheadDirect.NerveNormal
 import WhiteheadDirect.MeshAmbient
 import WhiteheadDirect.MeshSmall
 import WhiteheadDirect.MarkedMinimal
-import Mathlib.SetTheory.Cardinal.Order
 
 /-!
 # Unconditional initial normalization for simplicial subcomplexes
@@ -37,14 +36,14 @@ theorem Inclusion.normalize_map (e : D.Inclusion M) (fa : CWComplex.Finite A.car
       (r : C(m.tgt.carrier,D.Space)), (∀ x, Function.Surjective (FundamentalGroup.map p x)) ∧
         f.Homotopic (r.comp (m.f.comp p)) := by
   classical
-  letI : CompactSpace A.carrier :=
+  let : CompactSpace A.carrier :=
     isCompact_iff_compactSpace.mp (CyclicTowers.CWStage.finite_compact _)
   obtain ⟨_,_,_,_,S,d,p,hp⟩ := D.finite_map f
   let q := d.map.comp ⟨S.nerve.symm,S.nerve.symm.continuous⟩
   have he : q.comp p = f := ContinuousMap.ext hp
-  letI : LinearOrder J := linearOrderOfSTO WellOrderingRel
+  let : LinearOrder J := linearOrderOfSTO WellOrderingRel
   let i := d.trans e
-  letI := Mesh.order i.vertex i.inj
+  let := Mesh.order i.vertex i.inj
   have amb := M.stars.presentation S.sets i.vertex (Mesh.strict _ i.inj) i.refinement
   exact Nerve.normalize_map (A := A) S.sets_ne S.two amb fa ca f hf p q
     (by rw [he])

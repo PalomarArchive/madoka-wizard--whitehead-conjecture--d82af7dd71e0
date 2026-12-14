@@ -66,9 +66,9 @@ the exact same cell indices and the same open cells. -/
   source_eq := fun _ _ => rfl
   continuousOn := by
     intro n i
-    apply continuousOn_iff_continuous_restrict.mpr
+    apply continuousOn_iff_continuous_domRestrict.mpr
     apply IsInducing.subtypeVal.continuous_iff.mpr
-    have h := (RelCWComplex.continuousOn n i).restrict
+    have h := (RelCWComplex.continuousOn n i).domRestrict
     convert! h using 1
     exact funext fun y => chart_val i y.property
   continuousOn_symm := by
@@ -184,7 +184,7 @@ def onUniv (p : C(E,X)) : C((Set.univ : Set E),X) :=
 theorem CyclicCover.on_univ {p : C(E,X)} (hp : CyclicCover p) : CyclicCover (onUniv p) := by
   obtain ⟨hc,hs,hE,D,h0,ha,hd,hu⟩ := hp
   let e := Homeomorph.Set.univ E
-  letI : PathConnectedSpace E := hE
+  let : PathConnectedSpace E := hE
   refine ⟨hc.comp_homeomorph e,hs.comp e.surjective,
     e.symm.surjective.pathConnectedSpace e.symm.continuous,
     fun k => e.trans ((D k).trans e.symm), ?_,?_,?_,?_⟩
@@ -222,9 +222,9 @@ theorem realizesCyclicCovers_of_topological {A : Stage} (h : TopologicalCovers A
   intro x χ hχ
   obtain ⟨E,t,p,hp,e,he,hker⟩ := h x χ hχ
   have hc : IsCoveringMap p := hp.1
-  letI := A.internal
-  letI : T2Space E := t2Space hc
-  letI := cwComplex hc
+  let := A.internal
+  let : T2Space E := t2Space hc
+  let := cwComplex hc
   have hd : DimLETwo (Set.univ : Set E) := cwComplex_dimension_le hc 2 A.dim
   let D : Stage := { ambient := E, carrier := Set.univ, dim := hd }
   refine ⟨D,onUniv p,hp.on_univ,?_,⟨e,trivial⟩,he,hker.trans (range_onUniv he).symm⟩
@@ -308,8 +308,8 @@ theorem corollary_via_models {X E : Type u} [TopologicalSpace X] [TopologicalSpa
     (hreal : ∀ B : Stage.{u}, IsSubcomplexOfContractible B → FiniteRealizations B) :
     Aspherical (S : Set X) ∧ ∀ x : (S : Set X),
       LocallyIndicable (FundamentalGroup.map (incl (S : Set X)) x).ker := by
-  letI : T2Space E := t2Space hp
-  letI := cwComplex hp
+  let : T2Space E := t2Space hp
+  let := cwComplex hp
   have he : DimLETwo (Set.univ : Set E) := cwComplex_dimension_le hp 2 hd
   let T := liftedSubcomplex hp S
   let B := subspaceStage he T

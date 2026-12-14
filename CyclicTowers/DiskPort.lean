@@ -4,11 +4,7 @@ lean/OAI/GroupTheory/FiniteType/DiskHEP.lean.
 Apache License 2.0. See LICENSE-OpenAI.
 Changes: isolated the disk extension, narrowed imports, changed namespace.
 -/
-import Mathlib.Topology.CWComplex.Classical.Finite
-import Mathlib.Topology.Homotopy.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+import CyclicTowers.TopologyImports
 
 namespace CyclicTowers
 noncomputable section

@@ -88,7 +88,7 @@ theorem band_inj (r s t w : I) (hr : (r : ℝ) < 1)
   rw [eq,P.band_v] at he
   refine ⟨rfl,Subtype.ext ?_⟩
   by_cases same : A = B
-  · rw [v,v,if_pos same,if_pos same] at he
+  · rw [v,v,ite_eq_left same,ite_eq_left same] at he
     exact (mul_left_cancel₀ (sub_pos.mpr hr).ne' he).symm
   · have hh := P.band_right j i r s same
     rw [eq,P.band_right _ _ _ _ same,he] at hh

@@ -1,11 +1,4 @@
-import Mathlib.Topology.Homotopy.HomotopyGroup
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.CWComplex.Classical.Subcomplex
-import Mathlib.Topology.CWComplex.Classical.Finite
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.GroupTheory.Finiteness
-import Mathlib.SetTheory.Cardinal.Finite
+import CyclicTowers.TopologyImports
 
 /-!
 # Cubical homotopy groups and covering spaces
@@ -396,7 +389,7 @@ theorem LocallyIndicable.of_injective {G G' : Type*} [Group G] [Group G']
     LocallyIndicable G := by
   intro H hfg hnt
   let e := H.equivMapOfInjective f hf
-  letI : Group.FG H := (Group.fg_iff_subgroup_fg H).mpr hfg
+  let : Group.FG H := (Group.fg_iff_subgroup_fg H).mpr hfg
   have fg : (H.map f).FG := (Group.fg_iff_subgroup_fg _).mp
     (Group.fg_of_surjective (f := e.toMonoidHom) e.surjective)
   obtain ⟨a, b, hab⟩ := exists_pair_ne H
@@ -507,7 +500,7 @@ def Factors {P : Type*} [TopologicalSpace P] (B : Stage.{u}) (f : C(P,B.carrier)
 theorem Factors.null {P : Type*} [TopologicalSpace P] {B : Stage} {f : C(P,B.carrier)}
     (hf : Factors B f) (ht : PositiveTowerCriterion B) : f.Nullhomotopic := by
   obtain ⟨A, g, q, hq, ha, h⟩ := hf
-  letI : ContractibleSpace A.carrier := ht A q hq ha
+  let : ContractibleSpace A.carrier := ht A q hq ha
   obtain ⟨x, hx⟩ := ((id_nullhomotopic A.carrier).comp_left g).comp_right q
   exact ⟨x, h.trans hx⟩
 
@@ -584,7 +577,7 @@ theorem aspherical_of_covering (hp : IsCoveringMap p) (hs : Function.Surjective 
     (hE : Aspherical E) : Aspherical X := by
   intro x n
   obtain ⟨e, rfl⟩ := hs x
-  letI := hE e n
+  let := hE e n
   exact (coveringEquiv hp n e).surjective.subsingleton
 
 /-- The topological transfer in Corollary 1.2 for any subspace, without choosing

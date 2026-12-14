@@ -65,8 +65,8 @@ theorem pair_contractible (i j : J) (h : (D.star i ∩ D.star j).Nonempty) :
   classical
   let S := D.star i ∩ D.star j
   let c (k : J) := (if i = k then (1 : ℝ) / 2 else 0) + (if j = k then (1 : ℝ) / 2 else 0)
-  have ci : 0 < c i := by simp only [c,if_true]; split <;> norm_num
-  have cj : 0 < c j := by simp only [c,if_true]; split <;> norm_num
+  have ci : 0 < c i := by simp only [c,ite_true]; split <;> norm_num
+  have cj : 0 < c j := by simp only [c,ite_true]; split <;> norm_num
   have share (y : S) (t : T) (hy : y.val.val ∈ D.simplex t) : c ∈ D.simplex t := by
     have hi : i ∈ D.face t := by_contra fun hn => ne_of_gt y.property.1 (hy.2.2 i hn)
     have hj : j ∈ D.face t := by_contra fun hn => ne_of_gt y.property.2 (hy.2.2 j hn)
@@ -120,11 +120,11 @@ theorem star_contractible (i : J) : ContractibleSpace (D.star i) := by
 theorem stars : Mesh.Cover D.star := by
   refine ⟨D.opened,D.covered,?_,?_,D.order⟩
   · intro i
-    letI := D.star_contractible i
+    let := D.star_contractible i
     infer_instance
   · intro i j
     by_cases h : (D.star i ∩ D.star j).Nonempty
-    · letI := D.pair_contractible i j h
+    · let := D.pair_contractible i j h
       exact (isConnected_iff_connectedSpace.mpr inferInstance).isPreconnected
     · rw [not_nonempty_iff_eq_empty.mp h]
       exact isPreconnected_empty

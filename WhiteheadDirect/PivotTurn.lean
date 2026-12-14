@@ -45,13 +45,13 @@ private def crossPos (a : Σ _ : Fin m.dirs, Fin m.positions) :=
 private theorem pair_mem (p : Fin m.positions) (hp : m.crosses H p) :
     m.crossPair H p ∈ m.pivotCrossings H := by
   rcases hp with ⟨h,k⟩|⟨h,k⟩
-  · rw [crossPair,if_pos h,pivotCrossings,mem_sigma,mem_filter]
+  · rw [crossPair,ite_eq_left h,pivotCrossings,mem_sigma,mem_filter]
     exact ⟨h,(m.W.occurs _ _).mpr rfl,k⟩
   · let q := m.successor.symm p
     have eq : m.W.next q = p := m.successor.apply_symm_apply p
     have he := m.back q
     rw [eq] at he
-    rw [crossPair,if_neg k,pivotCrossings,mem_sigma,mem_filter]
+    rw [crossPair,ite_eq_right k,pivotCrossings,mem_sigma,mem_filter]
     rw [he] at h
     exact ⟨h,(m.W.occurs _ _).mpr (m.X.letter_opp _).symm,by
       change m.X.other (m.X.opp (m.W.start q)) q ∉ H
@@ -65,12 +65,12 @@ private theorem pos_mem (a : Σ _ : Fin m.dirs, Fin m.positions)
   obtain ⟨hi,hp,ho⟩ := ha
   rcases m.X.same_or_opposite ((m.W.occurs _ _).mp hp).symm with h|h
   · subst i
-    simp only [crossPos,if_true,crossPair,hi]
+    simp only [crossPos,ite_true,crossPair,hi]
     exact ⟨.inl ⟨hi,ho⟩,trivial⟩
   · subst i
     rw [m.W.turn] at ho
     have prev : m.successor.symm (m.W.next p) = p := m.successor.symm_apply_apply p
-    simp only [crossPos,if_neg (opposite_ne m.X _),cross_next,crossPair,if_neg ho,prev]
+    simp only [crossPos,ite_eq_right (opposite_ne m.X _),cross_next,crossPair,ite_eq_right ho,prev]
     exact ⟨.inr ⟨hi,ho⟩,trivial⟩
 
 def crossIndex : {p : Fin m.positions // m.crosses H p} ≃ ↥(m.pivotCrossings H) where
@@ -82,7 +82,7 @@ def crossIndex : {p : Fin m.positions // m.crosses H p} ≃ ↥(m.pivotCrossings
     unfold crossPair
     split
     · simp [crossPos]
-    · simp only [crossPos,if_neg (opposite_ne m.X _)]
+    · simp only [crossPos,ite_eq_right (opposite_ne m.X _)]
       exact m.successor.apply_symm_apply p.val
   right_inv a := Subtype.ext (m.pos_mem H _ a.property).2
 

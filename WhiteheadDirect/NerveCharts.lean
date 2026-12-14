@@ -24,7 +24,7 @@ def vertex (i : ι) : Nerve V := by
   · intro k hk
     by_cases h : k = i
     · exact h.symm ▸ (ne i).choose_spec
-    · exact (hk (if_neg h)).elim
+    · exact (hk (ite_eq_right h)).elim
 
 theorem vertex_val [de : DecidableEq ι] (i k : ι) :
     (vertex V ne i).val k = if k = i then 1 else 0 := by
@@ -70,7 +70,7 @@ def tri (a : Face V φ) : C(Disk 2,Nerve V) := by
       have ha : 0 ≤ 1 - Triangle.b z - Triangle.c z := by linarith
       exact add_nonneg (add_nonneg (ite_nonneg ha le_rfl) (ite_nonneg hb le_rfl))
         (ite_nonneg hc le_rfl)
-    · simp only [d,Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+    · simp only [d,Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,ite_true]
       ring
     · intro k hk
       by_cases h : k = a.val.1

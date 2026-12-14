@@ -1,4 +1,3 @@
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import CyclicTowers.Cut
 
 /-!
@@ -137,7 +136,7 @@ theorem turn_components (W : X.CyclicWords)
     exact block_connected G x
 
 variable [DecidableEq A] [Fintype J] [DecidableEq P]
-  [Fintype E] [DecidableEq E] [Fintype V] [DecidableEq V]
+  [Fintype E] [DecidableEq E] [DecidableEq V]
 
 /-- From the two permissible complexity comparisons and the exclusion of
 balanced supports to the Euler contradiction. All component and order data

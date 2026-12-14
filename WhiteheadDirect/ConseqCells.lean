@@ -157,7 +157,7 @@ theorem contract_from_stage (m : ℕ) (A : Stage.{u})
     f.Homotopic (ContinuousMap.const _ y) := by
   induction m generalizing A with
   | zero =>
-    letI := A.internal
+    let := A.internal
     apply attachment_step (actualAttachment 0 hd) f y (hp 0 le_rfl)
     have he : f.comp (incl (actualAttachment 0 hd).lower) = ContinuousMap.const _ y := by
       apply ContinuousMap.ext
@@ -168,7 +168,7 @@ theorem contract_from_stage (m : ℕ) (A : Stage.{u})
       exact False.elim hh
     exact he ▸ ContinuousMap.Homotopic.refl _
   | succ m ih =>
-    letI := A.internal
+    let := A.internal
     apply attachment_step (actualAttachment (m+1) hd) f y (hp _ le_rfl)
     let S := CWComplex.skeletonLT (univ : Set A.carrier) (↑(m+1 : ℕ))
     let B := subspaceStage (E := A.carrier) A.dim S

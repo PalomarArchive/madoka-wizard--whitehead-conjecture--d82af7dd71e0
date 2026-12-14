@@ -113,7 +113,7 @@ theorem simplicialTargetOfSubcomplexOfContractible (B : Stage.{u}) (h : IsSubcom
     (⟨c,c.continuous⟩ : C(a.lower,G.D.Space)).comp (Cells.attach a j)
   obtain ⟨P,s,H,formula,hs⟩ := capSlide r
   obtain ⟨b,e,rim,low,support,inner⟩ := P.model s formula
-  letI : ContractibleSpace (subspaceStage hd S).ambient := (inferInstance : ContractibleSpace X)
+  let : ContractibleSpace (subspaceStage hd S).ambient := (inferInstance : ContractibleSpace X)
   exact ReplaceCW.target (subspaceStage hd S) a (RelativeAttach.actual hd S)
     c G.keep G.mem P s H hs b e rim low support inner
 

@@ -30,7 +30,7 @@ variable {m : Model.{u}} (P : Polygon m)
 theorem preimage_face (j : Σ j : Fin m.faces, Fin (m.X.k j)) :
     letI := m.src.internal
     P.face j ∈ (P.preimage F L h).I 2 ↔ j.1 ∈ F := by
-  letI := m.src.internal
+  let := m.src.internal
   change RelCWComplex.openCell (C := (univ : Set m.src.carrier)) 2 (P.face j) ⊆
     m.f ⁻¹' P.tgt.marking.selected F L ↔ _
   have ho := RelCWComplex.map_zero_mem_openCell (C := (univ : Set m.src.carrier)) 2 (P.face j)
@@ -40,7 +40,7 @@ theorem preimage_face (j : Σ j : Fin m.faces, Fin (m.X.k j)) :
 theorem preimage_edge (e : Fin m.edges) :
     letI := m.src.internal
     P.src.edge e ∈ (P.preimage F L h).I 1 ↔ m.X.letter (m.X.label (e,true)) ∈ L := by
-  letI := m.src.internal
+  let := m.src.internal
   change RelCWComplex.openCell (C := (univ : Set m.src.carrier)) 1 (P.src.edge e) ⊆
     m.f ⁻¹' P.tgt.marking.selected F L ↔ _
   have ho := RelCWComplex.map_zero_mem_openCell (C := (univ : Set m.src.carrier)) 1 (P.src.edge e)

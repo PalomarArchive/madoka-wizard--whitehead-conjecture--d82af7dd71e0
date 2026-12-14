@@ -12,8 +12,6 @@ inverse image subcomplex and application to Corollary 1.2.
 -/
 
 import CyclicTowers.Topology
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.Normed.Module.Connected
 
 namespace OAI
 noncomputable section
@@ -99,7 +97,7 @@ abbrev Cell (n : ℕ) := Topology.RelCWComplex.cell (univ : Set X) n
 
 def characteristic {n : ℕ} (i : Cell (X := X) n) : C(Disk n,X) :=
   ⟨fun z => Topology.RelCWComplex.map n i z.val,
-    continuousOn_iff_continuous_restrict.mp (Topology.RelCWComplex.continuousOn n i)⟩
+    continuousOn_iff_continuous_domRestrict.mp (Topology.RelCWComplex.continuousOn n i)⟩
 
 abbrev LiftedCell (n : ℕ) := Σ i : Cell (X := X) n, {e : E // p e = characteristic i (diskCenter n)}
 
@@ -281,11 +279,11 @@ def liftedMapFun {n : ℕ} (c : LiftedCell (p := p) n) (z : Fin n → ℝ) : E :
 
 theorem liftedMapFun_disk {n : ℕ} (c : LiftedCell (p := p) n) (z : Disk n) :
     liftedMapFun cov c z.val = cellLift cov c z := by
-  simp only [liftedMapFun,dif_pos z.property]
+  simp only [liftedMapFun,dite_eq_left z.property]
 
 theorem liftedMapFun_continuousOn {n : ℕ} (c : LiftedCell (p := p) n) :
     ContinuousOn (liftedMapFun cov c) (closedBall 0 1) := by
-  rw [continuousOn_iff_continuous_restrict]
+  rw [continuousOn_iff_continuous_domRestrict]
   convert! (cellLift cov c).continuous using 1
   ext z
   exact liftedMapFun_disk cov c z
@@ -674,8 +672,8 @@ theorem corollary_of_contractible_cover (hp : IsCoveringMap p) (hs : Function.Su
     (S : CWComplex.Subcomplex (Set.univ : Set X)) (h : SubcomplexOfContractibleInputs.{u}) :
     Aspherical (S : Set X) ∧ ∀ x : (S : Set X),
       LocallyIndicable (FundamentalGroup.map (incl (S : Set X)) x).ker := by
-  letI : T2Space E := t2Space hp
-  letI := cwComplex hp
+  let : T2Space E := t2Space hp
+  let := cwComplex hp
   have he : DimLETwo (Set.univ : Set E) := cwComplex_dimension_le hp 2 hd
   exact corollary_1_2 hp hs he S (liftedSubcomplex hp S) rfl h
 

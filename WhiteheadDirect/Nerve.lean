@@ -104,8 +104,8 @@ theorem pair_contractible (i j : J) (h : (V i ∩ V j).Nonempty) :
     by_contra hn
     obtain ⟨ha,hb⟩ := not_or.mp hn
     exact hk (by simp [c,ha,hb])
-  have ci : 0 < c i := by simp only [c,if_true]; split <;> norm_num
-  have cj : 0 < c j := by simp only [c,if_true]; split <;> norm_num
+  have ci : 0 < c i := by simp only [c,ite_true]; split <;> norm_num
+  have cj : 0 < c j := by simp only [c,ite_true]; split <;> norm_num
   have mem : c ∈ Nerve V := by
     refine ⟨?_,?_,x,?_⟩
     · intro k
@@ -148,7 +148,7 @@ theorem star_contractible (i : J) (h : (V i).Nonempty) : ContractibleSpace (star
 
 theorem overlap (i j : J) (h : (star V i ∩ star V j).Nonempty) :
     IsPathConnected (star V i ∩ star V j) := by
-  letI := pair_contractible V i j (overlap_witness V i j h)
+  let := pair_contractible V i j (overlap_witness V i j h)
   exact isPathConnected_iff_pathConnectedSpace.mpr inferInstance
 
 end Nerve

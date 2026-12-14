@@ -32,8 +32,8 @@ private theorem potentials (i : J) :
         ∀ y ∈ D, p a y = p a x) ∧
       ∀ a b (x : U i), x.val ∈ V a → x.val ∈ V b →
         p b x = d a b - c i (φ a) (φ b) + p a x := by
-  letI := simple i
-  letI := (op i).locallyPathConnectedSpace
+  let := simple i
+  let := (op i).locallyPathConnectedSpace
   let W (a : A) : Set (U i) := Subtype.val ⁻¹' V a
   let g (a b : A) := Multiplicative.ofAdd (d a b - c i (φ a) (φ b))
   have trans (a b r : A) (x : U i) (ha : x ∈ W a) (hb : x ∈ W b) (hr : x ∈ W r) :
@@ -84,7 +84,7 @@ theorem descend :
     rw [eq i j a y hy,eq i j a x (mem x.val)]
     dsimp only [E]
     rw [hd _ yd,hb _ yb]
-  letI (i j : J) : PreconnectedSpace ↥(U i ∩ U j) :=
+  let (i j : J) : PreconnectedSpace ↥(U i ∩ U j) :=
     isPreconnected_iff_preconnectedSpace.mp (conn i j)
   choose e he using fun i j => (lc i j).exists_eq_const
   have value (i j : J) (a : A) (x : X) (hi : x ∈ U i) (hj : x ∈ U j) (ha : x ∈ V a) :

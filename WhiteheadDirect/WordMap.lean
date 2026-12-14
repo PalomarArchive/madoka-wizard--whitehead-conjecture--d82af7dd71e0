@@ -93,13 +93,13 @@ def words : M.diagram.CyclicWords where
   turn p := by
     classical
     change (if M.opp (M.start p) = M.start p then _ else _) = _
-    rw [if_neg (M.diff _)]
+    rw [ite_eq_right (M.diff _)]
 
 theorem back (p : R) : M.diagram.other (M.words.start (M.words.next p)) (M.words.next p) =
     M.diagram.opp (M.words.start p) := by
   classical
   have he : M.succPerm.symm (M.cycle.next p) = p := M.succPerm.symm_apply_apply p
-  simp only [diagram,words,if_true,he]
+  simp only [diagram,words,ite_true,he]
   rfl
 
 def disks : Disks M.diagram M.words where
@@ -109,11 +109,11 @@ def disks : Disks M.diagram M.words where
   joins := M.joined
   flags_start p e := by
     classical
-    simp only [diagram,words,if_true,Finset.mem_image,Finset.mem_range]
+    simp only [diagram,words,ite_true,Finset.mem_image,Finset.mem_range]
   flags_end p e := by
     classical
     have ne : M.dir.symm ((M.dir (M.start p)).1,!(M.dir (M.start p)).2) ≠ M.start p := M.diff _
-    simp only [diagram,words,Diagram.opp,Diagram.letter,if_neg ne,Finset.mem_image,Finset.mem_range]
+    simp only [diagram,words,Diagram.opp,Diagram.letter,ite_eq_right ne,Finset.mem_image,Finset.mem_range]
 
 end WordMap
 end WhiteheadDirect

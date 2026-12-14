@@ -1,7 +1,5 @@
 import IdentitySystem.FaceFlow
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Topology.Order.LeftRightNhds
-import Mathlib.Tactic.Linarith
+import IdentitySystem.AnalysisImports
 
 /-! The scalar end of the phase proof. Only the phase of a single group
 element needs a continuity hypothesis. -/

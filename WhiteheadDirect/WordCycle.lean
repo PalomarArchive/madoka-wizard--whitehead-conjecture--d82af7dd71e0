@@ -1,5 +1,4 @@
-import Mathlib.Data.List.Nodup
-import Mathlib.Logic.Function.Iterate
+import WhiteheadDirect.AlgebraImports
 
 /-!
 # Cyclic walks from lists of positions

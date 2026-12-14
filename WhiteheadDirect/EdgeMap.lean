@@ -1,7 +1,5 @@
 import WhiteheadDirect.RoseCW
 import CyclicTowers.CWPair
-import Mathlib.Topology.Covering.AddCircle
-import Mathlib.Topology.ContinuousMap.Algebra
 
 /-!
 # Integer weights on the actual one-skeleton
@@ -122,14 +120,14 @@ private def realize (w : edge X → ℤ) : C(graph X,unitCircle) := by
 
 private theorem realize_point (w : edge X → ℤ) (v : vertex X) :
     realize w (point v) = 0 := by
-  letI : CompactSpace X := isCompact_univ_iff.mp (finite_compact univ)
+  let : CompactSpace X := isCompact_univ_iff.mp (finite_compact univ)
   exact extendSkel_prior (C := (univ : Set X)) 1 (ContinuousMap.const _ 0)
     (fun e => wind (w e)) (fun e z => wind_boundary (w e) z)
     (charSkel 0 v (OAI.EilenbergGanea.CWCover.diskCenter 0))
 
 private theorem realize_path (w : edge X → ℤ) (e : edge X) (t : I) :
     realize w (path e t) = (((t : ℝ) * (w e : ℝ) : ℝ) : AddCircle (1 : ℝ)) := by
-  letI : CompactSpace X := isCompact_univ_iff.mp (finite_compact univ)
+  let : CompactSpace X := isCompact_univ_iff.mp (finite_compact univ)
   let z := TwoSphere.pack (fun _ : Fin 1 => t)
   have he : realize w (path e t) = wind (w e) z :=
     extendSkel_disk (C := (univ : Set X)) 1 (ContinuousMap.const _ 0)

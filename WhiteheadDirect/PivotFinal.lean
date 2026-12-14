@@ -27,7 +27,7 @@ theorem pivot_lift (p : m.pivotPos i H) (t : ℕ)
     (m.includeE i (m.pivotEnds i H p t).1,(m.pivotEnds i H p t).2) =
       m.expandEnds H (m.includePos i H p) t := by
   rcases p with p|p
-  · rw [pivotEnds,dif_pos (m.off i p t ht)]
+  · rw [pivotEnds,dite_eq_left (m.off i p t ht)]
     rfl
   · rfl
 
@@ -35,7 +35,7 @@ theorem pivot_reads (p : m.pivotPos i H) (t : ℕ)
     (ht : t < m.X.k (m.expandOwner H (m.includePos i H p))) :
     m.pivotLabel i (m.pivotEnds i H p t) = m.pivotStart i H p := by
   rcases p with p|p
-  · rw [pivotEnds,dif_pos (m.off i p t ht)]
+  · rw [pivotEnds,dite_eq_left (m.off i p t ht)]
     exact congrArg m.X.direction (m.disks.labels p.val t ht)
   · simp [pivotEnds,pivotLabel,pivotStart]
 

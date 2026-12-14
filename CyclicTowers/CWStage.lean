@@ -5,8 +5,7 @@ Apache License 2.0. See LICENSE-OpenAI.
 Changes: adapted CWExtension to relative CW structures, narrowed imports, changed namespace,
 replaced the quotient proof by compactness for finite stages.
 -/
-import Mathlib.Topology.CWComplex.Classical.Finite
-import Mathlib.Topology.CWComplex.Classical.Subcomplex
+import CyclicTowers.TopologyImports
 
 open Set Topology Metric
 
@@ -29,12 +28,12 @@ def skelIncl (n : ℕ) : C(Skel C n,Skel C (n+1)) :=
 def charSkel (n : ℕ) (i : RelCWComplex.cell C n) : C(Disk n,Skel C (n+1)) :=
   ⟨fun v => ⟨RelCWComplex.map n i v,
       RelCWComplex.closedCell_subset_skeletonLT n i ⟨v,v.2,rfl⟩⟩,
-    (continuousOn_iff_continuous_restrict.mp (RelCWComplex.continuousOn n i)).subtype_mk _⟩
+    (continuousOn_iff_continuous_domRestrict.mp (RelCWComplex.continuousOn n i)).subtype_mk _⟩
 
 def boundarySkel (n : ℕ) (i : RelCWComplex.cell C n) : C(Boundary n,Skel C n) :=
   ⟨fun v => ⟨RelCWComplex.map n i v,
       RelCWComplex.cellFrontier_subset_skeletonLT n i ⟨v,v.2,rfl⟩⟩,
-    (continuousOn_iff_continuous_restrict.mp
+    (continuousOn_iff_continuous_domRestrict.mp
       ((RelCWComplex.continuousOn n i).mono sphere_subset_closedBall)).subtype_mk _⟩
 
 def stageQuot (n : ℕ) : C(Skel C n ⊕ (Σ _i : RelCWComplex.cell C n, Disk n),Skel C (n+1)) :=
@@ -55,9 +54,9 @@ theorem stageQuot_surjective (n : ℕ) : Function.Surjective (stageQuot (C := C)
 variable [CompactSpace X] [RelCWComplex.FiniteType C]
 
 theorem stageQuot_isQuotientMap (n : ℕ) : IsQuotientMap (stageQuot (C := C) n) := by
-  letI : CompactSpace (Skel C n) :=
+  let : CompactSpace (Skel C n) :=
     isCompact_iff_compactSpace.mp (RelCWComplex.skeletonLT C n).closed.isCompact
-  letI : Finite (RelCWComplex.cell C n) := RelCWComplex.FiniteType.finite_cell n
+  let : Finite (RelCWComplex.cell C n) := RelCWComplex.FiniteType.finite_cell n
   exact IsQuotientMap.of_surjective_continuous (stageQuot_surjective n) (stageQuot n).continuous
 
 omit [CompactSpace X] [RelCWComplex.FiniteType C] in theorem boundary_of_mem_skel (n : ℕ) (i : RelCWComplex.cell C n) (v : Disk n)

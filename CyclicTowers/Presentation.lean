@@ -1,7 +1,4 @@
-import Mathlib.GroupTheory.PresentedGroup
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import CyclicTowers.GroupImports
 
 /-!
 # Presentations and the reduction in Proposition 1.3
@@ -100,7 +97,7 @@ theorem weight_powerWord (v : Fin n → ℤ) (j : Fin n) :
   rw [powerWord, map_list_prod, List.map_map,
     ← List.prod_toFinset _ (Finset.nodup_toList _), Finset.toList_toFinset]
   rw [Finset.prod_eq_single j]
-  · simp only [Function.comp_apply, map_zpow, weight_of, if_true]
+  · simp only [Function.comp_apply, map_zpow, weight_of, ite_true]
     apply Multiplicative.toAdd.injective
     simp
   · intro i _ hi

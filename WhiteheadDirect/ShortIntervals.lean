@@ -35,8 +35,8 @@ theorem filtered_ne (j : Fin m.faces)
 
 theorem continuous_chart (A : Stage.{u}) (j : RelCWComplex.cell A.carrier 2) :
     Continuous (chart A j) := by
-  letI := A.internal
-  exact continuousOn_iff_continuous_restrict.mp
+  let := A.internal
+  exact continuousOn_iff_continuous_domRestrict.mp
     (RelCWComplex.continuousOn (C := (univ : Set A.carrier)) 2 j)
 
 def before (j : Fin m.faces) (hj : j ∉ F) (k : Fin (m.X.k j)) :
@@ -59,7 +59,7 @@ theorem erased_interval (j : Fin m.faces) (hj : j ∉ F) (k : Fin (m.X.k j))
       sub_nonneg.mpr x0,sub_le_iff_le_add'.mpr x1⟩
     have mem : m.X.letter (m.W.start p) ∈ L := by simpa [keepPos] using gone
     have eq := P.quotient_bottom F L h j hj k p u v word a x (add_sub_cancel _ _).symm
-    rw [if_pos mem] at eq
+    rw [ite_eq_left mem] at eq
     exact eq
   exact (atZero s s0 s1).trans (atZero t t0 t1).symm
 

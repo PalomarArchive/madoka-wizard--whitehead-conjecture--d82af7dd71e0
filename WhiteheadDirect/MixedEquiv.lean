@@ -49,16 +49,16 @@ theorem equiv (p : C(S.A.stage.carrier,m.src.carrier))
     (away : ∀ e t, t ≠ 0 → t ≠ 1 → ∀ y, S.G.path (.inr e) t ≠ s y)
     (onGraph : ∀ x, p (S.A.base x).val = (q x).val) :
     ∃ E : ContinuousMap.HomotopyEquiv S.A.stage.carrier m.src.carrier, E.toFun = p := by
-  letI : CWComplex.Finite S.A.stage.carrier := S.A.finite
-  letI : CWComplex.Finite m.src.carrier := m.sf
-  letI : CompactSpace S.A.stage.carrier :=
+  let : CWComplex.Finite S.A.stage.carrier := S.A.finite
+  let : CWComplex.Finite m.src.carrier := m.sf
+  let : CompactSpace S.A.stage.carrier :=
     isCompact_iff_compactSpace.mp (CyclicTowers.CWStage.finite_compact _)
-  letI : CompactSpace m.src.carrier :=
+  let : CompactSpace m.src.carrier :=
     isCompact_iff_compactSpace.mp (CyclicTowers.CWStage.finite_compact _)
   let a := attachmentPart S.A.disks
   let base := actualAttachment (X := m.src.carrier) 2 m.src.dim
-  letI : CompactSpace base.lower := isCompact_iff_compactSpace.mp base.closed_lower.isCompact
-  letI : CompactSpace (EdgeMap.graph m.src.carrier) := ‹CompactSpace base.lower›
+  let : CompactSpace base.lower := isCompact_iff_compactSpace.mp base.closed_lower.isCompact
+  let : CompactSpace (EdgeMap.graph m.src.carrier) := ‹CompactSpace base.lower›
   let b := TargetData.renumberDisks base P.face
   have mem (x : a.lower) : p x.val ∈ EdgeMap.graph m.src.carrier := by
     rcases (attachmentPart.mem_lower_iff S.A.disks _).mp x.property with h|⟨e,z,he⟩

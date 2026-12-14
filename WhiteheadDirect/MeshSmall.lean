@@ -36,7 +36,7 @@ abbrev order [LinearOrder J] (f : K → J) (inj : Function.Injective f) : Linear
 theorem strict [LinearOrder J] (f : K → J) (inj : Function.Injective f) :
     letI := order f inj
     StrictMono f := by
-  letI := order f inj
+  let := order f inj
   exact fun _ _ h => h
 
 end WhiteheadDirect.Mesh

@@ -1,4 +1,4 @@
-import Mathlib
+import OAI.GroupTheory.Kervaire.Imports
 
 -- Local changes for Lean 4.34.0-rc2: use Mathlib as the sole import and
 -- close every side condition of the derivative conversion below.
@@ -225,8 +225,8 @@ lemma integral_unitary_fderiv_mul_eq_zero {g : B → ℝ} (hg : ContDiff ℝ ∞
       (fderiv ℝ g (h t x) (h t x * a)) t := by
     apply (hg.differentiable (by simp) (h t x)).hasFDerivAt.comp_hasDerivAt
     convert (hasDerivAt_const t (x : B)).mul
-      (hasDerivAt_exp_smul_const (a : B) t) using 1 <;>
-      first | rfl | simp [h, mul_assoc]
+      (hasDerivAt_exp_smul_const (a : B) t) using 1
+    simp [h, mul_assoc]
   have hinv (t : ℝ) : (∫ x, g (h t x) ∂μ) = ∫ x, g (h 0 x) ∂μ := by
     simpa [h, expFlow] using integral_mul_right_eq_self (μ := μ)
       (fun x : unitary B ↦ g (x : B)) (expFlow a t)

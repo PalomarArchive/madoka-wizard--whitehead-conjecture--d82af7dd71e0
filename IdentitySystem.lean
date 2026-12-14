@@ -1,8 +1,4 @@
-import Mathlib.GroupTheory.Coprod.Basic
-import Mathlib.GroupTheory.FreeGroup.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Data.Fintype.Basic
+import IdentitySystem.AlgebraImports
 
 /-!
 # Group equations with identity exponent matrix

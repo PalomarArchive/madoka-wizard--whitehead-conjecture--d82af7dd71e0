@@ -71,7 +71,7 @@ theorem target (p : C(S.A.stage.carrier,m.src.carrier))
     · change m.f (p (S.A.disks.chart (.inl ⟨j,k⟩) z)) = P.tgt.disks.chart j z
       rw [disk,P.maps]
     · change m.f (p (S.A.disks.chart (.inr (m.mixedCopy i H k)) z)) = bigon z
-      rw [big,P.src.reads,P.signed,positive_name,m.plus_label,if_pos rfl]
+      rw [big,P.src.reads,P.signed,positive_name,m.plus_label,ite_eq_left rfl]
       rfl
   have rim (j : Fin m.faces ⊕ Unit) (z : Disk 2) (hz : ‖z.val‖ = 1) :
       d j z = l ⟨S.B.disks.chart j z,S.B.disks.boundary j z hz⟩ := by

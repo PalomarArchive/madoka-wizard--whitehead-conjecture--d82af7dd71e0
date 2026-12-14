@@ -7,7 +7,6 @@ TauCeti/AlgebraicTopology/UniversalCover/Covering.lean.
 Changes: direct integer fibers and a different topology from path weights.
 -/
 import CyclicTowers.Realization
-import Mathlib.Topology.Algebra.Module.LocallyConvex
 
 /-!
 # Cyclic covers from integer characters
@@ -175,7 +174,7 @@ theorem covering [LocallyPathConnectedSpace X] (good : GoodNeighborhoods X) (w :
     refine ⟨fun h => (h.preimage (proj w).continuous).inter (sheet_open hu x i),fun h => ?_⟩
     have hh := proj_open w _ h
     rwa [Set.image_preimage_inter,Set.inter_eq_left.mpr (hv.trans (sur i))] at hh
-  letI : Nonempty (X → Point w) := ⟨fun y => ⟨y,0⟩⟩
+  let : Nonempty (X → Point w) := ⟨fun y => ⟨y,0⟩⟩
   refine (IsEvenlyCovered.of_trivialization (t :=
     IsOpen.trivializationDiscrete S U hu op inj sur disj allS) ?_).to_isEvenlyCovered_preimage
   rw [IsOpen.trivializationDiscrete_baseSet]
@@ -347,7 +346,7 @@ base having good neighborhoods. No CW structure on the cover is assumed. -/
 theorem topologicalCovers_of_good (A : Stage) [ConnectedSpace A.carrier]
     [LocallyPathConnectedSpace A.carrier] (good : GoodNeighborhoods A.carrier) :
     TopologicalCovers A := by
-  letI : PathConnectedSpace A.carrier := .of_locallyPathConnectedSpace
+  let : PathConnectedSpace A.carrier := .of_locallyPathConnectedSpace
   intro x χ hχ
   exact ⟨CharacterCover.Point (CharacterCover.weight χ),inferInstance,
     CharacterCover.proj _,CharacterCover.cyclic χ good hχ,⟨x,0⟩,rfl,
@@ -389,7 +388,7 @@ theorem SimplyConnectedBasis.good {X : Type*} [TopologicalSpace X]
 
 theorem topologicalCovers_of_basis (A : Stage) [ConnectedSpace A.carrier]
     (h : SimplyConnectedBasis A.carrier) : TopologicalCovers A := by
-  letI := h.local
+  let := h.local
   exact topologicalCovers_of_good A h.good
 
 theorem realizesCyclicCovers_of_basis (A : Stage) [ConnectedSpace A.carrier]

@@ -92,7 +92,7 @@ def newRim (j : J) : C(Period.S,X) :=
 
 theorem newRim_bottom (j : J) (s : I) (z : Period.S) (eq : z.val = (square s 0).val) :
     newRim H closed j z = H j (1,s) := by
-  exact (rimSlide_eq (H j) (closed j) 1 s 0 z eq).trans (if_pos rfl)
+  exact (rimSlide_eq (H j) (closed j) 1 s 0 z eq).trans (ite_eq_left rfl)
 
 theorem newRim_sides (j : J) (s r : I) (z : Period.S) (eq : z.val = (square s r).val)
     (side : s = 0 ∨ s = 1 ∨ r = 1) : newRim H closed j z = H j (1,0) := by
@@ -127,10 +127,10 @@ def AttachEquiv.ofRimSlide {U J : Type*} [TopologicalSpace U]
       change (rimSlide (H j) (closed j) (0,z)).val = b.chart j (boundaryInclusion 2 z)
       rw [rimSlide_eq (H j) (closed j) 0 s r z eq,he]
       by_cases h : r = 0
-      · rw [if_pos h,h,bottom0]
+      · rw [ite_eq_left h,h,bottom0]
       · have hs : s = 0 ∨ s = 1 ∨ r = 1 :=
           side.imp_right (fun hs => hs.imp_right (fun hr => hr.resolve_right h))
-        rw [if_neg h,sides0 j s r hs]
+        rw [ite_eq_right h,sides0 j s r hs]
     map_one_left := by
       intro z
       change newRim H closed j z = e (Cells.attach a j z)

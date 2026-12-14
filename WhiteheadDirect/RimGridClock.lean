@@ -28,7 +28,7 @@ def clock : C(I,S) where
 private theorem left (t a : I) (h : 2 * (t : ℝ) = (a : ℝ)) : clock t = first a := by
   have le : 2 * (t : ℝ) ≤ 1 := h.le.trans a.property.2
   have e : high t = a := Subtype.ext ((min_eq_right le).trans h)
-  simp only [clock,ContinuousMap.coe_mk,if_pos le,e]
+  simp only [clock,ContinuousMap.coe_mk,ite_eq_left le,e]
 
 private theorem right (t b : I) (h : 2 - 2 * (t : ℝ) = (b : ℝ)) : clock t = second b := by
   have le : 1 ≤ 2 * (t : ℝ) := by linarith [b.property.2]

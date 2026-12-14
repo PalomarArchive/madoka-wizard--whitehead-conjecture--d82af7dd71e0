@@ -81,7 +81,7 @@ private theorem reach_vertex {n : ℕ} {i : OldCell X n} {x : X}
     | succ n =>
       have hi : i ∈ D.I (n+1) := by
         by_contra hn
-        exact disjoint_left.mp (D.disjoint_openCell_subcomplex_of_not_mem hn) hx hd
+        exact disjoint_left.mp (D.disjoint_openCell_subcomplex_of_notMem hn) hx hd
       let z := TwoSphere.pack (fun _ : Fin (n+1) => (0 : I))
       let y := RelCWComplex.map (n+1) i z.val
       have hf : y ∈ cellFrontier (n+1) i :=
@@ -125,7 +125,7 @@ private theorem retained_in_D {n : ℕ} {i : K D q n} {x : X}
   | succ n =>
     have hi : keep D q (n+1) i ∉ D.I (n+1) :=
       (i : {j : OldCell X (n+1) // j ∉ D.I (n+1)}).property
-    exact (disjoint_left.mp (D.disjoint_openCell_subcomplex_of_not_mem hi) hx hd).elim
+    exact (disjoint_left.mp (D.disjoint_openCell_subcomplex_of_notMem hi) hx hd).elim
 
 variable [CWComplex.Finite (univ : Set X)]
 
@@ -138,7 +138,7 @@ theorem retained (hd : DimLETwo (univ : Set X))
     (along : ∀ x y, JoinedIn (D : Set X) x y → q x = q y) :
     RetainedCW q (K D q) (keep D q) where
   finite n := by
-    letI : _root_.Finite (OldCell X n) := FiniteType.finite_cell n
+    let : _root_.Finite (OldCell X n) := FiniteType.finite_cell n
     exact _root_.Finite.of_injective _ (keep_inj D q n)
   dim n hn := ⟨fun i => (hd n hn).false (keep D q n i)⟩
   cover x := by

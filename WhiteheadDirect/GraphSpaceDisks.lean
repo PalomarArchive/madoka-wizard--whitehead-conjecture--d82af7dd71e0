@@ -55,7 +55,7 @@ def disks : Attachment X J 2 where
     obtain ⟨h,h'⟩ := (G.filled r).unique ⟨j⟩ z hz ⟨k⟩ w (e.injective he)
     exact ⟨congrArg ULift.down h,h'⟩
   quotient := by
-    letI : CompactSpace (range (incl G r e)) :=
+    let : CompactSpace (range (incl G r e)) :=
       isCompact_iff_compactSpace.mp (isCompact_range (incl G r e).continuous)
     refine IsQuotientMap.of_surjective_continuous ?_
       (continuous_sum_dom.mpr ⟨continuous_subtype_val,

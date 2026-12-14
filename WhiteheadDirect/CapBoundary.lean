@@ -43,7 +43,7 @@ theorem positive (j : F) (z : Disk 2) (hz : ‖z.val‖ < 1) :
     rcases u.2.1.eq_or_lt with h|h
     · left
       change 0 < (P.core j i u s).val (P.center j)
-      rw [P.core_center,if_pos rfl,← h,sub_zero]
+      rw [P.core_center,ite_eq_left rfl,← h,sub_zero]
       exact zero_lt_one
     exact .inr (enough _ ((P.core_sum j i u s).symm ▸ h))
   · rw [d.outer]

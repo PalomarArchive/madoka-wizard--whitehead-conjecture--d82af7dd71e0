@@ -2,8 +2,8 @@
 
 [`WhiteheadDirect.whitehead`](../WhiteheadDirect/Whitehead.lean#L40-L46)
 applies to a subcomplex $K$ of a Hausdorff aspherical CW complex $L$ of
-dimension at most two. It gives [asphericity](../CyclicTowers/Topology.lean#L515-L516)
-of $K$ and [local indicability](../CyclicTowers/Topology.lean#L391-L392) of
+dimension at most two. It gives [asphericity](../CyclicTowers/Topology.lean#L508-L509)
+of $K$ and [local indicability](../CyclicTowers/Topology.lean#L384-L385) of
 the kernel of $\pi_1(K,x) \to \pi_1(L,x)$ at every basepoint $x$.
 Both conclusions follow from one theorem about maps into subcomplexes of
 contractible spaces.
@@ -23,14 +23,14 @@ $$
 \mathbb{Q} \otimes_{\mathbb{Z}} \pi_1(A,a)_{\mathrm{ab}} = 0.
 $$
 
-[`no_epi_of_rational`](../WhiteheadDirect/Rational.lean#L72-L80)
+[`no_epi_of_rational`](../WhiteheadDirect/Rational.lean#L69-L77)
 shows that this rules out a surjection onto $\mathbb{Z}$.
 
 ## Contractible subcomplexes
 
 The target of a reduced map has one vertex. Its letters are the unoriented
 edges, and a face is supported on the letters occurring in its attaching
-word. By [independence of the boundary columns](../WhiteheadDirect/Balance.lean#L245-L263),
+word. By [independence of the boundary columns](../WhiteheadDirect/Balance.lean#L244-L262),
 any family of faces uses at least as many letters as there are faces.
 In the case of equality, the corresponding subcomplex is contractible.
 
@@ -40,7 +40,7 @@ follows from the [closed-diagram argument](../IdentitySystem/Main.lean#L22-L34)
 and its [phase estimate](../IdentitySystem/OperatorShift.lean#L79).
 [Applying this result](../WhiteheadDirect/IdentityBridge.lean#L24-L33)
 to the remaining equations shows that the
-[balanced presentation](../WhiteheadDirect/Balance.lean#L274)
+[balanced presentation](../WhiteheadDirect/Balance.lean#L273)
 has trivial group and invertible integral boundary. These two properties
 give [contractibility](../WhiteheadDirect/Subrose.lean#L142-L147).
 
@@ -48,9 +48,9 @@ give [contractibility](../WhiteheadDirect/Subrose.lean#L142-L147).
 
 Suppose an essential map exists. A
 [relative simplicial replacement](../WhiteheadDirect/ReplaceCW.lean#L105)
-and a [finite nerve](../WhiteheadDirect/SimplicialNormal.lean#L34-L50)
+and a [finite nerve](../WhiteheadDirect/SimplicialNormal.lean#L33-L49)
 give a reduced polygonal map. Compactness is needed only for the source.
-The map to the new source is [surjective on fundamental groups](../WhiteheadDirect/SimplicialNormal.lean#L52-L60),
+The map to the new source is [surjective on fundamental groups](../WhiteheadDirect/SimplicialNormal.lean#L51-L59),
 so the new source still has no infinite cyclic quotient.
 
 Choose a [minimal counterexample](../WhiteheadDirect/MarkedMinimal.lean#L14-L22)
@@ -64,7 +64,7 @@ the number of distinct letters at that level.
 
 A dart is an oriented end of an edge. At level $d$, the graph
 $\Gamma_d$ has the target darts of that level as vertices.
-Each [turn](../CyclicTowers/Counting.lean#L128-L133) between consecutive
+Each [turn](../CyclicTowers/Counting.lean#L122-L127) between consecutive
 letters in a cyclic word joins the corresponding darts.
 
 * [Collapse a balanced support](../WhiteheadDirect/PolygonalRules.lean#L32-L47)
@@ -84,39 +84,39 @@ letters in a cyclic word joins the corresponding darts.
 
 ## A simultaneous order
 
-Choose [one order](../CyclicTowers/Bipolar.lean#L421) of the target darts
+Choose [one order](../CyclicTowers/Bipolar.lean#L418) of the target darts
 for all levels. In every component of every $\Gamma_d$, each dart except
 the first and last has both an earlier and a later neighbour. Write $I_d$
 for these internal darts and $F_d$ for the number of faces at level $d$.
 The strict support bound in each component gives
-[$|I_d|\ge 2F_d$](../CyclicTowers/Counting.lean#L268-L272).
+[$|I_d|\ge 2F_d$](../CyclicTowers/Counting.lean#L262-L266).
 
 ## Counting darts
 
-Let $P$ be the [union of the closed faces](../CyclicTowers/Counting.lean#L143-L156)
+Let $P$ be the [union of the closed faces](../CyclicTowers/Counting.lean#L137-L150)
 of $X$, with $V$ vertices, $E$ edges and $F$ faces. Two darts meeting at
 a corner are partners. A dart is marked if it has partners with both
 earlier and later labels.
 
 * At each vertex of $P$, darts with the earliest and latest labels are
-  [unmarked](../CyclicTowers/Counting.lean#L345-L366). These labels are distinct
+  [unmarked](../CyclicTowers/Counting.lean#L339-L360). These labels are distinct
   because every vertex occurs at a corner and the turn graph has no loops.
 * For $i\in I_d$, [split its letter](../WhiteheadDirect/Split.lean#L65)
   according to whether the other dart of the turn comes before or after $i$.
   Each source edge with both kinds of passage contributes one bigon.
   Fewer than $d$ such bigons would improve the profile. Thus
-  [at least $d$ marked darts](../CyclicTowers/Counting.lean#L387-L391)
+  [at least $d$ marked darts](../CyclicTowers/Counting.lean#L381-L385)
   carry label $i$.
 
 A face with $k_j$ preimages occurs at exactly $k_j$ levels. Summing
-[over the levels and labels](../CyclicTowers/Counting.lean#L426-L465) gives
+[over the levels and labels](../CyclicTowers/Counting.lean#L420-L459) gives
 
 $$
 2F=\sum_{d\ge 1}2F_d\le\sum_{d\ge 1}|I_d|
 \le \#\{\text{marked darts of }P\}\le 2E-2V.
 $$
 
-On the other hand, [extend edge weights by zero](../WhiteheadDirect/CellRank.lean#L100)
+On the other hand, [extend edge weights by zero](../WhiteheadDirect/CellRank.lean#L97)
 from $P$ to $X$. If all face periods vanish, the weights on $X$ come
 from a [vertex potential](../WhiteheadDirect/CellEuler.lean#L39-L50).
 Restricting the potential to $P$ gives the strict
@@ -129,17 +129,17 @@ $V-E+F>0$. This contradicts the dart count and
 1. Apply the map theorem to the [two-sphere](../WhiteheadDirect/ConseqCube.lean#L141-L152)
    to get $\pi_2(B,b)=0$. A [pointed contractible cover](../WhiteheadDirect/Consequences.lean#L57-L94)
    then gives vanishing of every higher homotopy group.
-2. Apply it to [finite presentation spaces](../WhiteheadDirect/Main.lean#L29-L44)
+2. Apply it to [finite presentation spaces](../WhiteheadDirect/Main.lean#L28-L43)
    with invertible rational boundary. These are built by
    [attaching disks to a one-vertex graph](../WhiteheadDirect/WordRose.lean#L38).
    The resulting
    [triviality of homomorphisms](../WhiteheadDirect/ConseqSpaces.lean#L121-L139)
-   gives [local indicability](../CyclicTowers/Indicability.lean#L175-L186)
+   gives [local indicability](../CyclicTowers/Indicability.lean#L170-L181)
    of $\pi_1(B,b)$. This completes [`corollaryB`](../WhiteheadDirect/Whitehead.lean#L33-L37).
 3. For $x \in K \subseteq L$, choose a pointed contractible cover over
    the component of $x$ in $L$. Apply the two conclusions to the
    [preimage of $K$](../WhiteheadDirect/ConseqCore.lean#L87).
    Higher homotopy groups [descend along the covering](../WhiteheadDirect/Consequences.lean#L126-L136),
-   and the fundamental group upstairs [identifies with the inclusion kernel](../CyclicTowers/Topology.lean#L379-L383).
+   and the fundamental group upstairs [identifies with the inclusion kernel](../CyclicTowers/Topology.lean#L372-L376).
    [`DirectTheorem.whitehead_of_spaces`](../WhiteheadDirect/ConseqSpaces.lean#L141)
    combines the results point by point, allowing both $K$ and $L$ to be disconnected.

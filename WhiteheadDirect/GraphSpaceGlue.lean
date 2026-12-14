@@ -20,8 +20,8 @@ variable {V E : Type} {v : E × Bool → V} (G : GraphSpace.{u} V E v)
 theorem glue (p : V → Y) (q : E → C(I,Y))
     (zero : ∀ e, q e 0 = p (v (e,true))) (one : ∀ e, q e 1 = p (v (e,false))) :
     ∃ f : C(G.space,Y), (∀ i, f (G.point i) = p i) ∧ ∀ e t, f (G.path e t) = q e t := by
-  letI : TopologicalSpace V := ⊥
-  letI : DiscreteTopology V := ⟨rfl⟩
+  let : TopologicalSpace V := ⊥
+  let : DiscreteTopology V := ⟨rfl⟩
   let d : C(V ⊕ (Σ _ : E, I),G.space) :=
     ⟨Sum.elim G.point (fun z => G.path z.1 z.2),
       continuous_sum_dom.mpr ⟨continuous_of_discreteTopology,

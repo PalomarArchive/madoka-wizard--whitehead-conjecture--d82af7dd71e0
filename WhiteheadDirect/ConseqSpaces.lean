@@ -37,7 +37,7 @@ variable {X E J L : Type*} [TopologicalSpace X] [TopologicalSpace E]
 theorem extend_section (a : Attachment X J 2) {p : E → X} (hp : IsCoveringMap p)
     (s : C(a.lower,E)) (hs : ∀ z : a.lower, p (s z) = z.val) :
     ∃ g : C(X,E), ∀ x, p (g x) = x := by
-  letI := TwoSphere.rim_connected
+  let := TwoSphere.rim_connected
   let b₀ : TwoSphere.Rim := ⟨1,by simp [TwoSphere.Rim]⟩
   have lift (j : J) : ∃ d : C(Disk 2,E), d (TwoSphere.rimMap b₀) = s (Cells.attach a j b₀) ∧
       p ∘ d = a.chart j :=
@@ -123,10 +123,10 @@ theorem NullMaps.locallyIndicable_of_spaces {B : Stage.{u}} (h : NullMaps B)
   apply CyclicTowers.Indicability.locally_indicable
   intro L hL r hb φ
   obtain ⟨X, _, _, _, a, ⟨m⟩, hf, hd, hc⟩ := hr L hL r hb
-  letI (n : ℕ) : LocallyPathConnectedSpace (Disk n) :=
+  let (n : ℕ) : LocallyPathConnectedSpace (Disk n) :=
     (convex_closedBall (0 : Fin n → ℝ) 1).locallyPathConnectedSpace _
-  letI : LocallyPathConnectedSpace X := (characteristicSum_quotient (X := X)).locallyPathConnectedSpace
-  letI : PathConnectedSpace X := .of_locallyPathConnectedSpace
+  let : LocallyPathConnectedSpace X := (characteristicSum_quotient (X := X)).locallyPathConnectedSpace
+  let : PathConnectedSpace X := .of_locallyPathConnectedSpace
   let S := CWComplex.skeletonLT (Set.univ : Set X) (↑(2 : ℕ))
   have good : GoodNeighborhoods X :=
     (NullNeighborhoods.attachment (actualAttachment 2 hd) (subspaceStage hd S).nullNeighborhoods).good

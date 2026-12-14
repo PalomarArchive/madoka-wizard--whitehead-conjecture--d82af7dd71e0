@@ -110,8 +110,8 @@ def diskPath (m : Marking a r) {g : C(X,X)} (hg : ∀ z : a.lower, g z.val = m.p
       apply continuous_pi
       intro i
       by_cases hi : i = 0
-      · simp only [hi,if_true]; exact continuous_fst
-      · simp only [hi,if_false]; exact (continuous_apply axis).comp continuous_snd⟩
+      · simp only [hi,ite_true]; exact continuous_fst
+      · simp only [hi,ite_false]; exact (continuous_apply axis).comp continuous_snd⟩
   have mem (u : I) : c.curry u ∈ GenLoop Axis X m.pt.val := by
     rintro z ⟨i,hi⟩
     rw [axis_unique i] at hi
@@ -126,7 +126,7 @@ theorem correction (m : Marking a r) (bij : Function.Bijective (boundary ℤ r))
     ∃ (s : C(a.lower, Loops m.pt.val)) (hs : s m.pt = zeroLoop m.pt.val), ∀ j,
       (diskPath m hg j).Homotopic (((m.loop j).map s.continuous).cast hs.symm hs.symm) := by
   let x := m.pt.val
-  letI : CommGroup (FundamentalGroup (Loops x) (zeroLoop x)) :=
+  let : CommGroup (FundamentalGroup (Loops x) (zeroLoop x)) :=
     { (inferInstance : Group (FundamentalGroup (Loops x) (zeroLoop x))) with
       mul_comm := loops_comm x }
   obtain ⟨φ,hφ⟩ := solve bij (fun j => cls (diskPath m hg j))

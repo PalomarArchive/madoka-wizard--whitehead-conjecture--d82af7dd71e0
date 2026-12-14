@@ -1,5 +1,5 @@
 import WhiteheadDirect.Mesh
-import Mathlib.Topology.Algebra.Module.LocallyConvex
+import WhiteheadDirect.TopologyImports
 
 /-!
 # A weak realization of a two-dimensional simplicial complex
@@ -55,7 +55,7 @@ theorem continuous_val : Continuous (fun y : D.Space => y.val) :=
   D.quotient.continuous_iff.mpr (continuous_sigma_iff.mpr fun _ => continuous_subtype_val)
 
 instance localPath : LocallyPathConnectedSpace D.Space := by
-  letI (t : T) : LocallyPathConnectedSpace (D.simplex t) := (D.convex t).locallyPathConnectedSpace _
+  let (t : T) : LocallyPathConnectedSpace (D.simplex t) := (D.convex t).locallyPathConnectedSpace _
   exact D.quotient.locallyPathConnectedSpace
 
 def star (i : J) : Set D.Space := {y | 0 < y.val i}
@@ -79,7 +79,7 @@ theorem refines (t : T) (h : (D.face t).Nonempty) :
   have hp : (0 : ℝ) < (D.face t).card := by exact_mod_cast Finset.card_pos.mpr h
   let y (i : J) := if i ∈ D.face t then ((D.face t).card : ℝ)⁻¹ else 0
   have mem : y ∈ D.simplex t := by
-    refine ⟨fun i => ite_nonneg (inv_nonneg.mpr hp.le) le_rfl,?_,fun i hi => if_neg hi⟩
+    refine ⟨fun i => ite_nonneg (inv_nonneg.mpr hp.le) le_rfl,?_,fun i hi => ite_eq_right hi⟩
     simp [y,nsmul_eq_mul,hp.ne']
   refine ⟨⟨y,t,mem⟩,fun i hi => ?_⟩
   change 0 < y i

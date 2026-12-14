@@ -19,14 +19,14 @@ variable {K L J T : Type*} {D : Simplices K L} {M : Simplices J T}
 private theorem simplex_compact (D : Simplices K L) (l : L) : IsCompact (D.simplex l) := by
   refine (isCompact_Icc (a := (0 : K → ℝ)) (b := 1)).of_isClosed_subset ?_ ?_
   · unfold simplex
-    rw [Set.setOf_and,Set.setOf_and]
+    rw [Set.ofPred_and,Set.ofPred_and]
     refine IsClosed.inter ?_ (IsClosed.inter ?_ ?_)
-    · rw [Set.setOf_forall]
+    · rw [Set.ofPred_forall]
       exact isClosed_iInter fun i => isClosed_le continuous_const (continuous_apply i)
     · exact isClosed_eq (continuous_finsetSum _ (fun i _ => continuous_apply i)) continuous_const
-    · rw [Set.setOf_forall]
+    · rw [Set.ofPred_forall]
       refine isClosed_iInter fun i => ?_
-      rw [Set.setOf_forall]
+      rw [Set.ofPred_forall]
       exact isClosed_iInter fun _ => isClosed_eq (continuous_apply i) continuous_const
   · intro x hx
     refine ⟨hx.1,fun i => ?_⟩
@@ -107,7 +107,7 @@ theorem closedEmbedding : IsClosedEmbedding e.map := by
     rw [e.map_val,e.on_vertex] at hh
     exact ne_of_gt hk (hh.trans e0)
   obtain ⟨l,hl⟩ := full t ⟨k,hk'⟩
-  letI : CompactSpace (D.simplex l) := isCompact_iff_compactSpace.mp (simplex_compact D l)
+  let : CompactSpace (D.simplex l) := isCompact_iff_compactSpace.mp (simplex_compact D l)
   have ha := (hA.preimage (D.continuous_chart l)).isCompact
   let f (z : D.simplex l) := (e.map (D.chart l z)).val
   have hc : Continuous f := M.continuous_val.comp (e.map.continuous.comp (D.continuous_chart l))

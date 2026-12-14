@@ -35,7 +35,7 @@ theorem subset (i : ι) : P i ⊆ D :=
 theorem merge [Finite ι] [CompactSpace Y] [T2Space Y] (k : ∀ i, C(I × P i,Y)) :
     ∃ K : C(I × D,Y), ∀ i (t : I) (x : P i),
       K (t,⟨x.val,h.subset i x.property⟩) = k i (t,x) := by
-  letI : ∀ i, CompactSpace (P i) :=
+  let : ∀ i, CompactSpace (P i) :=
     fun i => isCompact_iff_compactSpace.mp (h.closed i).isCompact
   let r : C((Σ i, I × P i), I × D) :=
     ⟨fun z => (z.2.1,⟨z.2.2.val,h.subset z.1 z.2.2.property⟩),
@@ -70,7 +70,7 @@ theorem collapse_family_equiv [Finite ι] [T2Space Y] [T2Space Y']
     (D : CWComplex.Subcomplex (Set.univ : Set Y)) (P : ι → Set Y) (q : C(Y,Y'))
     (h : CollapsesFamily q D P) :
     ∃ e : ContinuousMap.HomotopyEquiv Y Y', e.toFun = q := by
-  letI : CompactSpace Y := ⟨CyclicTowers.CWStage.finite_compact Set.univ⟩
+  let : CompactSpace Y := ⟨CyclicTowers.CWStage.finite_compact Set.univ⟩
   have contract (i : ι) : ∃ a : P i,
       Nonempty ((ContinuousMap.id (P i)).Homotopy (ContinuousMap.const (P i) a)) :=
     (contractible_iff_id_nullhomotopic _).mp (h.ctr i)

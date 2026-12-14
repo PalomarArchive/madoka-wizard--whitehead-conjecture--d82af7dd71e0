@@ -50,13 +50,13 @@ def chart (A : Stage.{u}) (j : RelCWComplex.cell A.carrier 2) (z : Disk 2) : A.c
 theorem source_chart (j : Σ j : Fin m.faces, Fin (m.X.k j)) (hj : j.1 ∉ F) (z : Disk 2) :
     chart (P.sourceStage F L h) (P.newDisks F L h ⟨j,hj⟩) z =
       P.sourceProj F L h (m.faceAt (P.face j) z) := by
-  letI := m.src.internal
+  let := m.src.internal
   exact (P.sourceCW F L h).map_stage 2 (P.newDisks F L h ⟨j,hj⟩) z.val
 
 theorem target_chart (j : Fin m.faces) (hj : j ∉ F) (z : Disk 2) :
     chart (P.targetStage F L h) (P.newFaces F L h ⟨j,hj⟩) z =
       P.targetProj F L h (P.tgt.disks.chart j z) := by
-  letI := Rose.Charts.cw P.tgt.marking
+  let := Rose.Charts.cw P.tgt.marking
   refine ((P.targetCW F L h).map_stage 2 (P.newFaces F L h ⟨j,hj⟩) z.val).trans ?_
   exact congrArg (P.targetProj F L h)
     (Rose.Charts.total_apply P.tgt.marking (.face j) z.val z.property)
@@ -71,13 +71,13 @@ theorem retained_walk (a : m.End) (ha : m.X.letter (m.X.label (a.1,true)) ∉ L)
     letI := (P.sourceStage F L h).internal
     EdgeMap.oriented (X := (P.sourceStage F L h).carrier) (P.newEdges F L h ⟨a.1,ha⟩) a.2 t =
       P.sourceProj F L h (m.walk P.src.edge a t) := by
-  letI := m.src.internal
+  let := m.src.internal
   exact (P.sourceCW F L h).oriented (P.newEdges F L h ⟨a.1,ha⟩) a.2 t
 
 theorem erased_walk (a : m.End) (ha : m.X.letter (m.X.label a) ∈ L) (s t : I) :
     P.sourceProj F L h (m.walk P.src.edge a s) =
       P.sourceProj F L h (m.walk P.src.edge a t) := by
-  letI := m.src.internal
+  let := m.src.internal
   have he : m.X.letter (m.X.label (a.1,true)) ∈ L := by
     rcases a with ⟨e,b⟩
     cases b

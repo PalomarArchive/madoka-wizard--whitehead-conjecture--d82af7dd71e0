@@ -40,7 +40,7 @@ private theorem basis_of (d : Fin m.dirs) (ne : m.X.letter d ≠ m.X.letter i) :
     m.basis i H (FreeGroup.of (m.X.letter d)) =
       (m.link i H (m.X.direction.symm (m.X.letter d,false)))⁻¹ *
         FreeGroup.of (m.X.letter d) * m.link i H (m.X.direction.symm (m.X.letter d,true)) := by
-  rw [basis,Pivot.whitehead_of,Pi.neg_apply,exponent,exponent,if_neg ne,if_neg ne,zpow_neg,
+  rw [basis,Pivot.whitehead_of,Pi.neg_apply,exponent,exponent,ite_eq_right ne,ite_eq_right ne,zpow_neg,
     m.link_power,m.link_power]
 
 private theorem inverse_signed (d : Fin m.dirs) :
@@ -58,7 +58,7 @@ private theorem basis_signed (hi : i ∈ H) (ho : m.X.opp i ∉ H) (d : Fin m.di
   · have fixed : m.basis i H (signed m.X i) = signed m.X i := by
       unfold signed
       split <;> simp [basis,exponent]
-    rw [retained,if_neg (not_not.mpr eq)]
+    rw [retained,ite_eq_right (not_not.mpr eq)]
     rcases m.X.same_or_opposite eq with h|h
     · subst d
       simp [fixed,link,hi,ho]
@@ -69,14 +69,14 @@ private theorem basis_signed (hi : i ∈ H) (ho : m.X.opp i ∉ H) (d : Fin m.di
       simp [link,hi,ho]
   · have h : m.X.direction.symm (m.X.letter d,(m.X.direction d).2) = d :=
       m.X.direction.symm_apply_apply d
-    rw [retained,if_pos eq]
+    rw [retained,ite_eq_left eq]
     unfold signed
     cases b : (m.X.direction d).2
     · rw [b] at h
-      simp only [Bool.false_eq_true,if_false,map_inv,m.basis_of i H d eq,
+      simp only [Bool.false_eq_true,ite_false,map_inv,m.basis_of i H d eq,
         mul_inv_rev,inv_inv,h,Diagram.opp,b,Bool.not_false,mul_assoc]
     · rw [b] at h
-      simp only [if_true,m.basis_of i H d eq,h,Diagram.opp,b,Bool.not_true]
+      simp only [ite_true,m.basis_of i H d eq,h,Diagram.opp,b,Bool.not_true]
 
 private def rimFactor (p : Fin m.positions) : FreeGroup (Fin m.letters) :=
   m.link i H (m.X.other (m.W.start p) p)

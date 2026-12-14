@@ -24,7 +24,7 @@ private theorem separate (j k : F) (i : Fin (P.n j)) (l : Fin (P.n k)) (r s t w 
     (hr : (r : ℝ) < 1) : P.core j i r s ≠ P.band k l t w := by
   intro eq
   have h := P.core_center j i r s j
-  rw [eq,P.band_center,if_pos rfl] at h
+  rw [eq,P.band_center,ite_eq_left rfl] at h
   linarith
 
 private theorem pieces (r : I) (hr : (r : ℝ) < 1) :

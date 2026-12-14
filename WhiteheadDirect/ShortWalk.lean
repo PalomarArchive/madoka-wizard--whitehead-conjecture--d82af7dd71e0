@@ -36,7 +36,7 @@ variable {m : Model.{u}} (P : Polygon m) (F : Finset (Fin m.faces))
 theorem retained_target_walk (l : Fin m.letters) (hl : l ∉ L) (b : Bool) (t : I) :
     EdgeMap.oriented (X := (P.targetStage F L h).carrier) (P.newLetters F L h ⟨l,hl⟩) b t =
       P.targetProj F L h (P.tgt.marking.b.edge l (if b then t else unitInterval.symm t)).val := by
-  letI := Rose.Charts.cw P.tgt.marking
+  let := Rose.Charts.cw P.tgt.marking
   refine ((P.targetCW F L h).oriented (P.newLetters F L h ⟨l,hl⟩) b t).trans ?_
   apply congrArg (P.targetProj F L h)
   let s := if b then t else unitInterval.symm t

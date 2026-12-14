@@ -1,6 +1,4 @@
-import Mathlib.Data.Finsupp.Basic
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Rat.Defs
+import CyclicTowers.GroupImports
 
 /-!
 # Laurent descent for a cyclic cover (the algebra in Lemma 2.2)

@@ -58,7 +58,7 @@ private theorem quotient (d : F → C(Disk 2,P.shape.Space))
       P.shape.chart _ y ∈ range (d j)) :
     IsQuotientMap (Sum.elim (Subtype.val : range P.base.map → P.shape.Space)
       (fun p : Σ _ : F, Disk 2 => d p.1 p.2)) := by
-  letI : T2Space P.shape.Space :=
+  let : T2Space P.shape.Space :=
     T2Space.of_injective_continuous (fun _ _ h => Simplices.Space.ext h) P.shape.continuous_val
   apply isQuotientMap_iff_isClosed.mpr
   refine ⟨?_,fun A => ⟨fun hA => hA.preimage (continuous_subtype_val.sumElim

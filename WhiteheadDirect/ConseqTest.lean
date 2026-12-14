@@ -39,8 +39,8 @@ theorem Marking.relator (m : Marking a r) (j : J) : m.generators (r j) = 1 := by
       apply continuous_pi
       intro i
       by_cases hi : i = 0
-      · simp only [hi,if_true]; exact continuous_snd
-      · simp only [hi,if_false]; exact continuous_fst
+      · simp only [hi,ite_true]; exact continuous_snd
+      · simp only [hi,ite_false]; exact continuous_fst
     · intro t u hu
       change a.chart j (square u t) = (m.loop j u).val
       rcases hu with h | h

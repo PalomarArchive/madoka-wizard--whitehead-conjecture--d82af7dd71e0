@@ -1,9 +1,4 @@
 import CyclicTowers.Presentation
-import Mathlib.GroupTheory.Finiteness
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.Finite
 import CyclicTowers.Topology
 
 /-!
@@ -26,7 +21,7 @@ variable {G X : Type*} [Group G]
 We use the product of the denominators as a common denominator. -/
 theorem finite_rationals [Finite X] (q : X → Multiplicative ℚ) :
     ∃ a : Multiplicative ℚ, ∀ i, q i ∈ Subgroup.zpowers a := by
-  letI := Fintype.ofFinite X
+  let := Fintype.ofFinite X
   let D := ∏ i : X, (q i).toAdd.den
   have hD : D ≠ 0 := Finset.prod_ne_zero_iff.mpr (fun i _ => (q i).toAdd.den_ne_zero)
   refine ⟨ofAdd (D : ℚ)⁻¹, fun i => Subgroup.mem_zpowers_iff.mpr ?_⟩
@@ -59,7 +54,7 @@ theorem onto_of_character [Finite X] (p : FreeGroup X →* G) (hp : Function.Sur
       exact ha i
     exact hle hu
   obtain ⟨g, hg⟩ := hf
-  letI : Nontrivial f.range := ⟨f.rangeRestrict g, 1, fun h => hg (congrArg Subtype.val h)⟩
+  let : Nontrivial f.range := ⟨f.rangeRestrict g, 1, fun h => hg (congrArg Subtype.val h)⟩
   obtain ⟨e⟩ := LinearOrderedCommGroup.isCyclic_iff_nonempty_equiv_int.mp
     (Subgroup.isCyclic_of_le ht)
   exact ⟨e.toMulEquiv.toMonoidHom.comp f.rangeRestrict,

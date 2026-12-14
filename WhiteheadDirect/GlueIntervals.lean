@@ -79,7 +79,7 @@ private theorem glueStrips (l : List α) (ne : l ≠ []) (f : α → C(I × I,X)
         have bound : (v.length : ℝ) + (r : ℝ) ≤ n :=
           (add_le_add_right r.property.2 _).trans (by exact_mod_cast hn)
         change (if (v.length : ℝ) + (r : ℝ) ≤ n then h _ else g _) = _
-        rw [if_pos bound]
+        rw [ite_eq_left bound]
         exact hh u p v tail t r
 
 /-- Concatenate a nonempty family of parameterized segments in reverse

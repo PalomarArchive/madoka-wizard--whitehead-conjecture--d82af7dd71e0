@@ -81,14 +81,14 @@ theorem NullNeighborhoods.attachment {J : Type*} {n : ℕ} (a : Attachment X J n
         (a.innerHomeomorph.isOpenEmbedding.comp IsOpenEmbedding.sigmaMk)
     let f : C(OpenDisk n,X) := ⟨g,hg.continuous⟩
     have hf : IsOpenEmbedding f := hg
-    letI : ContractibleSpace (ball (0 : Fin n → ℝ) 1) := contractibleSpace_ball (by norm_num)
-    letI := (openDiskBallHomeomorph n).contractibleSpace
+    let : ContractibleSpace (ball (0 : Fin n → ℝ) 1) := contractibleSpace_ball (by norm_num)
+    let := (openDiskBallHomeomorph n).contractibleSpace
     obtain ⟨ho,hh⟩ := openNull hf ((id_nullhomotopic (OpenDisk n)).comp_right f)
     exact ⟨range f,ho,⟨w,congrArg Subtype.val hw⟩,hh⟩
 
 theorem Stage.localPathConnected (A : Stage) : LocallyPathConnectedSpace A.carrier := by
-  letI := A.internal
-  letI (n : ℕ) : LocallyPathConnectedSpace (Disk n) :=
+  let := A.internal
+  let (n : ℕ) : LocallyPathConnectedSpace (Disk n) :=
     (convex_closedBall (0 : Fin n → ℝ) 1).locallyPathConnectedSpace _
   exact (characteristicSum_quotient (X := A.carrier)).locallyPathConnectedSpace
 
@@ -97,14 +97,14 @@ theorem Stage.nullNeighborhoods_aux (m : ℕ) (A : Stage)
     NullNeighborhoods A.carrier := by
   induction m generalizing A with
   | zero =>
-    letI := A.internal
+    let := A.internal
     apply NullNeighborhoods.attachment (actualAttachment 0 hd)
     intro x
     have he : x.val ∈ (CWComplex.skeletonLT (univ : Set A.carrier) 0 : Set A.carrier) := x.property
     rw [CWComplex.skeletonLT_zero_eq_empty] at he
     exact False.elim he
   | succ m ih =>
-    letI := A.internal
+    let := A.internal
     apply NullNeighborhoods.attachment (actualAttachment (m+1) hd)
     let S := CWComplex.skeletonLT (univ : Set A.carrier) (↑(m+1 : ℕ))
     let B := subspaceStage (E := A.carrier) A.dim S
@@ -121,11 +121,11 @@ theorem Stage.nullNeighborhoods (A : Stage) : NullNeighborhoods A.carrier :=
   Stage.nullNeighborhoods_aux 2 A A.dim
 
 theorem Stage.goodNeighborhoods (A : Stage) : GoodNeighborhoods A.carrier := by
-  letI := A.localPathConnected
+  let := A.localPathConnected
   exact A.nullNeighborhoods.good
 
 theorem topologicalCovers (A : Stage) [ConnectedSpace A.carrier] : TopologicalCovers A := by
-  letI := A.localPathConnected
+  let := A.localPathConnected
   exact topologicalCovers_of_good A A.goodNeighborhoods
 
 theorem realizesCyclicCovers (A : Stage) [ConnectedSpace A.carrier] : RealizesCyclicCovers A :=

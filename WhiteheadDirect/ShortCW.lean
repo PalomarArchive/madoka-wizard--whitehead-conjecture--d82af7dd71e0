@@ -50,7 +50,7 @@ def changed_equiv : A.carrier ≃ₜ (changed A d hf hd).carrier :=
 
 theorem changed_chart (i : RelCWComplex.cell A.carrier 2) (z : Disk 2) :
     chart (changed A d hf hd) i z = changed_equiv A d hf hd (d i z) := by
-  letI : CWComplex.Finite (univ : Set A.carrier) := finite_internal A hf
+  let : CWComplex.Finite (univ : Set A.carrier) := finite_internal A hf
   apply Subtype.ext
   exact (RetainedCW.internal_value (changed A d hf hd) 2 i z.val (mem_univ _)).trans
     (hd.map_two i z)

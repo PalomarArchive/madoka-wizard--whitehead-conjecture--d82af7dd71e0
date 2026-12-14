@@ -75,9 +75,9 @@ def phi : C(Disk 2,Disk 2) :=
     apply continuous_pi
     intro i
     by_cases h : i = 0
-    · simp only [h,if_true]
+    · simp only [h,ite_true]
       exact continuous_mix g continuous_U continuous_Vt
-    · simp only [h,if_false]
+    · simp only [h,ite_false]
       exact continuous_Vt⟩
 
 theorem phi_eq (z : Disk 2) : phi g z = square (mix g (U z) (Vt z)) (Vt z) := rfl

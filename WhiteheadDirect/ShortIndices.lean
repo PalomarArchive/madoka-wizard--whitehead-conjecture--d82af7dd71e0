@@ -40,8 +40,8 @@ structure Indices where
     m.X.owner p ∉ F ∧ m.X.letter (m.W.start p) ∉ L}
 
 theorem indices : Nonempty S.Indices := by
-  letI := S.sf
-  letI : Finite (RelCWComplex.cell S.src.carrier 0) :=
+  let := S.sf
+  let : Finite (RelCWComplex.cell S.src.carrier 0) :=
     RelCWComplex.FiniteType.finite_cell 0
   let B := {a : Fin m.letters // a ∉ L}
   let E := {i : Fin m.edges // m.X.letter (m.X.label (i,true)) ∉ L}

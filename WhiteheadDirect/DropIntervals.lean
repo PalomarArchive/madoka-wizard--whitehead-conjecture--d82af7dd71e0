@@ -40,7 +40,7 @@ theorem dropIntervals {R X : Type*} (l : List R) (keep : R → Bool)
   have hs : (g s : ℝ) * ((l.filter keep).length : ℝ) =
       ((y.filter keep).length : ℝ) + (t : ℝ) := by rw [hy]; exact ht
   have he := scale x a y hx r t hr
-  rw [if_pos ha] at he
+  rw [ite_eq_left ha] at he
   have same : g s = g r := Subtype.ext (mul_right_cancel₀ pos.ne' (hs.trans he.symm))
   exact (pause_fibres l old keep g hm (fun p u v w t s => scale u p v w s t)
     f erased s r same).trans (retained a x y hx ha t r (g s) hr hs)

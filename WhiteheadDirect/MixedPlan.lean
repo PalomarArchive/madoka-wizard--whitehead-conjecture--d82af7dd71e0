@@ -77,12 +77,12 @@ def mixedEnds (positive : 0 < (mixedEdges m.X i H).card) :
 theorem mixedEnds_true (k : Fin (mixedEdges m.X i H).card) :
     m.mixedEnds i H positive (.inr true) k.val =
       (.inl (m.mixedCopy i H k).val,m.plus (m.mixedCopy i H k).val) := by
-  simp only [mixedEnds,dif_pos k.isLt,Fin.eta,if_true]
+  simp only [mixedEnds,dite_eq_left k.isLt,Fin.eta,ite_true]
 
 theorem mixedEnds_false (k : Fin (mixedEdges m.X i H).card) :
     m.mixedEnds i H positive (.inr false) k.val =
       (.inr (m.mixedCopy i H k),!m.plus (m.mixedCopy i H k).val) := by
-  simp only [mixedEnds,dif_pos k.isLt,Fin.eta,Bool.false_eq_true,if_false]
+  simp only [mixedEnds,dite_eq_left k.isLt,Fin.eta,Bool.false_eq_true,ite_false]
 
 namespace Polygon
 variable {m : Model.{u}} (P : Polygon m)

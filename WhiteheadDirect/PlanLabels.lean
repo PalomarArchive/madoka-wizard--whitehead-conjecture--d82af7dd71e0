@@ -59,7 +59,7 @@ theorem graph_labels [Finite V] [Finite E] [Nonempty V]
     let a : E × Bool := (e,true)
     change ∃ x, f x = B.b.edge (W.label a).1 t
     by_cases h : (W.label a).2 = true
-    · exact ⟨W.walk G a t,by rw [read,if_pos h]⟩
-    · exact ⟨W.walk G a (unitInterval.symm t),by rw [read,if_neg h,unitInterval.symm_symm]⟩
+    · exact ⟨W.walk G a t,by rw [read,ite_eq_left h]⟩
+    · exact ⟨W.walk G a (unitInterval.symm t),by rw [read,ite_eq_right h,unitInterval.symm_symm]⟩
 
 end WhiteheadDirect.Plan

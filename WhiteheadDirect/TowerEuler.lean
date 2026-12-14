@@ -104,8 +104,8 @@ theorem no_cyclic_quotient (top : PositiveTop A) (inj : Function.Injective (C.d 
     (tree : C.TreeData A) : ∃ a : A.carrier, ¬ MapsOntoZ (FundamentalGroup A.carrier a) := by
   obtain ⟨fin,_,pos⟩ := top
   obtain ⟨a,X,hX,r,j,g,count,comm,sur⟩ := tree
-  letI : CWComplex.Finite A.carrier := fin
-  letI : Finite (RelCWComplex.cell A.carrier 2) := RelCWComplex.FiniteType.finite_cell 2
+  let : CWComplex.Finite A.carrier := fin
+  let : Finite (RelCWComplex.cell A.carrier 2) := RelCWComplex.FiniteType.finite_cell 2
   have hi : Function.Injective (boundary ℚ r) := by
     intro x y he
     exact inj ((comm x).trans ((congrArg j he).trans (comm y).symm))

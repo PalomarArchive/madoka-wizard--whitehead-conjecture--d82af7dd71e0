@@ -105,7 +105,7 @@ theorem retractPart (h : m.Supported F B) :
   obtain ⟨g,hg,hp⟩ := m.b.glue y p
   have he (l : B) (t : I) : g (m.b.edge l.val t) = m.edgePart F B l t := by
     rw [hp]
-    simp only [p,dif_pos l.property]
+    simp only [p,dite_eq_left l.property]
   refine ⟨g,hg,he,?_⟩
   intro j t
   rcases h j t with hz|⟨l,u,hu⟩

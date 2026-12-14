@@ -37,7 +37,7 @@ theorem DirectTheorem.piTwo (h : DirectTheorem.{u}) {X E : Type u}
   obtain ⟨x, hx⟩ := x
   obtain ⟨e, rfl⟩ := hs x
   let a : p ⁻¹' (S : Set X) := ⟨e, hx⟩
-  letI := ht a
+  let := ht a
   exact (coveringEquiv (hp.restrictPreimage (S : Set X)) 0 a).surjective.subsingleton
 
 open OAI.EilenbergGanea.CWCover
@@ -47,9 +47,9 @@ groups at a single point suffices. No finiteness hypothesis is necessary. -/
 theorem contractible_stage (A : Stage.{u}) (hc : ConnectedSpace A.carrier)
     (x : A.carrier) (h1 : Subsingleton (FundamentalGroup A.carrier x))
     (h2 : Subsingleton (π_ 2 A.carrier x)) : ContractibleSpace A.carrier := by
-  letI := A.localPathConnected
-  letI : PathConnectedSpace A.carrier := .of_locallyPathConnectedSpace
-  letI := A.internal
+  let := A.localPathConnected
+  let : PathConnectedSpace A.carrier := .of_locallyPathConnectedSpace
+  let := A.internal
   exact Cells.contractible A.dim x HomotopyGroup.pi1EquivFundamentalGroup.injective.subsingleton h2
 
 /-- A pointed contractible cover of the component of a point with trivial
@@ -61,16 +61,16 @@ theorem pointed_cover {X : Type u} [TopologicalSpace X] [T2Space X]
       (_ : ContractibleSpace E) (e : E), p e = x := by
   let A : Stage := { ambient := X, carrier := univ, dim := hd }
   let y : A.carrier := ⟨x, trivial⟩
-  letI : LocallyPathConnectedSpace A.carrier := A.localPathConnected
+  let : LocallyPathConnectedSpace A.carrier := A.localPathConnected
   let E := PathCover.Point y
   let e : E := PathCover.root y
   let p : E → X := (Homeomorph.Set.univ X) ∘ (PathCover.proj y)
   have hp : IsCoveringMap p :=
     (PathCover.covering A.goodNeighborhoods y).homeomorph_comp (Homeomorph.Set.univ X)
-  letI : T2Space E := t2Space hp
-  letI := cwComplex hp
+  let : T2Space E := t2Space hp
+  let := cwComplex hp
   have he : DimLETwo (Set.univ : Set E) := cwComplex_dimension_le hp 2 hd
-  letI : Subsingleton (π_ (0+2) X (p e)) := h2
+  let : Subsingleton (π_ (0+2) X (p e)) := h2
   have hu : Subsingleton (π_ 2 E e) := (coveringEquiv hp 0 e).injective.subsingleton
   have hc : ContractibleSpace E :=
     Cells.contractible he e (PathCover.piOne A.goodNeighborhoods e) hu
@@ -85,12 +85,12 @@ def TwoDimensionalWhitehead : Prop :=
 theorem twoDimensionalWhitehead : TwoDimensionalWhitehead.{u} := by
   intro X _ _ _ hd h2 x n
   obtain ⟨E, _, p, hp, hc, e, he⟩ := pointed_cover hd x (h2 x)
-  letI : Subsingleton (π_ (n+2) E e) := homotopyGroup_subsingleton_of_contractible e
+  let : Subsingleton (π_ (n+2) E e) := homotopyGroup_subsingleton_of_contractible e
   have hh : Subsingleton (π_ (n+2) X (p e)) := (coveringEquiv hp n e).surjective.subsingleton
   rwa [he] at hh
 
 theorem NullMaps.aspherical {B : Stage.{u}} (h : NullMaps B) : Aspherical B.carrier := by
-  letI := B.internal
+  let := B.internal
   exact twoDimensionalWhitehead B.carrier B.dim h.piTwo
 
 /-- The two conclusions for any genuine subcomplex of a contractible
@@ -132,7 +132,7 @@ theorem DirectTheorem.aspherical_subcomplex (h : DirectTheorem.{u}) {X : Type u}
   have ha := lifted_subcomplex hp hd S (fun Y [TopologicalSpace Y] => Aspherical Y)
     fun B hB => (h B hB).aspherical
   let a : p ⁻¹' (S : Set X) := ⟨e, hx⟩
-  letI := ha a n
+  let := ha a n
   exact (coveringEquiv (hp.restrictPreimage (S : Set X)) n a).surjective.subsingleton
 
 /-- Both conclusions for an aspherical ambient complex.
