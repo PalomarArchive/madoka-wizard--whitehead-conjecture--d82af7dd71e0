@@ -59,7 +59,19 @@ audit confirms the named main results use only the three permitted axioms.
 One additional import was needed in CyclicTowers/LiftedCW.lean:
 `Mathlib.Analysis.Normed.Module.Convex`, for `convex_closedBall`.
 
-Statement comparison and Palomar preflight are pending.
+Challenge and Solution compile with exactly three deliberate Challenge warnings.
+The full final library/statement build passed (18,975 jobs). Local Comparator
+cannot create its isolated network namespace: this workspace denies
+NETLINK_ROUTE sockets. The unchanged sandboxed check runs in GitHub CI;
+isolation was not disabled. GitHub metadata and licence checks passed at
+68f9f291d8fa6e5a5c6383f335d3939bf3346ed8.
+
+The dedicated preflight workflow remains workflow_dispatch-only. GitHub does
+not register that new branch-only workflow before it reaches the default
+branch. To run the requested full mechanical verification without touching
+main, CI also invokes the same pinned reusable workflow on pushes to palomar
+only. It does not submit, request editorial review, or register the project.
+The full preflight report and Comparator results are still pending.
 
 Confirmed maintainer decisions: Apache-2.0 consent from all authors;
 Vasily Ionin is formalization author; Laurent Bartholdi is responsible
