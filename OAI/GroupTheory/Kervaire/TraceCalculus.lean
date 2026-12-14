@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.ScalarPhase
+module
+
+public import OAI.GroupTheory.Kervaire.ScalarPhase
+
+@[expose] public section
 
 namespace OAI
 

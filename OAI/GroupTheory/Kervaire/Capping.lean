@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.Splicing
+module
+
+public import OAI.GroupTheory.Kervaire.Splicing
+
+@[expose] public section
 
 namespace OAI
 

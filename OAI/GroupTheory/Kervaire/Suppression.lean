@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.Components
+module
+
+public import OAI.GroupTheory.Kervaire.Components
+
+@[expose] public section
 
 namespace OAI
 

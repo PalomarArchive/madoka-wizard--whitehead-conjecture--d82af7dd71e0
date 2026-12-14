@@ -1,7 +1,11 @@
-import OAI.GroupTheory.Kervaire.Imports
+module
+
+public import OAI.GroupTheory.Kervaire.Imports
 
 -- Local changes for Lean 4.34.0-rc2: use Mathlib as the sole import and
 -- close every side condition of the derivative conversion below.
+
+@[expose] public section
 
 namespace OAI
 

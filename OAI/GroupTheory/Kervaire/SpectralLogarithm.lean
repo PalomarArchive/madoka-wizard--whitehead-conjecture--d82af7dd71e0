@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.SpectralMeasures
+module
+
+public import OAI.GroupTheory.Kervaire.SpectralMeasures
+
+@[expose] public section
 
 namespace OAI
 

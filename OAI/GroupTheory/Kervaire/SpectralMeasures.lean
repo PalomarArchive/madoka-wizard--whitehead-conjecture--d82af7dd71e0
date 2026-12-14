@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.StrongLimits
+module
+
+public import OAI.GroupTheory.Kervaire.StrongLimits
+
+@[expose] public section
 
 namespace OAI
 

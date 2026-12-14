@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.IncidenceDegree
+module
+
+public import OAI.GroupTheory.Kervaire.IncidenceDegree
+
+@[expose] public section
 
 namespace OAI
 

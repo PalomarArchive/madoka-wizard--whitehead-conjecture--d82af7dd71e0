@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.PermutationCycles
+module
+
+public import OAI.GroupTheory.Kervaire.PermutationCycles
+
+@[expose] public section
 
 namespace OAI
 

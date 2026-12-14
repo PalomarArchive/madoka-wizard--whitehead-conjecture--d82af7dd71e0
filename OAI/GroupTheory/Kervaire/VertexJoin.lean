@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.RelatorRigidity
+module
+
+public import OAI.GroupTheory.Kervaire.RelatorRigidity
+
+@[expose] public section
 
 namespace OAI
 

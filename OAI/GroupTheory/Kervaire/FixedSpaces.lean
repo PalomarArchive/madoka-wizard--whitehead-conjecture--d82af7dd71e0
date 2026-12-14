@@ -1,7 +1,11 @@
-import OAI.GroupTheory.Kervaire.SignedIncidence
+module
+
+public import OAI.GroupTheory.Kervaire.SignedIncidence
 
 -- This local excerpt ends after the fixed-space results. The subsequent
 -- spectral phase lemma depends on a separate operator library.
+
+@[expose] public section
 
 namespace OAI
 

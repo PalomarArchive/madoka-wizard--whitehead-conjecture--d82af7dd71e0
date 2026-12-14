@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.IncidenceTangent
+module
+
+public import OAI.GroupTheory.Kervaire.IncidenceTangent
+
+@[expose] public section
 
 namespace OAI
 

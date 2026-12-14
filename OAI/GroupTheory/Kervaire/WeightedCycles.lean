@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.MatrixShifts
+module
+
+public import OAI.GroupTheory.Kervaire.MatrixShifts
+
+@[expose] public section
 
 namespace OAI
 

@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.CurrentPullback
+module
+
+public import OAI.GroupTheory.Kervaire.CurrentPullback
+
+@[expose] public section
 
 namespace OAI
 

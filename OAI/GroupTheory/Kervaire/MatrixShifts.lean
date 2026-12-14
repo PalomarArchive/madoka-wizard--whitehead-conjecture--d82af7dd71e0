@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.MatrixTrace
+module
+
+public import OAI.GroupTheory.Kervaire.MatrixTrace
+
+@[expose] public section
 
 namespace OAI
 

@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.TraceCalculus
+module
+
+public import OAI.GroupTheory.Kervaire.TraceCalculus
+
+@[expose] public section
 
 namespace OAI
 

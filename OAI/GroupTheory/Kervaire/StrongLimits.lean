@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.ComponentFibers
+module
+
+public import OAI.GroupTheory.Kervaire.ComponentFibers
+
+@[expose] public section
 
 namespace OAI
 

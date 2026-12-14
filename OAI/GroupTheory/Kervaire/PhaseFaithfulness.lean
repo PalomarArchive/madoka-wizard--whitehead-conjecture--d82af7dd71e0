@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.WeightedCycles
+module
+
+public import OAI.GroupTheory.Kervaire.WeightedCycles
+
+@[expose] public section
 
 namespace OAI
 

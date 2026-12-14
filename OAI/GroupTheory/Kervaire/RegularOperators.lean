@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.PhaseGrids
+module
+
+public import OAI.GroupTheory.Kervaire.PhaseGrids
+
+@[expose] public section
 
 namespace OAI
 

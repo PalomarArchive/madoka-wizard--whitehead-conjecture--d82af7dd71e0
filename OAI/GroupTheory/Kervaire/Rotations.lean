@@ -1,5 +1,9 @@
 -- Only scalar rotations in turns are needed for finite matrices.
-import OAI.GroupTheory.Kervaire.Imports
+module
+
+public import OAI.GroupTheory.Kervaire.Imports
+
+@[expose] public section
 
 namespace OAI.KervaireSpectral
 noncomputable section

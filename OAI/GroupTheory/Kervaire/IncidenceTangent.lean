@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.IncidenceSpaces
+module
+
+public import OAI.GroupTheory.Kervaire.IncidenceSpaces
+
+@[expose] public section
 
 namespace OAI
 

@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.PhaseFaithfulness
+module
+
+public import OAI.GroupTheory.Kervaire.PhaseFaithfulness
+
+@[expose] public section
 
 namespace OAI
 

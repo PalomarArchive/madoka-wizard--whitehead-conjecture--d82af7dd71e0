@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.RegularOperators
+module
+
+public import OAI.GroupTheory.Kervaire.RegularOperators
+
+@[expose] public section
 
 namespace OAI
 

@@ -1,5 +1,9 @@
-import OAI.GroupTheory.Kervaire.PhaseSubadditivity
-import OAI.GroupTheory.Kervaire.Rotations
+module
+
+public import OAI.GroupTheory.Kervaire.PhaseSubadditivity
+public import OAI.GroupTheory.Kervaire.Rotations
+
+@[expose] public section
 
 namespace OAI
 

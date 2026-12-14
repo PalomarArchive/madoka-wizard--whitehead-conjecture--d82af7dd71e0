@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.UnitaryHomotopy
+module
+
+public import OAI.GroupTheory.Kervaire.UnitaryHomotopy
+
+@[expose] public section
 
 namespace OAI
 

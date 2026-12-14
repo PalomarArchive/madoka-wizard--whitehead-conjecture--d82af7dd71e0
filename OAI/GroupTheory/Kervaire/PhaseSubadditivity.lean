@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.SpectralApproximation
+module
+
+public import OAI.GroupTheory.Kervaire.SpectralApproximation
+
+@[expose] public section
 
 namespace OAI
 

@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.Circles
+module
+
+public import OAI.GroupTheory.Kervaire.Circles
+
+@[expose] public section
 
 namespace OAI
 

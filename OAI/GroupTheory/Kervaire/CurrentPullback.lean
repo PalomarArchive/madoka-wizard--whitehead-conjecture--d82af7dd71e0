@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.HaarCurrents
+module
+
+public import OAI.GroupTheory.Kervaire.HaarCurrents
+
+@[expose] public section
 
 namespace OAI
 

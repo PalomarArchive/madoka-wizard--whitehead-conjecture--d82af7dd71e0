@@ -1,5 +1,9 @@
 -- Only the flow lemmas are used in the multi-row proof.
-import OAI.GroupTheory.Kervaire.Imports
+module
+
+public import OAI.GroupTheory.Kervaire.Imports
+
+@[expose] public section
 
 namespace OAI
 

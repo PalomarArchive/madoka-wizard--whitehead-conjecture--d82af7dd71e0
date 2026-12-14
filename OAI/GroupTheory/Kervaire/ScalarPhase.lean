@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.SpectralLogarithm
+module
+
+public import OAI.GroupTheory.Kervaire.SpectralLogarithm
+
+@[expose] public section
 
 namespace OAI
 

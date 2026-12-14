@@ -1,8 +1,12 @@
 -- The scalar tensor lemmas from FixedSpaces and Traversal are isolated
 -- here to keep the finite-dimensional part independent of spectral theory.
-import OAI.GroupTheory.Kervaire.MixingOperators
-import OAI.GroupTheory.Kervaire.Traversal
-import OAI.GroupTheory.Kervaire.FixedSpaces
+module
+
+public import OAI.GroupTheory.Kervaire.MixingOperators
+public import OAI.GroupTheory.Kervaire.Traversal
+public import OAI.GroupTheory.Kervaire.FixedSpaces
+
+@[expose] public section
 
 namespace OAI
 noncomputable section

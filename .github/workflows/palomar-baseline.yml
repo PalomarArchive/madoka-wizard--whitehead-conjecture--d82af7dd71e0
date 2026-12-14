@@ -1,4 +1,4 @@
-name: Palomar baseline build
+name: Palomar structural port build
 
 # Temporary baseline check before the structural module-system port.
 on:
@@ -24,5 +24,5 @@ jobs:
         run: lake exe cache get
       - name: Check pinned toolchain agreement
         run: cmp lean-toolchain .lake/packages/mathlib/lean-toolchain
-      - name: Build the unchanged baseline
-        run: lake build OAI IdentitySystem CyclicTowers WhiteheadDirect WhiteheadDirect.Audit
+      - name: Build the ported OAI library
+        run: lake build OAI

@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.CurrentExistence
+module
+
+public import OAI.GroupTheory.Kervaire.CurrentExistence
+
+@[expose] public section
 
 namespace OAI
 

@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.Suppression
+module
+
+public import OAI.GroupTheory.Kervaire.Suppression
+
+@[expose] public section
 
 namespace OAI
 

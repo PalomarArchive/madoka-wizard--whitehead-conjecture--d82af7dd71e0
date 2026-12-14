@@ -1,6 +1,10 @@
-import OAI.GroupTheory.Kervaire.ComponentFibers
+module
+
+public import OAI.GroupTheory.Kervaire.ComponentFibers
 
 -- Local excerpt: only the geometry independent of the relator is used.
+
+@[expose] public section
 
 namespace OAI
 

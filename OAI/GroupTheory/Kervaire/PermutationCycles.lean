@@ -1,6 +1,10 @@
-import OAI.GroupTheory.Kervaire.Imports
+module
+
+public import OAI.GroupTheory.Kervaire.Imports
 
 -- Standalone import for the finite permutation lemmas.
+
+@[expose] public section
 
 namespace OAI
 

@@ -1,4 +1,8 @@
-import OAI.GroupTheory.Kervaire.VertexJoin
+module
+
+public import OAI.GroupTheory.Kervaire.VertexJoin
+
+@[expose] public section
 
 namespace OAI
 
