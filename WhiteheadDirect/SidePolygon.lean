@@ -32,7 +32,7 @@ theorem maps (j : Σ j : Fin C.j, Fin (C.k j)) (z : Disk 2) :
       R.disks.chart j.1 z := by
   apply Subtype.ext
   change m.f (chart (m.sideStage A) (C.faceEquiv j) z).val = (R.disks.chart j.1 z).val
-  rw [m.sideChart,C.faceEquiv_val,R.charts,P.maps]
+  erw [m.sideChart,C.faceEquiv_val,R.charts,P.maps]
 
 def label (i : Fin C.d) : C(I,(P.tgt.sideStage _ _ (P.side_support A)).carrier) :=
   if (C.dir i).2 then (incl R.disks.lower).comp (R.b.edge (C.dir i).1).toContinuousMap
@@ -81,7 +81,7 @@ theorem sides (j : Σ j : Fin C.j, Fin (C.k j)) (s t : I) (hs : s = 0 ∨ s = 1 
   apply Subtype.ext
   change (chart (m.sideStage A) (C.faceEquiv j) _).val =
     (chart (m.sideStage A) (C.faceEquiv j) _).val
-  rw [m.sideChart,m.sideChart,C.faceEquiv_val]
+  erw [m.sideChart,m.sideChart,C.faceEquiv_val]
   exact P.sides _ s t hs
 
 def source : SourceData (C.model ess ca res) where

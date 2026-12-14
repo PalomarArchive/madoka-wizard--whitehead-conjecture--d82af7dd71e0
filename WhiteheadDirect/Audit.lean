@@ -10,8 +10,8 @@ run_cmd do
   let env ← getEnv
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
   for root in #[`WhiteheadDirect, `CyclicTowers, `IdentitySystem, `OAI] do
-    let mut modules := 0
-    let mut declarations := 0
+    let mut modules : Nat := 0
+    let mut declarations : Nat := 0
     for name in env.header.moduleNames, data in env.header.moduleData do
       if root.isPrefixOf name then
         modules := modules + 1

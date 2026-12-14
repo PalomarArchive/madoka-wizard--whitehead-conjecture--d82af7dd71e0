@@ -86,11 +86,11 @@ def table : PullWalk m (m.sideStage A) (Fin C.v) (Fin C.e) (Fin C.d) (Fin C.b)
   path j i s := chart (m.sideStage A) (C.faceEquiv ⟨j,i⟩) (Rose.square s 0)
   closed j i := by
     apply Subtype.ext
-    rw [m.sideChart,m.sideChart,C.faceEquiv_val]
+    erw [m.sideChart,m.sideChart,C.faceEquiv_val]
     exact P.sides _ 1 0 (.inr (.inl rfl))
   follows j i p u v word t s time a eq := by
     apply Subtype.ext
-    rw [m.sideChart,C.faceEquiv_val,C.walk_val,eq]
+    erw [m.sideChart,C.faceEquiv_val,C.walk_val,eq]
     exact P.bottom (C.face j).val (C.copy j i).val p u v word t s time
 
 variable (ess : m.Essential) (ca : ConnectedSpace A)

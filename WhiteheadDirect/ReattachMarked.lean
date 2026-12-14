@@ -97,8 +97,11 @@ private theorem marked_mem (x : T.disks.lower) :
     rw [hh]
     exact Subtype.property _
 
-def markedMap : C(T.disks.lower,EdgeMap.graph T.markedStage.carrier) :=
-  ⟨fun x => ⟨_,T.marked_mem x⟩,(continuous_subtype_val.subtype_mk _).subtype_mk _⟩
+def markedMap : C(T.disks.lower,EdgeMap.graph T.markedStage.carrier) := by
+  refine ⟨fun x => ⟨_,T.marked_mem x⟩,?_⟩
+  apply Continuous.subtype_mk
+  apply Continuous.subtype_mk
+  exact continuous_subtype_val
 
 theorem markedBijective : Function.Bijective T.markedMap := by
   constructor

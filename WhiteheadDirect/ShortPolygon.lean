@@ -64,11 +64,11 @@ theorem bottom (j : Fin N.faces) (k : Fin (N.X.k j)) (p : Fin N.positions)
   let f := fun p => (N.position p).val
   have old : (P.tgt.positions (N.face j).val).filter (keepPos m L) =
       u.map f ++ f p :: v.map f := by
-    rw [← A.words,word,List.map_append,List.map_cons]
+    erw [← A.words j,word,List.map_append,List.map_cons]
   have scale : (s : ℝ) *
       (((P.tgt.positions (N.face j).val).filter (keepPos m L)).length : ℝ) =
       ((v.map f).length : ℝ) + (t : ℝ) := by
-    rw [← A.words,List.length_map,List.length_map]
+    erw [← A.words j,List.length_map,List.length_map]
     exact time
   have own := (A.tgt.owner j p).mp (by
     rw [word]
@@ -77,7 +77,7 @@ theorem bottom (j : Fin N.faces) (k : Fin (N.X.k j)) (p : Fin N.positions)
     change N.X.owner p = j at own
     rw [own]
     exact k.isLt
-  rw [N.walk_eq,A.lifted p k.val bound]
+  erw [N.walk_eq (N.disks.endAt p k.val) t,A.lifted p k.val bound]
   let r := finCongr (N.copies j) k
   exact (S.src_chart ⟨(N.face j).val,r⟩ (N.face j).property _).trans
     (congrArg S.sourceHomeo ((S.disk _ (N.face j).property).bottom r (f p)
@@ -116,7 +116,7 @@ def polygon : Polygon N.model where
   signed i t := by
     change S.targetHomeo (P.targetProj F L h (P.src.label (N.oldDir i) t)) =
       (A.tgt.marking.b.edge (N.X.letter i) (if (N.X.direction i).2 then t else unitInterval.symm t)).val
-    rw [A.edges,P.signed]
+    erw [A.edges (N.X.letter i),P.signed]
     simp only [oldDir,CyclicTowers.Counting.Diagram.letter,Equiv.apply_symm_apply]
 
 end Alignment

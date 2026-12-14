@@ -76,12 +76,14 @@ theorem rightTarget (d : Scale (P.expandWords H) (m.newKeep i H)) :
     change (N.B.b.asGraph sign).path l t = _
     rw [Rose.Bouquet.asGraph_path]
     simp [sign,hl]
+    rfl
   have join (t) : f (T.G.path (.inr ()) t) =
       N.B.b.edge (m.X.letter i) (if (m.X.direction i).2 then t else σ t) := by
     refine (g.keep ⟨.inr (),m.baseNew_mem_inr i H hi ho ()⟩ t).trans ?_
     change (N.B.b.asGraph sign).path (m.X.letter i) t = _
     rw [Rose.Bouquet.asGraph_path]
     simp [sign]
+    rfl
   have erase (t) : f (T.G.path (.inl (m.X.letter i)) t) = N.B.pt :=
     g.erase ⟨_,(m.baseNew_mem_inl i H hi ho _).mpr rfl⟩ t
   obtain ⟨r,low,chart,forest⟩ := T.drop g N.B.disks (Homeomorph.refl _)

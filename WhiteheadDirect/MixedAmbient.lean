@@ -23,7 +23,8 @@ private theorem mixedRead (l : List (Fin m.positions)) :
   have he (p : Fin m.positions) :
       FreeGroup.map (fun x : Option (Fin m.letters) => x.getD (m.X.letter i))
         (Plan.letter (m.mixedStart i H (.inl p))) = WhiteheadDirect.signed m.X (m.W.start p) := by
-    simp only [mixedStart,Plan.letter,WhiteheadDirect.signed]
+    rw [mixedStart]
+    simp only [Plan.letter,WhiteheadDirect.signed]
     split <;> simp only [map_inv,FreeGroup.map.of,m.rename_getD]
   induction l with
   | nil => simp [readWord]

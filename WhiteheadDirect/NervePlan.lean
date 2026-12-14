@@ -111,21 +111,15 @@ def plan : Plan I (Edge V φ) C.L C.J (C.J × Fin 3) (Face V φ) where
 
 @[simp] theorem plan_ab (j : C.J) (k : Fin (C.plan.k j)) :
     C.plan.ends (j,0) k.val = ((C.plan.face ⟨j,k⟩).ab,true) := by
-  change ((C.atCopy j k.val).ab,true) = _
-  rw [C.atCopy_eq]
-  rfl
+  exact congrArg (fun a : Face V φ => (a.ab,true)) (C.atCopy_eq j k)
 
 @[simp] theorem plan_bc (j : C.J) (k : Fin (C.plan.k j)) :
     C.plan.ends (j,1) k.val = ((C.plan.face ⟨j,k⟩).bc,true) := by
-  change ((C.atCopy j k.val).bc,true) = _
-  rw [C.atCopy_eq]
-  rfl
+  exact congrArg (fun a : Face V φ => (a.bc,true)) (C.atCopy_eq j k)
 
 @[simp] theorem plan_ca (j : C.J) (k : Fin (C.plan.k j)) :
     C.plan.ends (j,2) k.val = ((C.plan.face ⟨j,k⟩).ac,false) := by
-  change ((C.atCopy j k.val).ac,false) = _
-  rw [C.atCopy_eq]
-  rfl
+  exact congrArg (fun a : Face V φ => (a.ac,false)) (C.atCopy_eq j k)
 
 @[simp] theorem plan_face_image (j : C.J) (k : Fin (C.plan.k j)) :
     C.image (C.plan.face ⟨j,k⟩) = j := C.faces_image j k
