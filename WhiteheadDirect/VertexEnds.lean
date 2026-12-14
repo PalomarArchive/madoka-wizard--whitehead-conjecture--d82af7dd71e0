@@ -1,5 +1,7 @@
-import WhiteheadDirect.OrientedEdge
-import WhiteheadDirect.Period
+module
+
+public import WhiteheadDirect.OrientedEdge
+public import WhiteheadDirect.Period
 
 /-!
 # Vertex incidence in a connected two-complex
@@ -8,6 +10,8 @@ A discrete-valued map on the graph extends over each two-cell by the
 constant value on its boundary. Hence a connected space with an edge
 cannot have an isolated vertex.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology CyclicTowers.CWStage
 open OAI.EilenbergGanea.CWCollar

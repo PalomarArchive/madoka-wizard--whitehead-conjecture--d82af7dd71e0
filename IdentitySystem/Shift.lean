@@ -1,7 +1,11 @@
-import IdentitySystem.AlgebraImports
+module
+
+public import IdentitySystem.AlgebraImports
 
 /-! A finite weighted permutation over a possibly noncommutative semiring.
 Only the mixer entries have to commute with the corresponding weights. -/
+@[expose] public section
+
 namespace IdentitySystem.Diagrams
 
 variable {D A : Type*} [DecidableEq D] [Semiring A] (σ : Equiv.Perm D) (U : D → A)

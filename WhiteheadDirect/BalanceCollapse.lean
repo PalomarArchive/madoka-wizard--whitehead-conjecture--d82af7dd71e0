@@ -1,4 +1,6 @@
-import WhiteheadDirect.Balance
+module
+
+public import WhiteheadDirect.Balance
 
 /-!
 # Deletion on presentations
@@ -9,6 +11,8 @@ trivial group and injective integral boundary, the remaining relators still
 have independent boundaries. This proves the algebraic part of the collapse
 in §2, including the case of an infinite ambient presentation.
 -/
+
+@[expose] public section
 
 open CyclicTowers.Counting CyclicTowers.Presentation
 
@@ -148,7 +152,7 @@ section Subfamily
 
 variable {J A : Type} (q : J → FreeGroup A) (F : Finset J) (L : Finset A)
 
-private def splitAlphabet (L : Finset A) : L ⊕ {a : A // a ∉ L} ≃ A := by
+def splitAlphabet (L : Finset A) : L ⊕ {a : A // a ∉ L} ≃ A := by
   classical
   exact Equiv.sumCompl (fun a => a ∈ L)
 
@@ -160,12 +164,12 @@ all the unselected faces. -/
 def deleted : {j : J // j ∉ F} → FreeGroup {a : A // a ∉ L} :=
   erase ∘ remaining q F L
 
-private def rename {B : Type} (a : B ≃ A) : FreeGroup B ≃* FreeGroup A :=
+def rename {B : Type} (a : B ≃ A) : FreeGroup B ≃* FreeGroup A :=
   MonoidHom.toMulEquiv (FreeGroup.map a) (FreeGroup.map a.symm)
     (by refine FreeGroup.ext_hom _ _ fun b => ?_; simp)
     (by refine FreeGroup.ext_hom _ _ fun b => ?_; simp)
 
-private def splitEquiv (s : F → FreeGroup L)
+def splitEquiv (s : F → FreeGroup L)
     (compat : ∀ j, FreeGroup.map (Subtype.val : L → A) (s j) = q j.val) :
     Old (combined s (remaining q F L)) ≃* Old q := by
   let e := splitAlphabet F

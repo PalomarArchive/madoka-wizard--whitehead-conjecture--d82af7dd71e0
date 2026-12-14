@@ -1,4 +1,6 @@
-import IdentitySystem
+module
+
+public import IdentitySystem
 
 /-!
 # Reading words as lists of signed variables
@@ -7,6 +9,8 @@ A letter records a single occurrence and the coefficient following it.
 The leading coefficient of a nonempty reading can be moved to the end by
 conjugation, which preserves the exponent matrix and the normal closure.
 -/
+
+@[expose] public section
 
 namespace IdentitySystem
 noncomputable section

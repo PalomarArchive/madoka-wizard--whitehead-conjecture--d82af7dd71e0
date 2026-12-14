@@ -1,6 +1,10 @@
-import CyclicTowers.DiskPort
-import CyclicTowers.CWStage
-import CyclicTowers.Pullback
+module
+
+public import CyclicTowers.DiskPort
+public import CyclicTowers.CWStage
+public import CyclicTowers.Pullback
+@[expose] public section
+
 open Set Topology Metric
 open scoped unitInterval
 

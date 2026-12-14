@@ -1,4 +1,6 @@
-import OAI.GroupTheory.Kervaire.ScalarOperators
+module
+
+public import OAI.GroupTheory.Kervaire.ScalarOperators
 
 /-!
 The phase bound on an arbitrary finite set of darts. The entry conditions
@@ -6,6 +8,8 @@ express the interaction between the disk permutation and the scalar mixer.
 Adapted from OpenAI's Kervaire.MixingOperators and Kervaire.Traversal
 (Apache 2.0), replacing the single row by the forward entry identities.
 -/
+@[expose] public section
+
 noncomputable section
 namespace IdentitySystem.Diagrams
 open OAI OAI.KervaireRegular OAI.KervaireSpectral OAI.KervaireMatrix OAI.KervaireFixed

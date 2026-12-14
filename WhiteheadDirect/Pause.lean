@@ -1,4 +1,6 @@
-import WhiteheadDirect.ConseqCorrection
+module
+
+public import WhiteheadDirect.ConseqCorrection
 
 /-!
 # Removing pauses from the bottom of a characteristic square
@@ -9,6 +11,8 @@ interpolation is strictly increasing. The only possible multiple fibres
 therefore lie on the bottom and are exactly the fibres of the given
 change of parameter.
 -/
+
+@[expose] public section
 
 open Set Metric Topology OAI.EilenbergGanea.CWCover
 open scoped unitInterval

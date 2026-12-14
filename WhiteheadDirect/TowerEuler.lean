@@ -1,6 +1,8 @@
-import WhiteheadDirect.Tower
-import WhiteheadDirect.Rational
-import CyclicTowers.Laurent
+module
+
+public import WhiteheadDirect.Tower
+public import WhiteheadDirect.Rational
+public import CyclicTowers.Laurent
 
 /-!
 # The positive finite top, with explicit cellular input
@@ -15,6 +17,8 @@ This module gives a conditional theorem. It does not construct the
 cellular boundary from singular homology or prove the presentation
 theorem for arbitrary CW complexes.
 -/
+
+@[expose] public section
 
 open Topology CyclicTowers.Topology CyclicTowers.Presentation CyclicTowers.Laurent
 

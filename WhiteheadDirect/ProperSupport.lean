@@ -1,6 +1,8 @@
-import WhiteheadDirect.Preimage
-import WhiteheadDirect.UnusedCell
-import WhiteheadDirect.VertexEnds
+module
+
+public import WhiteheadDirect.Preimage
+public import WhiteheadDirect.UnusedCell
+public import WhiteheadDirect.VertexEnds
 
 /-!
 # An essential map survives deletion of a contractible support
@@ -10,6 +12,8 @@ possibly on unused edges. Those edges are bridges since the source has
 no infinite cyclic quotient. Cutting them leaves maps into a contractible
 space. In particular a counterexample has a face.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open scoped unitInterval

@@ -1,5 +1,7 @@
-import WhiteheadDirect.MixedPlan
-import WhiteheadDirect.GraphIndexSpace
+module
+
+public import WhiteheadDirect.MixedPlan
+public import WhiteheadDirect.GraphIndexSpace
 
 /-!
 # Projection and section for parallel copies of mixed edges
@@ -8,6 +10,8 @@ Forgetting the distinction between an edge and its copy is continuous
 on the entire graph, as is inclusion via the originals. The interiors
 of the copies are exactly the extra points outside this section.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open scoped unitInterval

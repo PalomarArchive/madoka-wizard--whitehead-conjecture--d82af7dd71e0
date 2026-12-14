@@ -1,5 +1,7 @@
-import WhiteheadDirect.NervePlan
-import WhiteheadDirect.PlanMark
+module
+
+public import WhiteheadDirect.NervePlan
+public import WhiteheadDirect.PlanMark
 
 /-!
 # Restricting triangle relators to the image of a colouring
@@ -8,6 +10,8 @@ The relator traverses the sides ab, bc, ca, in that order. The group
 product is written in reverse order. Inclusion of the image letters
 therefore recovers the corresponding triangle of the whole nerve.
 -/
+
+@[expose] public section
 
 open Set
 namespace WhiteheadDirect.Nerve

@@ -1,14 +1,18 @@
-import WhiteheadDirect.GraphSpace
-import WhiteheadDirect.CollapseCharts
-import WhiteheadDirect.ConseqCells
-import WhiteheadDirect.PeriodArcs
-import WhiteheadDirect.EdgeMap
+module
+
+public import WhiteheadDirect.GraphSpace
+public import WhiteheadDirect.CollapseCharts
+public import WhiteheadDirect.ConseqCells
+public import WhiteheadDirect.PeriodArcs
+public import WhiteheadDirect.EdgeMap
 
 /-!
 # Attaching disks to a parametrized graph
 
 The vertex, edge and disk charts must agree with the given data.
 -/
+
+@[expose] public section
 
 open Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCollar

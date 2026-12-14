@@ -1,6 +1,8 @@
-import WhiteheadDirect.TargetData
-import WhiteheadDirect.SourceData
-import WhiteheadDirect.WordCycle
+module
+
+public import WhiteheadDirect.TargetData
+public import WhiteheadDirect.SourceData
+public import WhiteheadDirect.WordCycle
 
 /-!
 # Polygonal markings of a numbered model
@@ -11,6 +13,8 @@ oriented source edges on equal subintervals, and the other three sides
 are constant. The list records factors in the fundamental group, whose
 multiplication reads concatenated paths in reverse order.
 -/
+
+@[expose] public section
 
 open Topology CyclicTowers.Topology OAI.EilenbergGanea.CWCover
 open scoped unitInterval

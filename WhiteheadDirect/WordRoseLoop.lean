@@ -1,7 +1,9 @@
-import WhiteheadDirect.WordRoseData
-import WhiteheadDirect.ReadIntervals
-import WhiteheadDirect.GlueIntervals
-import WhiteheadDirect.RimSlide
+module
+
+public import WhiteheadDirect.WordRoseData
+public import WhiteheadDirect.ReadIntervals
+public import WhiteheadDirect.GlueIntervals
+public import WhiteheadDirect.RimSlide
 
 /-!
 # Attaching maps of signed words
@@ -10,6 +12,8 @@ Glue each directed edge into the interval determined by its suffix in
 the word. The same parametrization computes the fundamental-group
 class and gives a continuous map on the full boundary square.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval

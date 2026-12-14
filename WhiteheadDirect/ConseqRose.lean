@@ -1,4 +1,6 @@
-import WhiteheadDirect.ConseqCells
+module
+
+public import WhiteheadDirect.ConseqCells
 
 /-!
 # An elementary contraction criterion for presentation spaces
@@ -10,6 +12,8 @@ The integral inverse of the exponent matrix prescribes a correcting
 loop on every generator. The construction below uses actual characteristic
 maps, and does not infer a marking from abstract cell counts.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology CyclicTowers.Presentation
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

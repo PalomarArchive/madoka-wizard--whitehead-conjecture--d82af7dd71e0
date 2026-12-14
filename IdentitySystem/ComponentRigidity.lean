@@ -1,8 +1,12 @@
-import IdentitySystem.Marked
-import IdentitySystem.Planar
+module
+
+public import IdentitySystem.Marked
+public import IdentitySystem.Planar
 
 /-! Extract a closed diagram from any component covered by row disks.
 All indices retain their original row-dependent lengths. -/
+@[expose] public section
+
 noncomputable section
 namespace IdentitySystem.Diagrams
 

@@ -1,4 +1,6 @@
-import WhiteheadDirect.SimplicialMap
+module
+
+public import WhiteheadDirect.SimplicialMap
 
 /-!
 # Closed embeddings of full simplicial subcomplexes
@@ -7,6 +9,8 @@ The preimage of a generating simplex under a full inclusion is contained
 in a single simplex. This reduces the closed map test to compact subsets
 of individual simplices, including for complexes with infinitely many faces.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped Classical

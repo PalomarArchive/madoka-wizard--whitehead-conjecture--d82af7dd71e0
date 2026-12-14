@@ -1,7 +1,9 @@
-import WhiteheadDirect.Mesh
-import WhiteheadDirect.AmbientEmbedding
-import WhiteheadDirect.NerveAmbient
-import WhiteheadDirect.TriangleBoundary
+module
+
+public import WhiteheadDirect.Mesh
+public import WhiteheadDirect.AmbientEmbedding
+public import WhiteheadDirect.NerveAmbient
+public import WhiteheadDirect.TriangleBoundary
 
 /-!
 # Embedding a nerve presentation in an ambient mesh
@@ -10,6 +12,8 @@ A strictly increasing refinement on vertices preserves the ordering of
 each edge and each triangle. It therefore takes each oriented triangle
 word exactly to the corresponding mesh word, with no change of basepoint.
 -/
+
+@[expose] public section
 
 open CyclicTowers.Presentation
 namespace WhiteheadDirect.Mesh

@@ -1,4 +1,6 @@
-import WhiteheadDirect.TopologyImports
+module
+
+public import WhiteheadDirect.TopologyImports
 
 /-!
 # Surjectivity on fundamental groups from an open cover
@@ -9,6 +11,8 @@ a path and its reverse. The resulting segments have lifts up to relative
 homotopy because the preimages are path connected and the target sets
 are simply connected.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval

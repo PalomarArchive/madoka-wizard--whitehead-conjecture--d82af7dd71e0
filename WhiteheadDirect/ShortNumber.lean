@@ -1,5 +1,7 @@
-import WhiteheadDirect.ShortIndices
-import WhiteheadDirect.ShortAlignment
+module
+
+public import WhiteheadDirect.ShortIndices
+public import WhiteheadDirect.ShortAlignment
 
 /-!
 # Completing the cellular collapse
@@ -8,6 +10,8 @@ The contracted support is proper in the essential case. A surviving
 word then gives an edge, so connectedness detects every vertex as an
 endpoint. The remaining fields follow from the common numbering.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 noncomputable section
 namespace WhiteheadDirect.Model.Polygon.Shortened

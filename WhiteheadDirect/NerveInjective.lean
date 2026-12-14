@@ -1,4 +1,6 @@
-import WhiteheadDirect.NerveCharts
+module
+
+public import WhiteheadDirect.NerveCharts
 
 /-!
 # Uniqueness of open cells in the geometric nerve
@@ -8,6 +10,8 @@ positive. Hence its vertices are contained in those of any other
 simplex representing that point. The strict colour ordering fixes
 their order when the dimensions agree.
 -/
+
+@[expose] public section
 
 open Set Topology
 open OAI.EilenbergGanea.CWCover

@@ -1,6 +1,8 @@
-import WhiteheadDirect.NerveRealize
-import WhiteheadDirect.NerveOnto
-import WhiteheadDirect.NerveInjective
+module
+
+public import WhiteheadDirect.NerveRealize
+public import WhiteheadDirect.NerveOnto
+public import WhiteheadDirect.NerveInjective
 
 /-!
 # The homeomorphism from a triangular plan to its geometric nerve
@@ -8,6 +10,8 @@ import WhiteheadDirect.NerveInjective
 Open cells are distinguished by support. The bound on multiplicity
 ensures that every point of the nerve belongs to one of these cells.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

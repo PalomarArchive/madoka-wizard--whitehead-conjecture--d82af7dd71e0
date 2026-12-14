@@ -1,5 +1,7 @@
-import WhiteheadDirect.RelativeAttach
-import WhiteheadDirect.AttachEquiv
+module
+
+public import WhiteheadDirect.RelativeAttach
+public import WhiteheadDirect.AttachEquiv
 
 /-!
 # Restricting a change of attaching maps to subspaces
@@ -9,6 +11,8 @@ membership identifies the retained disks. These two tests also give the
 closed set criterion for the target subspace. Restricting the tracks then
 gives an equivalence of the two restricted attachments.
 -/
+
+@[expose] public section
 
 open Set Metric Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
@@ -21,14 +25,14 @@ variable {X Y J : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {a : Attachment X J 2} {b : Attachment Y J 2} (E : AttachEquiv a b)
     {A : Set X} {B : Set Y}
 
-private theorem reindex_quotient {P Q : J → Prop} (d : Attachment Y (Subtype Q) 2)
+theorem reindex_quotient {P Q : J → Prop} (d : Attachment Y (Subtype Q) 2)
     (eq : ∀ j, P j ↔ Q j) :
     IsQuotientMap (Sum.elim (Subtype.val : d.lower → Y)
       (fun p : Σ _ : Subtype P, Disk 2 => d.chart ⟨p.1.val,(eq _).mp p.1.property⟩ p.2)) := by
   cases (funext fun j => propext (eq j))
   exact d.quotient
 
-private def reindex {P Q : J → Prop} (d : Attachment Y (Subtype Q) 2)
+def reindex {P Q : J → Prop} (d : Attachment Y (Subtype Q) 2)
     (eq : ∀ j, P j ↔ Q j) : Attachment Y (Subtype P) 2 where
   lower := d.lower
   closed_lower := d.closed_lower

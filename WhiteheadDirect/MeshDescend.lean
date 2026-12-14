@@ -1,5 +1,7 @@
-import WhiteheadDirect.Prism
-import WhiteheadDirect.FlatCover
+module
+
+public import WhiteheadDirect.Prism
+public import WhiteheadDirect.FlatCover
 
 /-!
 # Descent of integer weights through an open refinement
@@ -10,6 +12,8 @@ Subtracting the difference of these potentials from the cone on a
 double overlap gives a well-defined locally constant weight. The overlap
 is preconnected, so one integer suffices for the whole overlap.
 -/
+
+@[expose] public section
 
 open Set Topology
 namespace WhiteheadDirect.Mesh.Cocycle

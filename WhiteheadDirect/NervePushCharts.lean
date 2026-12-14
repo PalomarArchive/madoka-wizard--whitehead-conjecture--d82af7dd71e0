@@ -1,5 +1,7 @@
-import WhiteheadDirect.NervePush
-import WhiteheadDirect.NerveCharts
+module
+
+public import WhiteheadDirect.NervePush
+public import WhiteheadDirect.NerveCharts
 
 /-!
 # Colouring preserves barycentric charts
@@ -8,6 +10,8 @@ A coordinate concentrated at a vertex goes to the same coordinate
 at its colour. Finite sums therefore preserve both the oriented
 edge parameter and the coordinates of the entire triangle.
 -/
+
+@[expose] public section
 
 open Set OAI.EilenbergGanea.CWCover
 open scoped unitInterval Classical

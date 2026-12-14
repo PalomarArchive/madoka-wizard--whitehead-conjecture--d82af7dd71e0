@@ -1,7 +1,11 @@
-import WhiteheadDirect
+module
+
+public import WhiteheadDirect
 
 /-! Inspect the definitions, theorem statements and axiom dependencies
 of the main results with `lake env lean Audit.lean`. -/
+
+@[expose] public section
 
 #print CyclicTowers.Topology.DimLETwo
 #print CyclicTowers.Topology.Aspherical

@@ -1,6 +1,8 @@
-import WhiteheadDirect.MixedPlan
-import WhiteheadDirect.Bigon
-import WhiteheadDirect.PlanSpace
+module
+
+public import WhiteheadDirect.MixedPlan
+public import WhiteheadDirect.Bigon
+public import WhiteheadDirect.PlanSpace
 
 /-!
 # The two arcs of each added bigon and the old disk boundaries
@@ -8,6 +10,8 @@ import WhiteheadDirect.PlanSpace
 Both parallel edges are oriented using the positive direction of their
 common label. The left arc is traversed backwards in the attaching word.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

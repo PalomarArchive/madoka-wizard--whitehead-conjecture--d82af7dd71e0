@@ -1,4 +1,6 @@
-import WhiteheadDirect.Geometry
+module
+
+public import WhiteheadDirect.Geometry
 
 /-!
 # The geometric nerve of a finite family
@@ -6,6 +8,8 @@ import WhiteheadDirect.Geometry
 A point has nonnegative barycentric coordinates, of total weight one.
 Its positive coordinates index a family of sets with a common point.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval

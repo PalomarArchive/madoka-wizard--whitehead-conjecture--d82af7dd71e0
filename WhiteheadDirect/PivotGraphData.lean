@@ -1,5 +1,7 @@
-import WhiteheadDirect.PivotExpandData
-import WhiteheadDirect.GraphDrop
+module
+
+public import WhiteheadDirect.PivotExpandData
+public import WhiteheadDirect.GraphDrop
 
 /-!
 # Edges and vertices of the two projections of a pivot
@@ -9,6 +11,8 @@ projection take the quotient identifying both ends of each old edge
 labelled by the pivot letter. This quotients by the entire connected
 component, even when pivot edges meet.
 -/
+
+@[expose] public section
 
 open Set
 noncomputable section

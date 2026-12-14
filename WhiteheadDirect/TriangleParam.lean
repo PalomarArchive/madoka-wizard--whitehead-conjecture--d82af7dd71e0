@@ -1,5 +1,7 @@
-import WhiteheadDirect.TriangleCoordinates
-import WhiteheadDirect.RimSlide
+module
+
+public import WhiteheadDirect.TriangleCoordinates
+public import WhiteheadDirect.RimSlide
 
 /-!
 # A triangle parametrized by a characteristic square
@@ -10,6 +12,8 @@ weights at B and C, and the transverse coordinate divides that weight
 between them.
 -/
 
+@[expose] public section
+
 open Set Metric Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval
@@ -17,14 +21,14 @@ noncomputable section
 namespace WhiteheadDirect.Triangle
 open Rose Coordinates
 
-private def radius : C(Disk 2,ℝ) :=
+def radius : C(Disk 2,ℝ) :=
   ⟨fun z => rad (U z) (Vt z),by
     have hu := continuous_subtype_val.comp continuous_U
     have hv := continuous_subtype_val.comp continuous_Vt
     unfold rad height
     fun_prop⟩
 
-private def ratio : C(Disk 2,ℝ) :=
+def ratio : C(Disk 2,ℝ) :=
   ⟨fun z => transverse (radius z) (U z),by
     have hu := continuous_subtype_val.comp continuous_U
     unfold transverse skew

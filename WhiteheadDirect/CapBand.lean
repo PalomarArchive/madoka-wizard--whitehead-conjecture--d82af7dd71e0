@@ -1,4 +1,6 @@
-import WhiteheadDirect.CapCore
+module
+
+public import WhiteheadDirect.CapCore
 
 /-!
 # The annulus in the simplicial mapping cylinder
@@ -8,6 +10,8 @@ the two letters on the outer edge coincide, the whole strip is one
 triangle with its outer interval collapsed. Its interior remains
 injectively parametrized.
 -/
+@[expose] public section
+
 open Set Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval Classical

@@ -1,4 +1,6 @@
-import CyclicTowers.CombinatoricsImports
+module
+
+public import CyclicTowers.CombinatoricsImports
 
 /-!
 # Simultaneous bipolar orders on nested finite graphs (Lemma 5.1)
@@ -12,6 +14,8 @@ external neighbour, so we can recurse. At each step every previously
 visited component supplies an earlier neighbour and its remainder stays
 connected. All graph conditions are on finite cuts.
 -/
+
+@[expose] public section
 
 open Finset
 namespace CyclicTowers.Bipolar

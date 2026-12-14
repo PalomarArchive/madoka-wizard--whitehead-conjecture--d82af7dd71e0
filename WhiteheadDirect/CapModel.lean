@@ -1,5 +1,7 @@
-import WhiteheadDirect.CapBoundary
-import WhiteheadDirect.CapDisjoint
+module
+
+public import WhiteheadDirect.CapBoundary
+public import WhiteheadDirect.CapDisjoint
 
 /-!
 # A simplicial realization of all the attached disks
@@ -8,6 +10,8 @@ Checking the radial seams gives a genuine CW attachment. Old vertices
 on a disk already occur on the boundary loop. Every interior point has
 at least one positive coordinate at a vertex private to this disk.
 -/
+@[expose] public section
+
 open Set Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval Classical

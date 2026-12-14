@@ -1,9 +1,11 @@
-import WhiteheadDirect.Moves
-import WhiteheadDirect.PivotLeftSquare
-import WhiteheadDirect.PivotRightSquare
-import WhiteheadDirect.PivotNumber
-import WhiteheadDirect.PivotAmbient
-import WhiteheadDirect.Split
+module
+
+public import WhiteheadDirect.Moves
+public import WhiteheadDirect.PivotLeftSquare
+public import WhiteheadDirect.PivotRightSquare
+public import WhiteheadDirect.PivotNumber
+public import WhiteheadDirect.PivotAmbient
+public import WhiteheadDirect.Split
 
 /-!
 # The Whitehead move on a marked polygonal map
@@ -14,6 +16,8 @@ source we collapse each component over the pivot edge to one vertex.
 The new numbering uses the surviving occurrences and one additional
 position per crossing turn.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

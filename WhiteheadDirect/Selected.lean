@@ -1,6 +1,10 @@
-import WhiteheadDirect.RoseCW
+module
+
+public import WhiteheadDirect.RoseCW
 
 /-! Geometric support of selected letters and relators in a marked presentation. -/
+@[expose] public section
+
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

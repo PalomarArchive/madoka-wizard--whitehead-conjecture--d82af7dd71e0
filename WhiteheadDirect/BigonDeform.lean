@@ -1,4 +1,6 @@
-import WhiteheadDirect.ConseqCells
+module
+
+public import WhiteheadDirect.ConseqCells
 
 /-!
 # Fibrewise contraction of a family of bigons
@@ -8,6 +10,8 @@ time. The moving points are disjoint from the section and have unique
 bigon coordinates. All identifications take place on the fixed part, so
 the tracks descend to a continuous homotopy on the whole space.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval

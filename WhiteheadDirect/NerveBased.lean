@@ -1,7 +1,9 @@
-import WhiteheadDirect.NerveDescend
-import WhiteheadDirect.NerveTracks
-import WhiteheadDirect.NervePushCharts
-import WhiteheadDirect.NerveRealize
+module
+
+public import WhiteheadDirect.NerveDescend
+public import WhiteheadDirect.NerveTracks
+public import WhiteheadDirect.NervePushCharts
+public import WhiteheadDirect.NerveRealize
 
 /-!
 # Descending through the one-vertex image
@@ -10,6 +12,8 @@ Only colours in the image need to move to a common point. All these
 vertices are joined in the image of the source nerve. The other
 vertices stay fixed even when the target is disconnected.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

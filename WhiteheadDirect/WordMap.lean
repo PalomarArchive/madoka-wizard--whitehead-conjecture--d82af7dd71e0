@@ -1,5 +1,7 @@
-import WhiteheadDirect.GraphIndex
-import WhiteheadDirect.WordCycle
+module
+
+public import WhiteheadDirect.GraphIndex
+public import WhiteheadDirect.WordCycle
 
 /-!
 # From lifted boundary walks to the incidence arrays
@@ -8,6 +10,8 @@ Each walk comes with a closed parametrized boundary. Consecutive
 intervals meet, including the last and first intervals of each word.
 All flags and all turns are computed from the actual lifted walks.
 -/
+@[expose] public section
+
 open Topology CyclicTowers.Topology CyclicTowers.Counting
 open scoped unitInterval
 noncomputable section

@@ -1,4 +1,6 @@
-import IdentitySystem.AlgebraImports
+module
+
+public import IdentitySystem.AlgebraImports
 
 /-!
 # Group equations with identity exponent matrix
@@ -6,6 +8,8 @@ import IdentitySystem.AlgebraImports
 This module defines the coefficient map and the assertion `target`.
 The proof of `identity_target` is in `IdentitySystem.Main`.
 -/
+
+@[expose] public section
 
 namespace IdentitySystem
 noncomputable section

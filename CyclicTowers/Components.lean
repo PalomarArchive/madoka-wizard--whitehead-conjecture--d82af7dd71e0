@@ -1,4 +1,6 @@
-import CyclicTowers.Cut
+module
+
+public import CyclicTowers.Cut
 
 /-!
 # Components and the integrated combinatorial contradiction
@@ -6,6 +8,8 @@ import CyclicTowers.Cut
 We build the components from mathlib's `SimpleGraph.ConnectedComponent`.
 No input component partition or input vertex order is required.
 -/
+
+@[expose] public section
 
 open Finset CyclicTowers.Bipolar
 

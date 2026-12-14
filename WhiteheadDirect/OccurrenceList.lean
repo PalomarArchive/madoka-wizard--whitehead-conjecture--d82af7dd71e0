@@ -1,4 +1,6 @@
-import WhiteheadDirect.WordMap
+module
+
+public import WhiteheadDirect.WordMap
 
 /-!
 # Numbering occurrences without changing their order
@@ -6,6 +8,8 @@ import WhiteheadDirect.WordMap
 The old list on each retained face is a list of positions of the old
 diagram. The new indices biject onto its entries across all faces.
 -/
+@[expose] public section
+
 namespace WhiteheadDirect
 noncomputable section
 

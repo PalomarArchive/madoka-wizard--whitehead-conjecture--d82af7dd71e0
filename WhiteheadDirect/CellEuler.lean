@@ -1,6 +1,8 @@
-import WhiteheadDirect.CellRank
-import WhiteheadDirect.OriginalGraph
-import WhiteheadDirect.ProperSupport
+module
+
+public import WhiteheadDirect.CellRank
+public import WhiteheadDirect.OriginalGraph
+public import WhiteheadDirect.ProperSupport
 
 /-!
 # Positive Euler characteristic of the union of closed source faces
@@ -11,6 +13,8 @@ to the whole space. If the fundamental group has no infinite cyclic
 quotient, the extension lifts and the weight is a vertex gradient.
 Extending by zero lets us count just the edges and vertices of the faces.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

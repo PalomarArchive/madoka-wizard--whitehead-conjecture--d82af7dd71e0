@@ -1,4 +1,6 @@
-import WhiteheadDirect.BalanceCollapse
+module
+
+public import WhiteheadDirect.BalanceCollapse
 
 /-!
 # A parallel edge and its bigon
@@ -9,6 +11,8 @@ back to the old alphabet detects all the old coefficients, and one
 coordinate detects the remaining bigon coefficient. The argument
 applies to an infinite ambient presentation as well.
 -/
+
+@[expose] public section
 
 open CyclicTowers.Presentation
 

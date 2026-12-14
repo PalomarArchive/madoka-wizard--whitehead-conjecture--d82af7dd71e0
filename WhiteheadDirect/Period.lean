@@ -1,6 +1,8 @@
-import WhiteheadDirect.PeriodLift
-import WhiteheadDirect.PeriodArcs
-import CyclicTowers.DiskPort
+module
+
+public import WhiteheadDirect.PeriodLift
+public import WhiteheadDirect.PeriodArcs
+public import CyclicTowers.DiskPort
 
 /-!
 # The obstruction to filling a circle-valued boundary map
@@ -10,6 +12,8 @@ endpoints is an integer independent of the chosen lifts. If it vanishes
 the lifts agree on overlaps and glue to a real-valued map. Extending a
 linear homotopy from zero over the disk then gives the desired filling.
 -/
+
+@[expose] public section
 
 open Set Metric Topology
 open OAI.EilenbergGanea.CWCover

@@ -1,4 +1,6 @@
-import WhiteheadDirect.ConseqCorrection
+module
+
+public import WhiteheadDirect.ConseqCorrection
 
 /-!
 # Realizing homomorphisms from presentation complexes
@@ -8,6 +10,8 @@ map. Each square is filled by a relative path homotopy because its word
 is a relator. The only group generation hypothesis concerns the original
 presentation space and does not refer to any target or test map.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology CyclicTowers.Presentation
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

@@ -1,4 +1,6 @@
-import IdentitySystem
+module
+
+public import IdentitySystem
 
 /-!
 # An adjacent cancellable pair in a coefficient-valued outer word
@@ -8,6 +10,8 @@ of the tagged free product records the suffix coefficient of each letter
 as a free generator. Free reduction then locates an actual adjacent pair.
 This argument needs no normal-form theorem for HNN extensions.
 -/
+
+@[expose] public section
 
 namespace IdentitySystem.Pinch
 open Monoid Multiplicative

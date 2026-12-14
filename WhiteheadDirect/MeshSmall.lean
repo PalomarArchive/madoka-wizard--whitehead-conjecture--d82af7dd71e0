@@ -1,5 +1,7 @@
-import WhiteheadDirect.Mesh
-import WhiteheadDirect.NerveFactor
+module
+
+public import WhiteheadDirect.Mesh
+public import WhiteheadDirect.NerveFactor
 
 /-!
 # Finite subfamilies of covers of multiplicity at most three
@@ -7,6 +9,8 @@ import WhiteheadDirect.NerveFactor
 An injective refinement preserves the support bound on the nerve.
 An order on the original labels also orders the finite labels.
 -/
+
+@[expose] public section
 
 open Set
 namespace WhiteheadDirect.Mesh

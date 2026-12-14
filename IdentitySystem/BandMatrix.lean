@@ -1,7 +1,11 @@
-import IdentitySystem.LetterCoordinates
-import OAI.GroupTheory.Kervaire.Traversal
+module
+
+public import IdentitySystem.LetterCoordinates
+public import OAI.GroupTheory.Kervaire.Traversal
 
 /-! The weighted band matrix in the two letter signs of each variable. -/
+@[expose] public section
+
 noncomputable section
 namespace IdentitySystem.Diagrams
 open OAI.KervaireMatrix Matrix Letters

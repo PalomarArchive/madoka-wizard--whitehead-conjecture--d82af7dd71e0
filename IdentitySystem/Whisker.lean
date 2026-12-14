@@ -1,7 +1,11 @@
-import IdentitySystem.MarkedOps
+module
+
+public import IdentitySystem.MarkedOps
 
 /-! Conjugating a realized word by one signed variable. The only input
 from permutation topology is the Euler equality for the new band. -/
+@[expose] public section
+
 noncomputable section
 namespace IdentitySystem.Diagrams
 open Monoid Equiv

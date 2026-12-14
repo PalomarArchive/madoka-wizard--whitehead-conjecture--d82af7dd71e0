@@ -1,5 +1,7 @@
-import WhiteheadDirect.PivotFinal
-import WhiteheadDirect.PlanIndex
+module
+
+public import WhiteheadDirect.PivotFinal
+public import WhiteheadDirect.PlanIndex
 
 /-!
 # Multiplicities of the numbered pivot words
@@ -9,23 +11,25 @@ pivot letter on the connecting edges, one per crossing. In both
 cases the position determines the same owning disk as before.
 -/
 
+@[expose] public section
+
 noncomputable section
 namespace WhiteheadDirect.Model
 universe u
 
 variable (m : Model.{u}) (i : Fin m.dirs) (H : Finset (Fin m.dirs))
 
-private abbrev pivotAt (a : Fin m.letters) :=
+abbrev pivotAt (a : Fin m.letters) :=
   {p : m.pivotPos i H // (m.pivotStart i H p).1 = a}
 
-private theorem connector_letter (p : m.turnPos H) :
+theorem connector_letter (p : m.turnPos H) :
     (m.pivotStart i H (.inr p)).1 = m.X.letter i := by
   rw [pivotStart]
   split
   · rfl
   · exact m.X.letter_opp i
 
-private def retainedIndex (a : Fin m.letters) (ha : a ≠ m.X.letter i) :
+def retainedIndex (a : Fin m.letters) (ha : a ≠ m.X.letter i) :
     ↥(m.X.occ a) ≃ m.pivotAt i H a := by
   have lab (p : m.X.occ a) := (m.W.occurs a p.val).mp p.property
   let f (p : m.X.occ a) : m.pivotAt i H a :=
@@ -39,7 +43,7 @@ private def retainedIndex (a : Fin m.letters) (ha : a ≠ m.X.letter i) :
     · exact ⟨⟨p.val,(m.W.occurs _ _).mpr hp⟩,rfl⟩
     · exact (ha (hp.symm.trans (m.connector_letter i H p))).elim
 
-private def connectingIndex : m.turnPos H ≃ m.pivotAt i H (m.X.letter i) := by
+def connectingIndex : m.turnPos H ≃ m.pivotAt i H (m.X.letter i) := by
   let f (p : m.turnPos H) : m.pivotAt i H (m.X.letter i) :=
     ⟨.inr p,m.connector_letter i H p⟩
   apply Equiv.ofBijective f
@@ -49,7 +53,7 @@ private def connectingIndex : m.turnPos H ≃ m.pivotAt i H (m.X.letter i) := by
     · exact (p.property hp).elim
     · exact ⟨p,rfl⟩
 
-private def pivotReindex (n : Model.{u}) (r : Fin m.letters ≃ Fin n.letters)
+def pivotReindex (n : Model.{u}) (r : Fin m.letters ≃ Fin n.letters)
     (u : Fin n.positions ≃ m.pivotPos i H)
     (reads : ∀ p, n.X.letter (n.W.start p) = r (m.pivotStart i H (u p)).1)
     (copies : ∀ p, n.X.k (n.X.owner p) =

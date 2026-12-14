@@ -1,8 +1,12 @@
-import WhiteheadDirect.RoseCW
+module
+
+public import WhiteheadDirect.RoseCW
 
 /-!
 # A marked rose with prescribed intervals on every attaching loop
 -/
+
+@[expose] public section
 
 open Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCollar

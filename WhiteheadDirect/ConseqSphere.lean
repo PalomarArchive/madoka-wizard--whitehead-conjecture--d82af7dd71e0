@@ -1,4 +1,6 @@
-import CyclicTowers.CWLocal
+module
+
+public import CyclicTowers.CWLocal
 
 /-!
 # A finite two-cell model of the cubical sphere
@@ -8,6 +10,8 @@ x ↦ (1 - ‖x‖, (1 - ‖x‖) • x) models the quotient collapsing the whol
 boundary of D. Its image is Hausdorff. The two charts give a genuine
 finite CW structure in the same universe as the target of the map test.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover

@@ -1,9 +1,13 @@
-import WhiteheadDirect.OrientedEdge
-import WhiteheadDirect.Model
+module
+
+public import WhiteheadDirect.OrientedEdge
+public import WhiteheadDirect.Model
 
 /-!
 # Reading the edges and corners of the source
 -/
+@[expose] public section
+
 open Topology CyclicTowers.Topology
 open scoped unitInterval
 noncomputable section

@@ -1,8 +1,12 @@
-import CyclicTowers.Lifting
-import CyclicTowers.LiftedCW
+module
+
+public import CyclicTowers.Lifting
+public import CyclicTowers.LiftedCW
 
 /-! A topological realization of an integer character admits the lifted CW
 structure required by the finite-image argument. -/
+
+@[expose] public section
 
 open Set Metric Topology
 noncomputable section
@@ -13,18 +17,18 @@ namespace Stage
 
 variable {A : Stage.{u}} {n : ℕ}
 
-private def chart (A : Stage) {n : ℕ} (i : RelCWComplex.cell A.carrier n) (z : Fin n → ℝ) :
+def chart (A : Stage) {n : ℕ} (i : RelCWComplex.cell A.carrier n) (z : Fin n → ℝ) :
     A.carrier := by
   classical
   exact if h : RelCWComplex.map n i z ∈ A.carrier then ⟨_,h⟩
     else ⟨_, RelCWComplex.openCell_subset_complex n i (RelCWComplex.map_zero_mem_openCell n i)⟩
 
-private lemma chart_val (i : RelCWComplex.cell A.carrier n) {z : Fin n → ℝ}
+lemma chart_val (i : RelCWComplex.cell A.carrier n) {z : Fin n → ℝ}
     (hz : z ∈ closedBall 0 1) : (A.chart i z).val = RelCWComplex.map n i z := by
   have hh := RelCWComplex.closedCell_subset_complex n i ⟨z,hz,rfl⟩
   simp [chart,hh]
 
-private def internalMap (A : Stage) {n : ℕ} (i : RelCWComplex.cell A.carrier n) :
+def internalMap (A : Stage) {n : ℕ} (i : RelCWComplex.cell A.carrier n) :
     PartialEquiv (Fin n → ℝ) A.carrier where
   toFun := A.chart i
   invFun x := (RelCWComplex.map n i).symm x.val
@@ -46,11 +50,11 @@ private def internalMap (A : Stage) {n : ℕ} (i : RelCWComplex.cell A.carrier n
     rw [← he,(RelCWComplex.map n i).left_inv (by rwa [RelCWComplex.source_eq])]
     exact Subtype.ext ((chart_val i (ball_subset_closedBall hz)).trans he)
 
-private lemma internal_image (i : RelCWComplex.cell A.carrier n) :
+lemma internal_image (i : RelCWComplex.cell A.carrier n) :
     A.internalMap i '' ball 0 1 = A.cell i :=
   (A.internalMap i).image_source_eq_target
 
-private lemma internal_closed (i : RelCWComplex.cell A.carrier n) (x : A.carrier) :
+lemma internal_closed (i : RelCWComplex.cell A.carrier n) (x : A.carrier) :
     x ∈ A.internalMap i '' closedBall 0 1 ↔ x.val ∈ RelCWComplex.closedCell n i := by
   constructor
   · rintro ⟨z,hz,rfl⟩

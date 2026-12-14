@@ -1,5 +1,7 @@
-import WhiteheadDirect.ConseqTest
-import WhiteheadDirect.Consequences
+module
+
+public import WhiteheadDirect.ConseqTest
+public import WhiteheadDirect.Consequences
 
 /-!
 # Local indicability from presentation spaces alone
@@ -10,6 +12,8 @@ admits a section on the bouquet. Sections extend across 2-cells because
 their boundary circles are connected. This removes any need to assume
 that the edge loops generate the fundamental group.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology CyclicTowers.Presentation
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

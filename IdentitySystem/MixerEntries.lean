@@ -1,8 +1,12 @@
-import IdentitySystem.DiagramMixer
+module
+
+public import IdentitySystem.DiagramMixer
 
 /-! In row coordinates the scalar mixer acts on the two copies of a
 position by X and its adjoint. The order of the blocks in the original
 matrix is by variable and letter sign. -/
+@[expose] public section
+
 noncomputable section
 namespace IdentitySystem.Diagrams.ClosedDiagram
 open Matrix OAI.KervaireIncidenceCurrent Letters

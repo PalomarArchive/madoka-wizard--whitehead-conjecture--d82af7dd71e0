@@ -1,4 +1,6 @@
-import WhiteheadDirect.SimplicialSpace
+module
+
+public import WhiteheadDirect.SimplicialSpace
 
 /-!
 # Compact subsets of the weak simplicial realization
@@ -9,6 +11,8 @@ simplex, hence is closed for the final topology. The chosen points
 therefore form a compact discrete set. A point may have been chosen
 several times, but it accounts for only finitely many vertices.
 -/
+
+@[expose] public section
 
 open Set Topology
 namespace WhiteheadDirect.Simplices

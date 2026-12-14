@@ -1,6 +1,8 @@
-import WhiteheadDirect.AttachEquiv
-import WhiteheadDirect.Pause
-import WhiteheadDirect.PeriodArcs
+module
+
+public import WhiteheadDirect.AttachEquiv
+public import WhiteheadDirect.Pause
+public import WhiteheadDirect.PeriodArcs
 
 /-!
 # Moving a loop on the rim of a square
@@ -8,6 +10,8 @@ import WhiteheadDirect.PeriodArcs
 The bottom side follows the loop and the other three sides stay at its
 current endpoint. The endpoint may move throughout the homotopy.
 -/
+
+@[expose] public section
 
 open Set Metric Topology
 open scoped unitInterval

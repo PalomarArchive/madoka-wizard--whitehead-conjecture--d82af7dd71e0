@@ -1,6 +1,8 @@
-import WhiteheadDirect.PauseChart
-import WhiteheadDirect.ShortDisks
-import WhiteheadDirect.RechartCW
+module
+
+public import WhiteheadDirect.PauseChart
+public import WhiteheadDirect.ShortDisks
+public import WhiteheadDirect.RechartCW
 
 /-!
 # The two reparametrized CW complexes of a deletion
@@ -9,6 +11,8 @@ The topological spaces are unchanged up to the canonical homeomorphism
 with the universal subtype. All cells retain their indices. The new
 characteristic maps of the two-cells use the shortened subdivisions.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology OAI.EilenbergGanea.CWCover
 open scoped unitInterval
 noncomputable section

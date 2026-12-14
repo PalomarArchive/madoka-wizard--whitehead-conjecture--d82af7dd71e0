@@ -1,5 +1,7 @@
-import WhiteheadDirect.Nerve
-import WhiteheadDirect.RefineComponents
+module
+
+public import WhiteheadDirect.Nerve
+public import WhiteheadDirect.RefineComponents
 
 /-!
 # Exact stars for a finite refinement by components
@@ -10,6 +12,8 @@ open set, so taking the positive part makes this operation continuous.
 Normalization preserves all the positive sets, including when a point
 belongs to several of the original open sets.
 -/
+
+@[expose] public section
 
 open Set Topology
 noncomputable section

@@ -1,4 +1,6 @@
-import CyclicTowers.TopologyImports
+module
+
+public import CyclicTowers.TopologyImports
 
 /-!
 # Cubical homotopy groups and covering spaces
@@ -7,6 +9,8 @@ Independent topological arguments for §6. All homotopy groups and all coverings
 are the actual ones in mathlib. A free homotopy to a point is converted into a homotopy
 relative to the boundary by inserting a collar.
 -/
+
+@[expose] public section
 
 open scoped unitInterval Topology Topology.Homotopy
 open Topology

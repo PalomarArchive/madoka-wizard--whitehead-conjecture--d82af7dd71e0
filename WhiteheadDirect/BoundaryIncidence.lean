@@ -1,4 +1,6 @@
-import WhiteheadDirect.Polygon
+module
+
+public import WhiteheadDirect.Polygon
 
 /-!
 # Incidence from parametrized polygon boundaries
@@ -8,6 +10,8 @@ is witnessed on the lower side of the characteristic square. The
 subdivision places it on a recorded occurrence. A closed one-cell
 cannot meet the open one-cell of a different edge.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology OAI.EilenbergGanea.CWCover
 open scoped unitInterval

@@ -1,4 +1,6 @@
-import WhiteheadDirect.NervePlan
+module
+
+public import WhiteheadDirect.NervePlan
 
 /-!
 # Descending a compatible map through the coloured triangle plan
@@ -7,6 +9,8 @@ The graph map is glued first, using that the two endpoint values on
 every image edge agree. To check a target attaching circle, take any
 one of its lifted triangles and use the graph comparison there.
 -/
+
+@[expose] public section
 
 open Set Topology OAI.EilenbergGanea.CWCover
 open scoped unitInterval

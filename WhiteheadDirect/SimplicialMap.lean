@@ -1,4 +1,6 @@
-import WhiteheadDirect.SimplicialSpace
+module
+
+public import WhiteheadDirect.SimplicialSpace
 
 /-!
 # Inclusion of a simplicial subcomplex
@@ -7,6 +9,8 @@ A generating face only needs to be contained in some ambient face.
 Extend coordinates by zero. Continuity for the weak topology follows
 by checking the simplex charts individually.
 -/
+@[expose] public section
+
 open Set Topology
 open scoped Classical
 noncomputable section

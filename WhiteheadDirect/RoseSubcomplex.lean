@@ -1,4 +1,6 @@
-import WhiteheadDirect.Selected
+module
+
+public import WhiteheadDirect.Selected
 
 /-!
 # Supported subcomplexes of a marked presentation
@@ -8,6 +10,8 @@ hypothesis puts the attaching loop on the retained edges, so that the
 union of closed cells is also a union of open cells of the ambient CW
 structure. The carrier is the originally specified subset of the space.
 -/
+
+@[expose] public section
 
 open Set Metric Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

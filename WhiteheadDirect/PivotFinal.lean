@@ -1,7 +1,9 @@
-import WhiteheadDirect.PivotEnd
-import WhiteheadDirect.PivotGraph
-import WhiteheadDirect.PivotLists
-import WhiteheadDirect.PlanJoin
+module
+
+public import WhiteheadDirect.PivotEnd
+public import WhiteheadDirect.PivotGraph
+public import WhiteheadDirect.PivotLists
+public import WhiteheadDirect.PlanJoin
 
 /-!
 # The plan after contraction of the old pivot
@@ -11,6 +13,8 @@ Both ends of every retained lifted edge are the images of their old
 ends under the graph quotient. The constant steps can thus be erased
 without breaking any join, including the cyclic seam.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

@@ -1,8 +1,12 @@
-import IdentitySystem.Marked
-import IdentitySystem.CapValue
+module
+
+public import IdentitySystem.Marked
+public import IdentitySystem.CapValue
 
 /-! Transport on the outer circle, conjugation by coefficients and the
 interface between a geometric cap and its algebraic cancellation. -/
+@[expose] public section
+
 noncomputable section
 namespace IdentitySystem.Diagrams
 open Monoid

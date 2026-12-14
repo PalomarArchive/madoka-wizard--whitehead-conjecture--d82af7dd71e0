@@ -1,6 +1,8 @@
-import WhiteheadDirect.PlanLabels
-import WhiteheadDirect.PlanLoops
-import WhiteheadDirect.GraphSpaceAttach
+module
+
+public import WhiteheadDirect.PlanLabels
+public import WhiteheadDirect.PlanLoops
+public import WhiteheadDirect.GraphSpaceAttach
 
 /-!
 # Realizing a finite polygonal plan
@@ -10,6 +12,8 @@ disks by the identity on their parameter squares. Every target disk has
 a copy in the source. The interval formulas include all endpoints, so
 the extensions agree on the entire attaching circle.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover

@@ -1,4 +1,6 @@
-import CyclicTowers.Collar
+module
+
+public import CyclicTowers.Collar
 
 /-!
 # Local topology for cyclic towers
@@ -8,6 +10,8 @@ one layer preserves existence of open neighborhoods with nullhomotopic inclusion
 use the collar over the preceding layer, and ordinary open disks elsewhere.
 Thus the realization theorem needs no extra local hypotheses on the CW stages.
 -/
+
+@[expose] public section
 
 open Set Metric Topology OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 noncomputable section

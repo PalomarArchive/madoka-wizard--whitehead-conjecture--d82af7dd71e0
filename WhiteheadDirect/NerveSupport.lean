@@ -1,4 +1,6 @@
-import WhiteheadDirect.NerveData
+module
+
+public import WhiteheadDirect.NerveData
 
 /-!
 # Ordering the support of a point in a two-dimensional nerve
@@ -7,6 +9,8 @@ The positive coordinates have a common witness. Distinct indices in the
 support therefore have distinct colours. Listing them in increasing order
 selects a vertex, edge or triangle without an arbitrary orientation.
 -/
+
+@[expose] public section
 
 open Set
 namespace WhiteheadDirect.Nerve

@@ -1,4 +1,6 @@
-import WhiteheadDirect.Geometry
+module
+
+public import WhiteheadDirect.Geometry
 
 /-!
 # Simultaneous collapse of a finite disjoint family
@@ -7,6 +9,8 @@ Only the union of the closed pieces has to be a CW subcomplex. The
 contractions on the pieces glue, extend to the ambient CW complex and
 descend to the quotient. The empty family is allowed.
 -/
+
+@[expose] public section
 
 open Topology Set
 open scoped unitInterval

@@ -1,5 +1,7 @@
-import WhiteheadDirect.SimplicialSpace
-import WhiteheadDirect.MeshAmbient
+module
+
+public import WhiteheadDirect.SimplicialSpace
+public import WhiteheadDirect.MeshAmbient
 
 /-!
 # Open stars in the weak realization
@@ -9,6 +11,8 @@ simplex charts are continuous. In each simplex containing a given pair of
 vertices, interpolation with their midpoint contracts the intersection
 of their stars. A single star is the case of two equal vertices.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval

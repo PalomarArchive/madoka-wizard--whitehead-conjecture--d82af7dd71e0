@@ -1,6 +1,8 @@
-import WhiteheadDirect.MixedPlan
-import WhiteheadDirect.PlanIndex
-import WhiteheadDirect.SplitCounts
+module
+
+public import WhiteheadDirect.MixedPlan
+public import WhiteheadDirect.PlanIndex
+public import WhiteheadDirect.SplitCounts
 
 /-!
 # Counting the split words after finite numbering
@@ -10,6 +12,8 @@ and has multiplicity the number of mixed edges. All other positions
 keep their original multiplicity. The comparison is made on positions
 before restricting their multiplicities to any given level.
 -/
+
+@[expose] public section
 
 open Finset
 noncomputable section
@@ -21,7 +25,7 @@ variable {m : Model.{u}} (P : Polygon m) (i : Fin m.dirs)
     (C : (P.mixedPlan i H positive).Index) (S : (P.mixedPlan i H positive).Space.{u})
     (sc : ConnectedSpace S.A.stage.carrier) (e : m.mixedE i H)
 
-private def partition {A B : Type} (p : A ⊕ B → Prop) :
+def partition {A B : Type} (p : A ⊕ B → Prop) :
     {x // p x} ≃ ({x // p (.inl x)} ⊕ {y // p (.inr y)}) where
   toFun
     | ⟨.inl x,h⟩ => .inl ⟨x,h⟩
@@ -32,7 +36,7 @@ private def partition {A B : Type} (p : A ⊕ B → Prop) :
   left_inv := by rintro ⟨x|y,h⟩ <;> rfl
   right_inv := by rintro (x|y) <;> rfl
 
-private def mixedOccurrences (a : Option (Fin m.letters)) (T : Finset (Fin m.positions)) (q : ℕ)
+def mixedOccurrences (a : Option (Fin m.letters)) (T : Finset (Fin m.positions)) (q : ℕ)
     (old : ∀ p, m.rename i H p = a ↔ p ∈ T)
     (extra : Fintype.card {b : Bool // (m.mixedStart i H (.inr b)).1 = a} =
       if 0 < q then 1 else 0)

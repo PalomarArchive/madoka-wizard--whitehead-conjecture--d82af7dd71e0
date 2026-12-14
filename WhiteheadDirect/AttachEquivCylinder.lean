@@ -1,4 +1,6 @@
-import WhiteheadDirect.ConseqCells
+module
+
+public import WhiteheadDirect.ConseqCells
 
 /-!
 # Comparing extensions over the cylinder of a disk
@@ -7,6 +9,8 @@ Any two extensions of the same bottom and side data have homotopic top
 faces relative to the rim. Project the top face to the bottom and sides
 by the disk HEP retraction and join it to its projection by straight lines.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.DiskHEP
 open scoped unitInterval

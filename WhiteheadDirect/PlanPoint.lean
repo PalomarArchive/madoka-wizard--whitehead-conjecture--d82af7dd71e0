@@ -1,4 +1,6 @@
-import WhiteheadDirect.Plan
+module
+
+public import WhiteheadDirect.Plan
 
 /-!
 # An essential plan contains an edge
@@ -7,6 +9,8 @@ Without source edges the target has no letters by surjectivity.
 Every face must contain a position with a letter, so the target has
 no disks either and consists only of its bouquet point.
 -/
+
+@[expose] public section
 
 namespace WhiteheadDirect.Plan.Space
 universe u

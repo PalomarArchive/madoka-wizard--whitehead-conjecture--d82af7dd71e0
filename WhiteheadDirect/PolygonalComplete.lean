@@ -1,5 +1,7 @@
-import WhiteheadDirect.ReplaceCW
-import WhiteheadDirect.Howie
+module
+
+public import WhiteheadDirect.ReplaceCW
+public import WhiteheadDirect.Howie
 
 /-!
 # From a simplicial replacement to arbitrary CW pairs
@@ -7,6 +9,8 @@ import WhiteheadDirect.Howie
 The target is dominated by a subcomplex of a contractible simplicial
 complex. Only a finite part of that complex meets the image.
 -/
+@[expose] public section
+
 open Topology CyclicTowers.Topology
 namespace WhiteheadDirect
 universe u

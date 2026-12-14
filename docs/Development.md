@@ -28,9 +28,9 @@ lake build
 
 The public results are in [`Whitehead.lean`](../WhiteheadDirect/Whitehead.lean).
 The theorems in [`Main.lean`](../WhiteheadDirect/Main.lean) separate the
-geometric and algebraic inputs. [`directTheorem`](../WhiteheadDirect/Whitehead.lean#L16-L17)
-combines [the geometric argument](../WhiteheadDirect/PolygonalComplete.lean#L14-L19)
-with [coefficient injectivity](../WhiteheadDirect/IdentityBridge.lean#L23-L33).
+geometric and algebraic inputs. [`directTheorem`](../WhiteheadDirect/Whitehead.lean#L20-L21)
+combines [the geometric argument](../WhiteheadDirect/PolygonalComplete.lean#L18-L23)
+with [coefficient injectivity](../WhiteheadDirect/IdentityBridge.lean#L27-L37).
 See the [proof map](Proof.md) for the intermediate steps.
 
 ## Inspecting assumptions

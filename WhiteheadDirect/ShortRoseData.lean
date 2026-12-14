@@ -1,4 +1,6 @@
-import WhiteheadDirect.ShortWalk
+module
+
+public import WhiteheadDirect.ShortWalk
 
 /-!
 # Target of a supported collapse, before reading its words
@@ -6,6 +8,8 @@ import WhiteheadDirect.ShortWalk
 The attachment and paths here have their actual prescribed
 parametrizations, including the endpoints of every oriented edge.
 -/
+@[expose] public section
+
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

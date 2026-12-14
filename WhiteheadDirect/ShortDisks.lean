@@ -1,7 +1,9 @@
-import WhiteheadDirect.ShortIntervals
-import WhiteheadDirect.PauseTime
-import WhiteheadDirect.PauseFibres
-import WhiteheadDirect.Pause
+module
+
+public import WhiteheadDirect.ShortIntervals
+public import WhiteheadDirect.PauseTime
+public import WhiteheadDirect.PauseFibres
+public import WhiteheadDirect.Pause
 
 /-!
 # Simultaneously shortening the disk downstairs and all its copies
@@ -11,6 +13,8 @@ for a whole family of source disks. Its surjectivity makes the new square
 commute at every point. All retained occurrences occupy equal intervals,
 with their original orientations and endpoint identifications.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology OAI.EilenbergGanea.CWCover
 open scoped unitInterval
 noncomputable section

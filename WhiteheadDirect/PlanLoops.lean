@@ -1,5 +1,7 @@
-import WhiteheadDirect.Plan
-import WhiteheadDirect.GlueIntervals
+module
+
+public import WhiteheadDirect.Plan
+public import WhiteheadDirect.GlueIntervals
 
 /-!
 # Attaching loops in a polygonal plan
@@ -8,6 +10,8 @@ A lifted word follows its oriented graph edges in reverse list order.
 The joining law gives both continuity at each subdivision point and
 closure at the seam of the loop, including for a one-letter word.
 -/
+
+@[expose] public section
 
 open scoped unitInterval
 noncomputable section

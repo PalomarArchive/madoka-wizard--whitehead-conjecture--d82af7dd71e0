@@ -1,7 +1,9 @@
-import WhiteheadDirect.MeshGroup
-import WhiteheadDirect.MeshEmbedding
-import WhiteheadDirect.MeshDescend
-import WhiteheadDirect.PrismCover
+module
+
+public import WhiteheadDirect.MeshGroup
+public import WhiteheadDirect.MeshEmbedding
+public import WhiteheadDirect.MeshDescend
+public import WhiteheadDirect.PrismCover
 
 /-!
 # An ambient presentation from an open cover
@@ -12,6 +14,8 @@ An arbitrary integer function on the faces is a cocycle by the dimension
 bound. The prism calculation and descent solve its coboundary equation.
 The same proof allows an infinite contractible ambient space.
 -/
+@[expose] public section
+
 open Set Topology
 namespace WhiteheadDirect.Mesh
 universe u

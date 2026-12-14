@@ -1,6 +1,8 @@
-import WhiteheadDirect.Preimage
-import WhiteheadDirect.ComponentCW
-import WhiteheadDirect.RetainedStage
+module
+
+public import WhiteheadDirect.Preimage
+public import WhiteheadDirect.ComponentCW
+public import WhiteheadDirect.RetainedStage
 
 /-!
 # Indices of the cells surviving a supported collapse
@@ -10,12 +12,14 @@ cell is indexed by its old edge or face number. Source disks keep the
 second index specifying which copy of a target disk they cover.
 -/
 
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 noncomputable section
 namespace WhiteheadDirect.Model.Polygon
 universe u
 
-private def surviving {A B : Type*} (e : A ≃ B) {p : A → Prop} {s : B → Prop}
+def surviving {A B : Type*} (e : A ≃ B) {p : A → Prop} {s : B → Prop}
     (h : ∀ a, s (e a) ↔ p a) : {b : B // ¬ s b} ≃ {a : A // ¬ p a} where
   toFun b := ⟨e.symm b.val,fun hp => b.property (by
     rw [← e.apply_symm_apply b.val]

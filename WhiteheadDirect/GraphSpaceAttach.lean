@@ -1,6 +1,8 @@
-import WhiteheadDirect.RetainedStage
-import WhiteheadDirect.GraphSpaceCW
-import WhiteheadDirect.GraphSpaceDisks
+module
+
+public import WhiteheadDirect.RetainedStage
+public import WhiteheadDirect.GraphSpaceCW
+public import WhiteheadDirect.GraphSpaceDisks
 
 /-!
 # Adjoining arbitrary attaching circles to a finite graph
@@ -9,6 +11,8 @@ The stages are realized by the finite CW structure on the quotient.
 Vertex and edge charts agree with the given graph, pointwise and
 including both ends of each oriented edge.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover (Disk diskCenter)

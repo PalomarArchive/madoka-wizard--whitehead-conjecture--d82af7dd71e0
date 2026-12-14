@@ -1,9 +1,13 @@
-import IdentitySystem.Basic
+module
+
+public import IdentitySystem.Basic
 
 /-!
 For a coupled family of smooth unitary-valued maps, construct a single homotopy
 from the product model to the required block maps, all with the same input X.
 -/
+@[expose] public section
+
 noncomputable section
 
 open OAI OAI.KervaireIncidenceCurrent OAI.KervaireUnitaryHomotopy

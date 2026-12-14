@@ -1,5 +1,7 @@
-import IdentitySystem.MixerEntries
-import IdentitySystem.Shift
+module
+
+public import IdentitySystem.MixerEntries
+public import IdentitySystem.Shift
 
 /-!
 # Transporting entries along a row
@@ -8,6 +10,8 @@ The two disks for a row run in opposite directions. A positive successor
 and a negative predecessor therefore single out the same matrix entry.
 The two corners occurring at that entry are mutual inverses.
 -/
+@[expose] public section
+
 noncomputable section
 namespace IdentitySystem.Diagrams.ClosedDiagram
 variable {G : Type*} [Group G] {m : ℕ} {D V : Type} {rows : Fin m → Row G m}

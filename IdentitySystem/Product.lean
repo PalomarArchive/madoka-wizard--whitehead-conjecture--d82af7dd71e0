@@ -1,12 +1,16 @@
-import IdentitySystem.Bracket
-import IdentitySystem.Basis
-import IdentitySystem.Endpoint
-import IdentitySystem.Path
+module
+
+public import IdentitySystem.Bracket
+public import IdentitySystem.Basis
+public import IdentitySystem.Endpoint
+public import IdentitySystem.Path
 
 /-!
 Product incidence. The bracket condition and the orientation of the initial
 fiber are independent ingredients of the same Haar integral argument.
 -/
+@[expose] public section
+
 noncomputable section
 
 open OAI OAI.KervaireIncidenceCurrent OAI.KervaireUnitaryHomotopy

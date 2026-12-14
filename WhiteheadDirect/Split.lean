@@ -1,9 +1,11 @@
-import WhiteheadDirect.PureSplit
-import WhiteheadDirect.MixedSource
-import WhiteheadDirect.MixedTarget
-import WhiteheadDirect.MixedEquiv
-import WhiteheadDirect.MixedCounts
-import WhiteheadDirect.MixedAmbient
+module
+
+public import WhiteheadDirect.PureSplit
+public import WhiteheadDirect.MixedSource
+public import WhiteheadDirect.MixedTarget
+public import WhiteheadDirect.MixedEquiv
+public import WhiteheadDirect.MixedCounts
+public import WhiteheadDirect.MixedAmbient
 
 /-!
 # Letter splitting for every partition of its positions
@@ -12,6 +14,8 @@ In the mixed case the projection collapses all the parallel bigons.
 Its homotopy inverse witnesses connectedness of the new source.
 Both projections commute with the map on entire characteristic disks.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

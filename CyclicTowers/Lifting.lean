@@ -1,4 +1,6 @@
-import CyclicTowers.Topology
+module
+
+public import CyclicTowers.Topology
 
 /-!
 # Finite lifts in a cyclic tower
@@ -6,6 +8,8 @@ import CyclicTowers.Topology
 The cell count and the maximal-image argument in Lemma 2.3 use actual CW cells.
 No Euler characteristic or contractibility assumption is needed for strict growth.
 -/
+
+@[expose] public section
 
 open Topology
 noncomputable section

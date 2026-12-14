@@ -1,5 +1,7 @@
-import WhiteheadDirect.Mesh
-import WhiteheadDirect.TopologyImports
+module
+
+public import WhiteheadDirect.Mesh
+public import WhiteheadDirect.TopologyImports
 
 /-!
 # A weak realization of a two-dimensional simplicial complex
@@ -7,6 +9,8 @@ import WhiteheadDirect.TopologyImports
 The family may be infinite and need only list generating faces. Coordinates
 identify common subfaces. The topology is final for the simplex charts.
 -/
+
+@[expose] public section
 
 open Set Topology
 noncomputable section

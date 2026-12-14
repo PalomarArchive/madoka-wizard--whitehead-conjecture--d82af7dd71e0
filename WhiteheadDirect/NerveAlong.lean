@@ -1,4 +1,6 @@
-import WhiteheadDirect.NerveMap
+module
+
+public import WhiteheadDirect.NerveMap
 
 /-!
 # Refinement of a pulled-back cover
@@ -7,6 +9,8 @@ A refinement on the domain of a continuous map induces a map between
 the two nerves. The two composites to the target nerve are homotopic
 by straight segments whenever both coordinate maps are subordinate.
 -/
+
+@[expose] public section
 
 open Set Topology
 noncomputable section

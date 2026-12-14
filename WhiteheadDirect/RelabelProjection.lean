@@ -1,5 +1,7 @@
-import WhiteheadDirect.Relabel
-import WhiteheadDirect.LabelGraph
+module
+
+public import WhiteheadDirect.Relabel
+public import WhiteheadDirect.LabelGraph
 
 /-!
 # Projection after relabelling
@@ -9,6 +11,8 @@ use the same disk indices and characteristic coordinates. To check a
 boundary value, pull it back along any one of the source copies of that
 disk and use the agreement already proved on the source graph.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

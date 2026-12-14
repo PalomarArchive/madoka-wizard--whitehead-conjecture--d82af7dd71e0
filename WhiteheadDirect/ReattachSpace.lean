@@ -1,6 +1,8 @@
-import CyclicTowers.DiskPort
-import WhiteheadDirect.PeriodArcs
-import WhiteheadDirect.QuotientMoves
+module
+
+public import CyclicTowers.DiskPort
+public import WhiteheadDirect.PeriodArcs
+public import WhiteheadDirect.QuotientMoves
 
 /-!
 # Attaching a finite family of disks to a compact Hausdorff space
@@ -10,6 +12,8 @@ image of the kernel pair of the boundary map. Both pieces are compact.
 In particular the quotient is Hausdorff even for non-injective attaching
 maps.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.DiskHEP
 noncomputable section
@@ -99,7 +103,7 @@ theorem closed : IsClosed {z : Rep G J × Rep G J | rel r z.1 z.2} := by
   exact (isClosed_eq continuous_fst continuous_snd).union (hk.isCompact.image hf).isClosed
 
 omit [CompactSpace G] [T2Space G] [Finite J] in
-private theorem interior {j : J} {z : Disk 2} (hz : ‖z.val‖ < 1) {y : Rep G J}
+theorem interior {j : J} {z : Disk 2} (hz : ‖z.val‖ < 1) {y : Rep G J}
     (h : rel r (.inr ⟨j,z⟩) y) : (.inr ⟨j,z⟩ : Rep G J) = y := by
   rcases h with he|⟨a,b,he,_⟩
   · exact he
@@ -112,7 +116,7 @@ private theorem interior {j : J} {z : Disk 2} (hz : ‖z.val‖ < 1) {y : Rep G 
   exact False.elim (hz.ne hnorm)
 
 omit [CompactSpace G] [T2Space G] [Finite J] in
-private theorem at_graph {a : Rim G J} {g : G} (h : inc a = .inl g) : value r a = g :=
+theorem at_graph {a : Rim G J} {g : G} (h : inc a = .inl g) : value r a = g :=
   congrArg (value r) (inc_injective (show inc a = inc (.inl g : Rim G J) from h))
 
 def realize : Realization r := by

@@ -1,5 +1,7 @@
-import WhiteheadDirect.GraphSpaceData
-import WhiteheadDirect.Forest
+module
+
+public import WhiteheadDirect.GraphSpaceData
+public import WhiteheadDirect.Forest
 
 /-!
 # Collapsing disjoint closed edges
@@ -9,6 +11,8 @@ disjoint family of embedded intervals. Their union includes precisely
 those open edges and their endpoint vertices, and hence is an actual
 CW subcomplex. This also handles the empty family.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open scoped unitInterval

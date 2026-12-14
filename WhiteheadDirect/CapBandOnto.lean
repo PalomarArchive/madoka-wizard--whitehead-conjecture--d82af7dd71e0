@@ -1,8 +1,12 @@
-import WhiteheadDirect.CapBand
+module
+
+public import WhiteheadDirect.CapBand
 
 /-!
 # Seams and coverage of the annulus
 -/
+@[expose] public section
+
 open Set Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval Classical

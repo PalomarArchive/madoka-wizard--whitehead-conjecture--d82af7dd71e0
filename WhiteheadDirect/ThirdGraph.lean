@@ -1,4 +1,6 @@
-import WhiteheadDirect.Thirds
+module
+
+public import WhiteheadDirect.Thirds
 
 /-!
 # Subdivision eliminates loops and parallel edges
@@ -6,6 +8,8 @@ import WhiteheadDirect.Thirds
 Insert two private vertices on every edge. Every resulting edge is
 determined even by its unordered pair of endpoints, including for loops.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval
@@ -41,7 +45,7 @@ variable {a b} (G : WeakGraph a b X)
 
 def node : V ⊕ E × Bool → X := Sum.elim G.pt fun p => G.arc p.1 (cut p.2)
 
-private theorem node_injective : Function.Injective G.node := by
+theorem node_injective : Function.Injective G.node := by
   rintro (v|⟨e,i⟩) (w|⟨f,j⟩) h
   · exact congrArg Sum.inl (G.pinj h)
   · exact (not_or.mpr (middle_nonempty j) (G.away f _ v h.symm)).elim

@@ -1,6 +1,8 @@
-import CyclicTowers.CWPair
-import CyclicTowers.Topology
-import WhiteheadDirect.TopologyImports
+module
+
+public import CyclicTowers.CWPair
+public import CyclicTowers.Topology
+public import WhiteheadDirect.TopologyImports
 
 /-!
 # Maps supported on a contractible set and finitely many bridges
@@ -8,6 +10,8 @@ import WhiteheadDirect.TopologyImports
 An interval coordinate is constant at an endpoint off each open bridge.
 This lets us cut one bridge at a time without building new CW complexes.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open scoped unitInterval

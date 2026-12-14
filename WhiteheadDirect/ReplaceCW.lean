@@ -1,9 +1,11 @@
-import WhiteheadDirect.SimplicialNormal
-import WhiteheadDirect.CapSlide
-import WhiteheadDirect.GraphTriangulation
-import WhiteheadDirect.RelativeEquiv
-import WhiteheadDirect.SimplicialInduced
-import WhiteheadDirect.CapModel
+module
+
+public import WhiteheadDirect.SimplicialNormal
+public import WhiteheadDirect.CapSlide
+public import WhiteheadDirect.GraphTriangulation
+public import WhiteheadDirect.RelativeEquiv
+public import WhiteheadDirect.SimplicialInduced
+public import WhiteheadDirect.CapModel
 
 /-!
 # Relative simplicial replacement of two-dimensional CW complexes
@@ -13,6 +15,8 @@ attaching loop to an edge path. Keep the chosen graph vertices and the
 private vertices of every retained disk. Their induced subcomplex has
 the required homotopy type by restriction of the change of attachment.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

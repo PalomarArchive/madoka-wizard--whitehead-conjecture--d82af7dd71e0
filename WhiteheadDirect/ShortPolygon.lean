@@ -1,6 +1,8 @@
-import WhiteheadDirect.ShortModel
-import WhiteheadDirect.ShortWalk
-import WhiteheadDirect.BoundaryIncidence
+module
+
+public import WhiteheadDirect.ShortModel
+public import WhiteheadDirect.ShortWalk
+public import WhiteheadDirect.BoundaryIncidence
 
 /-!
 # Polygonal marking of a shortened cellular map from its incidence data
@@ -9,6 +11,8 @@ An alignment specifies the new target reading and the finite
 identifications of directions, vertices, positions and lifted ends.
 The source charts, incidence test and disk identities are consequences.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover
 open scoped unitInterval

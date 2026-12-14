@@ -1,10 +1,14 @@
-import WhiteheadDirect.PivotFinal
-import WhiteheadDirect.PlanLoops
-import WhiteheadDirect.PlanDrop
+module
+
+public import WhiteheadDirect.PivotFinal
+public import WhiteheadDirect.PlanLoops
+public import WhiteheadDirect.PlanDrop
 
 /-!
 # Projection of the expanded source onto the new polygonal space
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

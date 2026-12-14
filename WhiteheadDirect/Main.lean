@@ -1,7 +1,9 @@
-import WhiteheadDirect.PolygonalComplete
-import WhiteheadDirect.Rational
-import WhiteheadDirect.ConseqSpaces
-import WhiteheadDirect.WordRose
+module
+
+public import WhiteheadDirect.PolygonalComplete
+public import WhiteheadDirect.Rational
+public import WhiteheadDirect.ConseqSpaces
+public import WhiteheadDirect.WordRose
 
 /-!
 Theorems stated for ordinary Hausdorff CW complexes in dimension at most two.
@@ -9,6 +11,8 @@ The generic formulations separate the geometry and the group theorem.
 The geometry is proved in PolygonalComplete. The application to the
 identity-matrix theorem is in WhiteheadDirect.Whitehead.
 -/
+@[expose] public section
+
 open Topology CyclicTowers.Topology
 open scoped Topology.Homotopy
 namespace WhiteheadDirect

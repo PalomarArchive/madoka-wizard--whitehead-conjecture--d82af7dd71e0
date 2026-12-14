@@ -1,4 +1,6 @@
-import WhiteheadDirect.RimGridData
+module
+
+public import WhiteheadDirect.RimGridData
 
 /-!
 # Gluing a cyclic family of paths and a family of homotopies
@@ -6,6 +8,8 @@ import WhiteheadDirect.RimGridData
 A finite disjoint union of closed arcs presents the rim as a quotient.
 Currying in the homotopy parameter reduces the second gluing to the first.
 -/
+
+@[expose] public section
 
 open Set Topology
 open OAI.EilenbergGanea.CWCover

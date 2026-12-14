@@ -1,4 +1,8 @@
-import CyclicTowers.CombinatoricsImports
+module
+
+public import CyclicTowers.CombinatoricsImports
+
+@[expose] public section
 
 open Finset
 

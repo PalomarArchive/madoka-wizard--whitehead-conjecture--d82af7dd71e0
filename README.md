@@ -20,13 +20,13 @@ Let $L$ be a two-complex, let $K$ be a subcomplex of $L$, and write
 $i \colon K \hookrightarrow L$ for the inclusion. Let $X$ be a finite
 connected two-complex.
 
-**[Theorem A](WhiteheadDirect/Whitehead.lean#L20-L30).** If $L$ is contractible
+**[Theorem A](WhiteheadDirect/Whitehead.lean#L24-L34).** If $L$ is contractible
 and $H_1(X;\mathbb{Q}) = 0$, then every map $X \to K$ is nullhomotopic.
 
-**[Corollary B](WhiteheadDirect/Whitehead.lean#L33-L37).** If $L$ is contractible,
+**[Corollary B](WhiteheadDirect/Whitehead.lean#L37-L41).** If $L$ is contractible,
 then $K$ is aspherical and $\pi_1(K,x)$ is locally indicable for every $x \in K$.
 
-**[Corollary C](WhiteheadDirect/Whitehead.lean#L40-L46).** If $L$ is aspherical,
+**[Corollary C](WhiteheadDirect/Whitehead.lean#L44-L50).** If $L$ is aspherical,
 then $K$ is aspherical and, for every $x \in K$, the kernel of
 
 $$
@@ -36,14 +36,14 @@ $$
 is locally indicable. The first assertion settles the Whitehead asphericity
 conjecture.
 
-A space is [aspherical](CyclicTowers/Topology.lean#L508-L509) if all its
+A space is [aspherical](CyclicTowers/Topology.lean#L512-L513) if all its
 homotopy groups in degrees at least two vanish at every base point.
-A group is [locally indicable](CyclicTowers/Topology.lean#L384-L385) if
+A group is [locally indicable](CyclicTowers/Topology.lean#L388-L389) if
 each of its nontrivial finitely generated subgroups surjects onto $\mathbb{Z}$.
 The Lean statements allow $K$ and $L$ to be infinite or disconnected.
 
 When $L$ is contractible, Theorem A with $X = S^2$ gives $\pi_2(K,x) = 0$.
-Applying the same theorem to [finite presentation complexes](WhiteheadDirect/ConseqSpaces.lean#L121-L139)
+Applying the same theorem to [finite presentation complexes](WhiteheadDirect/ConseqSpaces.lean#L125-L143)
 gives local indicability. For aspherical $L$, apply Corollary B to the
 preimage of $K$ in the universal cover of the component of $L$ containing
 $x$. The [proof guide](docs/Proof.md) explains how this gives Corollary C.
@@ -72,8 +72,8 @@ The [Lean formalization accompanying OpenAI's proof](https://github.com/openai/m
 covers only one equation in one variable with exponent sum $1$ or $-1$.
 Our argument requires arbitrary $G$ and arbitrarily many variables, but
 it suffices to take $m = n$ and the exponent-sum matrix equal to the identity
-$I_n$. We [formalize this case](IdentitySystem/Main.lean#L39-L54) in this repository
-and [apply it directly](WhiteheadDirect/IdentityBridge.lean#L24-L33), so
+$I_n$. We [formalize this case](IdentitySystem/Main.lean#L43-L58) in this repository
+and [apply it directly](WhiteheadDirect/IdentityBridge.lean#L28-L37), so
 the proof requires no axioms beyond Lean's standard ones.
 
 ## Build
@@ -94,17 +94,17 @@ that permits only `propext`, `Classical.choice` and `Quot.sound`.
 
 | Mathematical object | Lean declaration | Source |
 | --- | --- | --- |
-| Dimension at most two | `DimLETwo` | [`Topology.lean`](CyclicTowers/Topology.lean#L431-L432) |
-| Vanishing of all higher homotopy groups | `Aspherical` | [`Topology.lean`](CyclicTowers/Topology.lean#L508-L509) |
-| Local indicability | `LocallyIndicable` | [`Topology.lean`](CyclicTowers/Topology.lean#L384-L385) |
-| Rationalized abelianization | `RationalAbelianization` | [`Rational.lean`](WhiteheadDirect/Rational.lean#L18-L19) |
+| Dimension at most two | `DimLETwo` | [`Topology.lean`](CyclicTowers/Topology.lean#L435-L436) |
+| Vanishing of all higher homotopy groups | `Aspherical` | [`Topology.lean`](CyclicTowers/Topology.lean#L512-L513) |
+| Local indicability | `LocallyIndicable` | [`Topology.lean`](CyclicTowers/Topology.lean#L388-L389) |
+| Rationalized abelianization | `RationalAbelianization` | [`Rational.lean`](WhiteheadDirect/Rational.lean#L22-L23) |
 
 In Theorem A, Lean expresses the condition $H_1(X;\mathbb{Q}) = 0$ as
 $\mathbb{Q} \otimes_{\mathbb{Z}} \pi_1(X,x)_{\mathrm{ab}} = 0$.
-This [rules out an infinite cyclic quotient](WhiteheadDirect/Rational.lean#L69-L77)
+This [rules out an infinite cyclic quotient](WhiteheadDirect/Rational.lean#L73-L81)
 of $\pi_1(X,x)$, which is the hypothesis used in the proof.
 
-The following example uses just the [asphericity conclusion](WhiteheadDirect/Whitehead.lean#L51-L55)
+The following example uses just the [asphericity conclusion](WhiteheadDirect/Whitehead.lean#L55-L59)
 of Corollary C.
 
 ```lean

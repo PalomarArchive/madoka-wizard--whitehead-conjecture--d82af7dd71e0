@@ -1,4 +1,6 @@
-import WhiteheadDirect.OccurrenceList
+module
+
+public import WhiteheadDirect.OccurrenceList
 
 /-!
 # Lifting a retained list of old positions
@@ -7,6 +9,8 @@ This construction is shared by the two operations that remove cells.
 The copies can either keep their original numbers or be renumbered
 independently over each retained face.
 -/
+@[expose] public section
+
 open Topology CyclicTowers.Topology CyclicTowers.Counting
 open scoped unitInterval
 noncomputable section

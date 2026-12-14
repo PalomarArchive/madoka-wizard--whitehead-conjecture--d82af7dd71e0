@@ -1,6 +1,8 @@
-import WhiteheadDirect.ShortNumber
-import WhiteheadDirect.ProperSupport
-import WhiteheadDirect.PivotMove
+module
+
+public import WhiteheadDirect.ShortNumber
+public import WhiteheadDirect.ProperSupport
+public import WhiteheadDirect.PivotMove
 
 /-!
 # Three consequences of minimality
@@ -9,6 +11,8 @@ Collapsing a balanced subcomplex, moving a vertex of the Whitehead graph
 and splitting a letter all give competitors for the same profile.
 In particular a loop is ruled out by the singleton partition.
 -/
+@[expose] public section
+
 open Finset Topology CyclicTowers.Topology CyclicTowers.Counting
 namespace WhiteheadDirect.Model
 universe u

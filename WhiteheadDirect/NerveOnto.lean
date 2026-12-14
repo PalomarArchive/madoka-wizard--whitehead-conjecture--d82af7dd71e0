@@ -1,5 +1,7 @@
-import WhiteheadDirect.NerveSupport
-import WhiteheadDirect.NerveCharts
+module
+
+public import WhiteheadDirect.NerveSupport
+public import WhiteheadDirect.NerveCharts
 
 /-!
 # Coverage of a two-dimensional nerve by its characteristic charts
@@ -8,6 +10,8 @@ A singleton support gives the vertex. For two positive coordinates
 the second is the edge parameter. For three, use the surjectivity of
 the triangle parametrization on the second and third coordinates.
 -/
+
+@[expose] public section
 
 open Set OAI.EilenbergGanea.CWCover
 open scoped unitInterval

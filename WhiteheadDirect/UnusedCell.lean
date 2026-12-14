@@ -1,5 +1,7 @@
-import WhiteheadDirect.EdgeMap
-import WhiteheadDirect.Unused
+module
+
+public import WhiteheadDirect.EdgeMap
+public import WhiteheadDirect.Unused
 
 /-!
 # Removing an unused open one-cell
@@ -9,6 +11,8 @@ need to be checked. All retained closed cells then miss the deleted
 open edge. The original characteristic path supplies the free arc,
 even if its endpoints coincide.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology CyclicTowers.CWStage
 open scoped unitInterval
@@ -20,14 +24,14 @@ open RelCWComplex Rose
 
 variable {X : Type*} [TopologicalSpace X] [T2Space X] [CWComplex (univ : Set X)]
 
-private def remaining (e : edge X) (n : ℕ) : Set (cell (univ : Set X) n) :=
+def remaining (e : edge X) (n : ℕ) : Set (cell (univ : Set X) n) :=
   {i | (⟨n,i⟩ : Σ n, cell (univ : Set X) n) ≠ ⟨1,e⟩}
 
 variable (hd : DimLETwo (univ : Set X)) (e : edge X)
   (h : ∀ j : cell (univ : Set X) 2, Disjoint (cellFrontier 2 j) (openCell 1 e))
 
 include hd h in
-private theorem remaining_closed (n : ℕ) (i : remaining e n) :
+theorem remaining_closed (n : ℕ) (i : remaining e n) :
     closedCell n i.val ⊆ (openCell 1 e)ᶜ := by
   rintro _ ⟨z,hz,rfl⟩
   rcases (mem_closedBall.mp hz).lt_or_eq with hi|hb
@@ -43,7 +47,7 @@ private theorem remaining_closed (n : ℕ) (i : remaining e n) :
   exact (h i.val).notMem_of_mem_left hf
 
 omit [T2Space X] in
-private theorem remaining_union :
+theorem remaining_union :
     (⋃ n, ⋃ i : remaining e n, openCell n i.val) = (openCell 1 e)ᶜ := by
   apply Subset.antisymm
   · exact iUnion_subset fun _ => iUnion_subset fun i => fun _ hx =>

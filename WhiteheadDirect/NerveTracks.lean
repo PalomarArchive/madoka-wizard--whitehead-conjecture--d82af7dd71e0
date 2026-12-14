@@ -1,4 +1,6 @@
-import WhiteheadDirect.NerveCharts
+module
+
+public import WhiteheadDirect.NerveCharts
 
 /-!
 # Moving the images of vertices of a nerve
@@ -7,6 +9,8 @@ First deform the identity, within each simplex, so a closed neighborhood
 of a chosen vertex maps to that vertex. This allows us to run the given
 path there, keeping all other vertices fixed. Iterate over the vertices.
 -/
+
+@[expose] public section
 
 open Set
 open scoped unitInterval

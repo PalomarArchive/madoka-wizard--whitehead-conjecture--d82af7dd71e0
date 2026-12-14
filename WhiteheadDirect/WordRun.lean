@@ -1,4 +1,6 @@
-import WhiteheadDirect.WordCycle
+module
+
+public import WhiteheadDirect.WordCycle
 
 /-!
 # Deleting constant edges from a closed walk
@@ -7,6 +9,8 @@ Words are written in group multiplication order, so the first entry
 is the last edge traversed. Only the two endpoints of a deleted step
 have to agree. No assumption on runs of consecutive deletions is used.
 -/
+@[expose] public section
+
 namespace WhiteheadDirect
 variable {R S V J : Type}
 

@@ -1,4 +1,6 @@
-import IdentitySystem.MarkedOps
+module
+
+public import IdentitySystem.MarkedOps
 
 /-!
 # Multiplication of marked diagrams
@@ -7,6 +9,8 @@ The permutation facts about joining two circles are separated from the
 colored disk atlas. The second potential is translated on the right so
 that the potentials of the two markers agree.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace IdentitySystem.Diagrams

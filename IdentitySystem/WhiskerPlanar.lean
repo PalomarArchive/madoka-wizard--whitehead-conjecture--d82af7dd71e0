@@ -1,7 +1,11 @@
-import IdentitySystem.Whisker
-import IdentitySystem.Planar
+module
+
+public import IdentitySystem.Whisker
+public import IdentitySystem.Planar
 
 /-! The Euler equality for a new outside band and the two signed realizations. -/
+@[expose] public section
+
 namespace IdentitySystem.Diagrams
 open Monoid
 variable {G : Type*} [Group G] {m : ℕ} {rows : Fin m → Row G m}

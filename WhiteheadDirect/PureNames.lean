@@ -1,5 +1,7 @@
-import WhiteheadDirect.PolygonGraph
-import WhiteheadDirect.ShortIndices
+module
+
+public import WhiteheadDirect.PolygonGraph
+public import WhiteheadDirect.ShortIndices
 
 /-!
 # Splitting the names when no edge needs two copies
@@ -9,6 +11,8 @@ positions. The vanishing mixed count guarantees this choice works for
 every lift. Surjectivity onto the old bouquet also accounts for letters
 that have no occurrence on any disk.
 -/
+
+@[expose] public section
 
 open Finset Topology CyclicTowers.Topology
 open scoped unitInterval

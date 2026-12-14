@@ -1,5 +1,7 @@
-import WhiteheadDirect.NerveData
-import WhiteheadDirect.TriangleParam
+module
+
+public import WhiteheadDirect.NerveData
+public import WhiteheadDirect.TriangleParam
 
 /-!
 # Barycentric charts for the vertices, edges and triangles of a nerve
@@ -7,6 +9,8 @@ import WhiteheadDirect.TriangleParam
 The colour order specifies the edge orientations. The bottom of a
 triangle square traverses AB, BC, CA, and the other sides are sent to A.
 -/
+
+@[expose] public section
 
 open Set Topology
 open OAI.EilenbergGanea.CWCover

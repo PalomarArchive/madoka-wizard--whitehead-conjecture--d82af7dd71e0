@@ -1,6 +1,10 @@
-import IdentitySystem.Colored
+module
+
+public import IdentitySystem.Colored
 
 /-! From the boundary lemma to the one exceptional corner used in cap surgery. -/
+@[expose] public section
+
 noncomputable section
 namespace IdentitySystem.Diagrams
 

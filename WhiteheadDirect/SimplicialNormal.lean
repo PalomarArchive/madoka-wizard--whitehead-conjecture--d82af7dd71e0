@@ -1,9 +1,11 @@
-import WhiteheadDirect.SimplicialStars
-import WhiteheadDirect.SimplicialReduce
-import WhiteheadDirect.NerveNormal
-import WhiteheadDirect.MeshAmbient
-import WhiteheadDirect.MeshSmall
-import WhiteheadDirect.MarkedMinimal
+module
+
+public import WhiteheadDirect.SimplicialStars
+public import WhiteheadDirect.SimplicialReduce
+public import WhiteheadDirect.NerveNormal
+public import WhiteheadDirect.MeshAmbient
+public import WhiteheadDirect.MeshSmall
+public import WhiteheadDirect.MarkedMinimal
 
 /-!
 # Unconditional initial normalization for simplicial subcomplexes
@@ -12,6 +14,8 @@ The simplicial ambient complex need not be finite or locally finite.
 Compactness is used only for the domain. The statement also applies
 to a space dominated up to homotopy by such a subcomplex.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 noncomputable section
 namespace WhiteheadDirect

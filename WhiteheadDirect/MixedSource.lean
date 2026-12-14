@@ -1,4 +1,6 @@
-import WhiteheadDirect.MixedBoundary
+module
+
+public import WhiteheadDirect.MixedBoundary
 
 /-!
 # Projection after a parallel edge is introduced
@@ -6,6 +8,8 @@ import WhiteheadDirect.MixedBoundary
 Each bigon projects by its longitudinal parameter. Old disks retain
 their full parameters. On their boundary the extra name disappears.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

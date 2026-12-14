@@ -1,7 +1,11 @@
-import IdentitySystem.Splice
-import IdentitySystem.Planar
+module
+
+public import IdentitySystem.Splice
+public import IdentitySystem.Planar
 
 /-! Discharge the uncolored hypotheses of the marked-diagram product. -/
+@[expose] public section
+
 namespace IdentitySystem.Diagrams
 open OAI.KervaireRibbon
 

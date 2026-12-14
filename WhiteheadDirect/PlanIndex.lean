@@ -1,5 +1,7 @@
-import WhiteheadDirect.Plan
-import WhiteheadDirect.OccurrenceList
+module
+
+public import WhiteheadDirect.Plan
+public import WhiteheadDirect.OccurrenceList
 
 /-!
 # Numbering a realized plan by initial segments
@@ -8,6 +10,8 @@ Physical copies are never permuted within a face. The positions in
 each list are reindexed in order, and vertices are recovered from the
 actual endpoints of the numbered edges.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

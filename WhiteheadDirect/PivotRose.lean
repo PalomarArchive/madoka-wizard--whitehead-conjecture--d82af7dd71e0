@@ -1,6 +1,8 @@
-import WhiteheadDirect.PivotBaseVertex
-import WhiteheadDirect.GraphDrop
-import WhiteheadDirect.BouquetGraph
+module
+
+public import WhiteheadDirect.PivotBaseVertex
+public import WhiteheadDirect.GraphDrop
+public import WhiteheadDirect.BouquetGraph
 
 /-!
 # The two projections from the expanded target graph
@@ -10,12 +12,14 @@ pivot edge, keeping the joining edge in the pivot letter's slot.
 Both contracted edges have opposite vertices at their ends.
 -/
 
+@[expose] public section
+
 open Set CyclicTowers.Counting
 noncomputable section
 namespace WhiteheadDirect.Model
 universe u
 
-private def collapsePair {A B : Type} (v : A × Bool → Bool) (a : A)
+def collapsePair {A B : Type} (v : A × Bool → Bool) (a : A)
     (ends : Function.Surjective (fun b => v (a,b)))
     (edge : {e // e ∉ ({a} : Set A)} ≃ B) :
     GraphDrop v (fun _ : B × Bool => ()) where
@@ -33,7 +37,7 @@ private def collapsePair {A B : Type} (v : A × Bool → Bool) (a : A)
 
 variable (m : Model.{u}) (i : Fin m.dirs) (H : Finset (Fin m.dirs))
 
-private def oldBaseEdges :
+def oldBaseEdges :
     {e // e ∉ ({.inr ()} : Set (Fin m.letters ⊕ Unit))} ≃ Fin m.letters where
   toFun := by
     rintro ⟨l|⟨⟩,h⟩
@@ -46,7 +50,7 @@ private def oldBaseEdges :
     · exact (h rfl).elim
   right_inv _ := rfl
 
-private def newBaseEdges :
+def newBaseEdges :
     {e // e ∉ ({.inl (m.X.letter i)} : Set (Fin m.letters ⊕ Unit))} ≃ Fin m.letters where
   toFun e := Sum.elim id (fun _ => m.X.letter i) e.val
   invFun l :=

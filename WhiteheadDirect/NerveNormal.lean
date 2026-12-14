@@ -1,8 +1,10 @@
-import WhiteheadDirect.NerveAmbient
-import WhiteheadDirect.NerveBased
-import WhiteheadDirect.NerveHomeo
-import WhiteheadDirect.NerveLift
-import WhiteheadDirect.PlanPoint
+module
+
+public import WhiteheadDirect.NerveAmbient
+public import WhiteheadDirect.NerveBased
+public import WhiteheadDirect.NerveHomeo
+public import WhiteheadDirect.NerveLift
+public import WhiteheadDirect.PlanPoint
 
 /-!
 # Initial normalization for finite triangular targets
@@ -12,6 +14,8 @@ The only assumption on its presentation is the ambient condition on
 all triangle relators, before restricting to the image. No information
 about a decomposition or a presentation of the source is required.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 noncomputable section
 namespace WhiteheadDirect

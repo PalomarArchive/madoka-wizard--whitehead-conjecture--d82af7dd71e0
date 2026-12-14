@@ -1,10 +1,14 @@
-import CyclicTowers.Presentation
+module
+
+public import CyclicTowers.Presentation
 
 /-!
 # Words for an oriented triangle and the vertex incidence of paths
 
 The path product convention places the first edge on the right.
 -/
+
+@[expose] public section
 
 namespace WhiteheadDirect
 

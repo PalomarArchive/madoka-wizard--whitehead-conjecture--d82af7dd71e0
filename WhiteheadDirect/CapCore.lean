@@ -1,9 +1,13 @@
-import WhiteheadDirect.CapPlan
-import WhiteheadDirect.Tile
+module
+
+public import WhiteheadDirect.CapPlan
+public import WhiteheadDirect.Tile
 
 /-!
 # The inner cone of a simplicial cap
 -/
+@[expose] public section
+
 open Set Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval Classical

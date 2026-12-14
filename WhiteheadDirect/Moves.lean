@@ -1,4 +1,6 @@
-import WhiteheadDirect.Model
+module
+
+public import WhiteheadDirect.Model
 
 /-!
 # Passing to a simpler counterexample
@@ -6,6 +8,8 @@ import WhiteheadDirect.Model
 A parallel edge projects by a homotopy equivalence. In a collapse we
 instead collapse components above a contractible subcomplex.
 -/
+@[expose] public section
+
 open Topology CyclicTowers.Topology
 namespace WhiteheadDirect
 universe u

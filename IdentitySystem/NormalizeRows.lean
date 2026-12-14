@@ -1,5 +1,7 @@
-import IdentitySystem.Normalize
-import IdentitySystem.Colored
+module
+
+public import IdentitySystem.Normalize
+public import IdentitySystem.Colored
 
 /-!
 # From arbitrary systems to indexed rows
@@ -8,6 +10,8 @@ Each word with a nonzero exponent is represented by a cyclic reading with
 an explicit path to its first letter. The construction uses only coefficient
 conjugation and preserves the exponent of every variable.
 -/
+
+@[expose] public section
 
 namespace IdentitySystem.Diagrams
 noncomputable section

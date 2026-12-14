@@ -1,4 +1,6 @@
-import IdentitySystem
+module
+
+public import IdentitySystem
 
 /-!
 # Reduction to finite products of conjugates
@@ -8,6 +10,8 @@ another such expression, or conjugated by a coefficient or a signed letter.
 The identity is handled separately, so a diagram attached to an expression
 always contains at least one disk.
 -/
+
+@[expose] public section
 
 namespace IdentitySystem
 noncomputable section

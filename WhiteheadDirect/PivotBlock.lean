@@ -1,4 +1,6 @@
-import WhiteheadDirect.PivotTurn
+module
+
+public import WhiteheadDirect.PivotTurn
 
 /-!
 # Positions in the word of a pivot move
@@ -8,6 +10,8 @@ contributes its retained letter followed in the product by the
 connecting edge for the turn immediately before that position.
 Either contribution may be absent.
 -/
+
+@[expose] public section
 
 namespace WhiteheadDirect.Model
 universe u

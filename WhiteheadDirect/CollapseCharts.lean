@@ -1,5 +1,7 @@
-import WhiteheadDirect.CollapseCWMap
-import WhiteheadDirect.Survivors
+module
+
+public import WhiteheadDirect.CollapseCWMap
+public import WhiteheadDirect.Survivors
 
 /-!
 # Surviving characteristic maps and the erased intervals
@@ -8,6 +10,8 @@ The old boundary subdivision can still be used on both quotient spaces.
 Each retained interval traverses its old edge. Each erased interval is
 constant, even upstairs where different components collapse independently.
 -/
+@[expose] public section
+
 open Set Metric Topology CyclicTowers.Topology OAI.EilenbergGanea.CWCover
 open scoped unitInterval
 noncomputable section

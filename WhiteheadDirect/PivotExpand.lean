@@ -1,7 +1,9 @@
-import WhiteheadDirect.PivotExpandData
-import WhiteheadDirect.Plan
-import WhiteheadDirect.PureNames
-import WhiteheadDirect.Model
+module
+
+public import WhiteheadDirect.PivotExpandData
+public import WhiteheadDirect.Plan
+public import WhiteheadDirect.PureNames
+public import WhiteheadDirect.Model
 
 /-!
 # Polygon data before collapsing the pivot edges
@@ -10,6 +12,8 @@ The expanded lists insert one connecting edge at each crossing.
 At an old position the next edge is determined by the last entry
 of the successor block, including at the cyclic seam.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace WhiteheadDirect.Model
@@ -108,7 +112,7 @@ theorem expand_next_inl (p : Fin m.positions) :
   rw [← List.getLast?_cons,hs,m.last_blocks,List.getLast?_cons]
   rfl
 
-private theorem expand_join (p : m.expandPos H) (t : ℕ)
+theorem expand_join (p : m.expandPos H) (t : ℕ)
     (ht : t < m.X.k (m.expandOwner H p)) :
     m.expandVertex H (reverseEnd (m.expandEnds H p t)) =
       m.expandVertex H (m.expandEnds H ((P.expandCycle H).next p) t) := by

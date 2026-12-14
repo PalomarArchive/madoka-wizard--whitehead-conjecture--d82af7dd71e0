@@ -1,13 +1,17 @@
-import IdentitySystem.Colored
+module
+
+public import IdentitySystem.Colored
 
 /-! Counting the vertices and bands directly from the permutations. -/
+@[expose] public section
+
 noncomputable section
 namespace IdentitySystem.Diagrams
 
 universe u
 variable {G : Type u} [Group G] {m : ℕ} {D V : Type} {rows : Fin m → Row G m}
 
-private theorem orbit_invariant (p : Equiv.Perm D) (f : D → V)
+theorem orbit_invariant (p : Equiv.Perm D) (f : D → V)
     (h : ∀ d, f (p d) = f d) {x y : D} (hxy : orbit p x y) : f x = f y := by
   change Relation.EqvGen (fun d e => p d = e) x y at hxy
   induction hxy with

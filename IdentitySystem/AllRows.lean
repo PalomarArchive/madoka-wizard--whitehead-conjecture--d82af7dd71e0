@@ -1,8 +1,12 @@
-import IdentitySystem.Doubling
+module
+
+public import IdentitySystem.Doubling
 
 /-! No positivity hypothesis is needed in the diagram application.
 An inactive generator may still occur in active rows. Keep its full output
 block and omit only its incidence constraint. -/
+
+@[expose] public section
 
 noncomputable section
 namespace IdentitySystem.Fixed

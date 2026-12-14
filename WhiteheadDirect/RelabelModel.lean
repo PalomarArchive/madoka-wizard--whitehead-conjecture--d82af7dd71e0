@@ -1,9 +1,13 @@
-import WhiteheadDirect.RelabelMap
-import WhiteheadDirect.RelabelProjection
+module
+
+public import WhiteheadDirect.RelabelMap
+public import WhiteheadDirect.RelabelProjection
 
 /-!
 # Polygonal marking after a consistent relabelling
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

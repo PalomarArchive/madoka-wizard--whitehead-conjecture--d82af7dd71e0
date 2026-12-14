@@ -1,7 +1,9 @@
-import WhiteheadDirect.MixedBoundary
-import WhiteheadDirect.PlanMark
-import WhiteheadDirect.BigonFibres
-import WhiteheadDirect.FiberProjection
+module
+
+public import WhiteheadDirect.MixedBoundary
+public import WhiteheadDirect.PlanMark
+public import WhiteheadDirect.BigonFibres
+public import WhiteheadDirect.FiberProjection
 
 /-!
 # Projection after adding parallel edges
@@ -11,6 +13,8 @@ of its bigon, and the right arc is its original in the section. Moving
 the copies across their bigons contracts every fibre of the projection
 on the enlarged lower space. The old disks keep their parameters.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

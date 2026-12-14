@@ -1,4 +1,6 @@
-import WhiteheadDirect.AttachEquivCylinder
+module
+
+public import WhiteheadDirect.AttachEquivCylinder
 
 /-!
 # Changing the attaching maps by homotopies
@@ -9,6 +11,8 @@ The tracks may move every point of the boundary, including the basepoint.
 The forward map commutes strictly with maps preserving the disk parameters
 and the prescribed boundary tracks.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

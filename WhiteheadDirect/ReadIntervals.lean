@@ -1,5 +1,7 @@
-import WhiteheadDirect.ConseqRose
-import WhiteheadDirect.Balance
+module
+
+public import WhiteheadDirect.ConseqRose
+public import WhiteheadDirect.Balance
 
 /-!
 # Reading a parametrized list of edges in a bouquet
@@ -8,6 +10,8 @@ The first position in a list is the last one traversed in the path.
 Separating that interval by a reparametrization realizes exactly the
 order of multiplication in the fundamental group.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Counting
 open scoped unitInterval

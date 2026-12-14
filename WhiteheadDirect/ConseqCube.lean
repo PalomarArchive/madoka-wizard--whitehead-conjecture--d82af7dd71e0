@@ -1,5 +1,7 @@
-import WhiteheadDirect.ConseqCore
-import WhiteheadDirect.ConseqSphere
+module
+
+public import WhiteheadDirect.ConseqCore
+public import WhiteheadDirect.ConseqSphere
 
 /-!
 # From the square to the two-cell sphere
@@ -8,6 +10,8 @@ The linear change of coordinates identifies the cube with the closed disk
 in the sup norm. It induces a homeomorphism of their boundary quotients.
 This makes the second homotopy group a direct test of the map assertion.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover

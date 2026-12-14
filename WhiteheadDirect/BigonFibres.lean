@@ -1,7 +1,9 @@
-import WhiteheadDirect.Bigon
-import WhiteheadDirect.BigonDeform
-import WhiteheadDirect.AttachmentPart
-import WhiteheadDirect.RimSlide
+module
+
+public import WhiteheadDirect.Bigon
+public import WhiteheadDirect.BigonDeform
+public import WhiteheadDirect.AttachmentPart
+public import WhiteheadDirect.RimSlide
 
 /-!
 # Contracting the bigons inside a disk attachment
@@ -11,6 +13,8 @@ attachment. A section and the left arcs cover the original lower space.
 Injectivity on these arcs suffices, since the remaining moving points lie
 in open disks, where characteristic maps already have unique coordinates.
 -/
+
+@[expose] public section
 
 open Set Metric Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

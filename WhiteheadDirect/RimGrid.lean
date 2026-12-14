@@ -1,4 +1,6 @@
-import WhiteheadDirect.RimGridPieces
+module
+
+public import WhiteheadDirect.RimGridPieces
 
 /-!
 # Subdivision with small closed stars on the rim
@@ -7,6 +9,8 @@ Choose one member of the cover around each subdivision vertex.
 Uniform continuity of the closed path puts both adjacent closed arcs
 inside that member, including at the join between the last and first.
 -/
+
+@[expose] public section
 
 open Set Metric Topology
 open scoped unitInterval

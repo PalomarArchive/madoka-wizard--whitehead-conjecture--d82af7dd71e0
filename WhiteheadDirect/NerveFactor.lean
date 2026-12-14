@@ -1,6 +1,8 @@
-import WhiteheadDirect.NervePush
-import WhiteheadDirect.RefineNerve
-import WhiteheadDirect.CoverEpi
+module
+
+public import WhiteheadDirect.NervePush
+public import WhiteheadDirect.RefineNerve
+public import WhiteheadDirect.CoverEpi
 
 /-!
 # Factoring a map through a nondegenerate simplicial map
@@ -10,6 +12,8 @@ infinitely many such components occur only finitely many are needed.
 The normalized weights have exactly the selected components as their
 positive sets. The new map therefore hits every nonempty pairwise overlap.
 -/
+
+@[expose] public section
 
 open Set Topology
 noncomputable section

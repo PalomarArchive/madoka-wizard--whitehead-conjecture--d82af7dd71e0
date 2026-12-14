@@ -1,5 +1,7 @@
-import WhiteheadDirect.PolygonGraph
-import WhiteheadDirect.OccurrenceList
+module
+
+public import WhiteheadDirect.PolygonGraph
+public import WhiteheadDirect.OccurrenceList
 
 /-!
 # Relabelling the edges of a polygonal graph
@@ -8,6 +10,8 @@ Each unoriented edge receives a new name. The sign of its old direction
 specifies the orientation of the new loop. All vertices map to the base
 of the bouquet, so the maps of the closed edges glue on the graph.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology CyclicTowers.CWStage CyclicTowers.Counting
 open scoped unitInterval

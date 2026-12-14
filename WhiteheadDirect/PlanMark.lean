@@ -1,11 +1,15 @@
-import WhiteheadDirect.PlanIndex
-import WhiteheadDirect.ShortReading
-import WhiteheadDirect.IntervalTarget
-import WhiteheadDirect.BoundaryIncidence
+module
+
+public import WhiteheadDirect.PlanIndex
+public import WhiteheadDirect.ShortReading
+public import WhiteheadDirect.IntervalTarget
+public import WhiteheadDirect.BoundaryIncidence
 
 /-!
 # Transporting a presentation to the numbered polygonal space
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

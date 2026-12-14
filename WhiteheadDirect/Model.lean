@@ -1,11 +1,13 @@
-import WhiteheadDirect.EdgeMap
-import WhiteheadDirect.ConseqCorrection
-import WhiteheadDirect.Geometry
-import WhiteheadDirect.Disks
-import WhiteheadDirect.MixedEdges
-import WhiteheadDirect.Complexity
-import WhiteheadDirect.BalanceCollapse
-import WhiteheadDirect.ConseqCore
+module
+
+public import WhiteheadDirect.EdgeMap
+public import WhiteheadDirect.ConseqCorrection
+public import WhiteheadDirect.Geometry
+public import WhiteheadDirect.Disks
+public import WhiteheadDirect.MixedEdges
+public import WhiteheadDirect.Complexity
+public import WhiteheadDirect.BalanceCollapse
+public import WhiteheadDirect.ConseqCore
 
 /-!
 # Reduced combinatorial maps
@@ -13,6 +15,8 @@ import WhiteheadDirect.ConseqCore
 We number the cells of the finite source and the one-vertex target.
 The polygonal marking relates these indices to the actual attaching maps.
 -/
+
+@[expose] public section
 
 open Topology CyclicTowers.Topology CyclicTowers.Counting CyclicTowers.Presentation
 open Finset

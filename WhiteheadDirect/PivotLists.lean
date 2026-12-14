@@ -1,6 +1,8 @@
-import WhiteheadDirect.PivotExpand
-import WhiteheadDirect.PivotAmbient
-import WhiteheadDirect.Pivot
+module
+
+public import WhiteheadDirect.PivotExpand
+public import WhiteheadDirect.PivotAmbient
+public import WhiteheadDirect.Pivot
 
 /-!
 # The two projections of an expanded attaching list
@@ -10,6 +12,8 @@ Forgetting instead the edges labelled by the pivot gives exactly the
 new blocks. Their list is nonempty because its signed word belongs to
 the new ambient presentation and therefore cannot be the identity.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace WhiteheadDirect.Model

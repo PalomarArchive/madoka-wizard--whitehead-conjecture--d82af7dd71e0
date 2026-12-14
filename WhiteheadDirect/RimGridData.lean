@@ -1,4 +1,6 @@
-import WhiteheadDirect.PeriodArcs
+module
+
+public import WhiteheadDirect.PeriodArcs
 
 /-!
 # Cyclic subdivision of the square boundary
@@ -6,6 +8,8 @@ import WhiteheadDirect.PeriodArcs
 The closed arcs cover the rim. Only adjacent arcs intersect, at the
 specified common endpoint, and the two neighbours of a vertex differ.
 -/
+
+@[expose] public section
 
 open scoped unitInterval
 namespace WhiteheadDirect

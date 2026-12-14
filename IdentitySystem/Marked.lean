@@ -1,9 +1,13 @@
-import IdentitySystem.Rigidity
-import IdentitySystem.Reduction
-import IdentitySystem.Pinch
+module
+
+public import IdentitySystem.Rigidity
+public import IdentitySystem.Reduction
+public import IdentitySystem.Pinch
 
 /-! Conditional reduction of the theorem to finite ribbon constructions and
 the boundary lemma. The constructions and surgery are explicit hypotheses. -/
+
+@[expose] public section
 
 noncomputable section
 namespace IdentitySystem.Diagrams

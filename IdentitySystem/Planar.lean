@@ -1,7 +1,11 @@
-import IdentitySystem.Colored
-import OAI.GroupTheory.Kervaire.Splicing
+module
+
+public import IdentitySystem.Colored
+public import OAI.GroupTheory.Kervaire.Splicing
 
 /-! Relate the elementary orbit definition to the permutation API used for surgery. -/
+@[expose] public section
+
 namespace IdentitySystem.Diagrams
 open Equiv Equiv.Perm OAI.KervaireRibbon
 

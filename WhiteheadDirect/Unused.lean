@@ -1,5 +1,7 @@
-import WhiteheadDirect.Bridge
-import WhiteheadDirect.PeriodLift
+module
+
+public import WhiteheadDirect.Bridge
+public import WhiteheadDirect.PeriodLift
 
 /-!
 # An unused edge must separate its endpoints
@@ -8,6 +10,8 @@ Wind once on the distinguished edge and take the zero value on the rest
 of the complex. Any real lift separates the two endpoints by one. It is
 integral on the complement, giving an interval coordinate for the cut.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover

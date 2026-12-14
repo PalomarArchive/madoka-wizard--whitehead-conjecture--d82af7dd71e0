@@ -1,5 +1,7 @@
-import CyclicTowers.Indicability
-import CyclicTowers.Lifting
+module
+
+public import CyclicTowers.Indicability
+public import CyclicTowers.Lifting
 
 /-!
 # The Euler bound at the top of a tower
@@ -9,6 +11,8 @@ fundamental group presentation obtained from a maximal tree. No homology
 vanishing at the top is assumed. The proof uses the exponent vectors of a
 normal closure and the finite-dimensional rank inequality.
 -/
+
+@[expose] public section
 
 namespace CyclicTowers.Topology
 

@@ -1,5 +1,7 @@
-import WhiteheadDirect.CapDetect
-import WhiteheadDirect.RimDisk
+module
+
+public import WhiteheadDirect.CapDetect
+public import WhiteheadDirect.RimDisk
 
 /-!
 # Gluing the two radial halves of a cap
@@ -7,6 +9,8 @@ import WhiteheadDirect.RimDisk
 The common circle has radial coordinate one half. Both formulas agree
 on the entire circle, including the endpoints of every sector.
 -/
+@[expose] public section
+
 open Set Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval Classical

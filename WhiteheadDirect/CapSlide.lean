@@ -1,8 +1,10 @@
-import WhiteheadDirect.RimGrid
-import WhiteheadDirect.CapSlideGlue
-import WhiteheadDirect.CapPlan
-import WhiteheadDirect.Tile
-import WhiteheadDirect.SimplicialStars
+module
+
+public import WhiteheadDirect.RimGrid
+public import WhiteheadDirect.CapSlideGlue
+public import WhiteheadDirect.CapPlan
+public import WhiteheadDirect.Tile
+public import WhiteheadDirect.SimplicialStars
 
 /-!
 # Replacing attaching loops by edge paths
@@ -13,6 +15,8 @@ to that simplex. Interpolation there is continuous for the weak
 topology by the quotient on the overlap. Throughout the slide each
 coordinate of the new point vanishes wherever the old one did.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval

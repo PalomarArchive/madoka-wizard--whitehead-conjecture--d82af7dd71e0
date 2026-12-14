@@ -1,5 +1,7 @@
-import WhiteheadDirect.Relabel
-import WhiteheadDirect.GraphIndexSpace
+module
+
+public import WhiteheadDirect.Relabel
+public import WhiteheadDirect.GraphIndexSpace
 
 /-!
 # The original graph of a polygonal map
@@ -7,6 +9,8 @@ import WhiteheadDirect.GraphIndexSpace
 The numbering of the source vertices is shared by the graph and the
 diagram. The starting points of oriented edges determine their ends.
 -/
+
+@[expose] public section
 
 open Topology CyclicTowers.Topology
 noncomputable section

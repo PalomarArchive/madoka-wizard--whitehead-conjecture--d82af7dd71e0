@@ -1,7 +1,9 @@
-import WhiteheadDirect.GraphSpaceData
-import WhiteheadDirect.WordRoseData
-import WhiteheadDirect.WordCycle
-import WhiteheadDirect.RimSlide
+module
+
+public import WhiteheadDirect.GraphSpaceData
+public import WhiteheadDirect.WordRoseData
+public import WhiteheadDirect.WordCycle
+public import WhiteheadDirect.RimSlide
 
 /-!
 # Polygon data before finite numbering
@@ -10,6 +12,8 @@ The geometry uses arbitrary finite index types. Source disks have a
 separate index K so a new family of disks can be distinguished from
 the original ones without transporting their characteristic maps.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

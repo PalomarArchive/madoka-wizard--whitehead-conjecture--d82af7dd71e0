@@ -1,8 +1,10 @@
-import WhiteheadDirect.IntervalTarget
-import WhiteheadDirect.ShortRose
-import WhiteheadDirect.ShortReading
-import WhiteheadDirect.WordCycle
-import WhiteheadDirect.BalancedDeletion
+module
+
+public import WhiteheadDirect.IntervalTarget
+public import WhiteheadDirect.ShortRose
+public import WhiteheadDirect.ShortReading
+public import WhiteheadDirect.WordCycle
+public import WhiteheadDirect.BalancedDeletion
 
 /-!
 # Reading the shortened bouquet
@@ -11,6 +13,8 @@ Compatibility of the retained lists and lifted ends suffices to identify
 every signed interval in the projected attaching loops. The ambient
 presentation comes from algebraic deletion, with the same signed words.
 -/
+@[expose] public section
+
 open Topology CyclicTowers.Topology
 open scoped unitInterval
 noncomputable section

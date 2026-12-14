@@ -1,4 +1,8 @@
-import WhiteheadDirect.TopologyImports
+module
+
+public import WhiteheadDirect.TopologyImports
+
+@[expose] public section
 
 open Set Topology
 noncomputable section

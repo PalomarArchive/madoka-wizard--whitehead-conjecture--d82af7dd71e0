@@ -1,4 +1,6 @@
-import CyclicTowers.Components
+module
+
+public import CyclicTowers.Components
 
 /-!
 # Mixed darts and parallel edges
@@ -6,6 +8,8 @@ import CyclicTowers.Components
 For a fixed label a source edge has at most one end with that label.
 Thus the number of new bigons is exactly the number of mixed darts.
 -/
+
+@[expose] public section
 
 open Finset CyclicTowers.Counting
 

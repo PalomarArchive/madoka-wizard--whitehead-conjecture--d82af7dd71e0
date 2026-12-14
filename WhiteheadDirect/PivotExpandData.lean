@@ -1,4 +1,6 @@
-import WhiteheadDirect.PivotBlock
+module
+
+public import WhiteheadDirect.PivotBlock
 
 /-!
 # Data of the expanded graph of a pivot cut
@@ -7,6 +9,8 @@ Each vertex becomes a pair of vertices joined by an oriented edge
 from the complementary side to the chosen side. The original edges
 are still present. A turn crossing the cut traverses a joining edge.
 -/
+
+@[expose] public section
 
 namespace WhiteheadDirect.Model
 universe u

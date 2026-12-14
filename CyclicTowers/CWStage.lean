@@ -5,7 +5,11 @@ Apache License 2.0. See LICENSE-OpenAI.
 Changes: adapted CWExtension to relative CW structures, narrowed imports, changed namespace,
 replaced the quotient proof by compactness for finite stages.
 -/
-import CyclicTowers.TopologyImports
+module
+
+public import CyclicTowers.TopologyImports
+
+@[expose] public section
 
 open Set Topology Metric
 

@@ -1,5 +1,7 @@
-import CyclicTowers.Indicability
-import WhiteheadDirect.Balance
+module
+
+public import CyclicTowers.Indicability
+public import WhiteheadDirect.Balance
 
 /-!
 # Rational abelianization and cyclic quotients
@@ -9,6 +11,8 @@ This statement applies to arbitrary groups. Finite generation is needed only
 to pass from a nonzero rational character to an infinite cyclic quotient.
 The comparison with first singular homology is a separate topological theorem.
 -/
+
+@[expose] public section
 
 open CyclicTowers.Topology CyclicTowers.Indicability CyclicTowers.Presentation Multiplicative
 open scoped TensorProduct

@@ -1,4 +1,6 @@
-import CyclicTowers.Presentation
+module
+
+public import CyclicTowers.Presentation
 
 /-!
 # Identity exponent matrices and central extensions
@@ -7,6 +9,8 @@ A homomorphism of coefficients into a group extends to a solution if its
 reduction modulo the center does. Solutions are lifted by correcting the
 central errors, using the exponent matrix exactly once in the correction.
 -/
+
+@[expose] public section
 
 namespace CyclicTowers.Presentation
 

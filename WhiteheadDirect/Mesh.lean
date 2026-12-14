@@ -1,5 +1,7 @@
-import WhiteheadDirect.TriangleWord
-import WhiteheadDirect.Geometry
+module
+
+public import WhiteheadDirect.TriangleWord
+public import WhiteheadDirect.Geometry
 
 /-!
 # Edges and faces of a possibly infinite open cover
@@ -7,6 +9,8 @@ import WhiteheadDirect.Geometry
 The cover need not be finite. The index types of its presentation
 live in the same universe as the vertices.
 -/
+@[expose] public section
+
 open Set Topology
 namespace WhiteheadDirect.Mesh
 universe u

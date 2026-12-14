@@ -1,6 +1,8 @@
-import WhiteheadDirect.Plan
-import WhiteheadDirect.Relabel
-import WhiteheadDirect.MixedNames
+module
+
+public import WhiteheadDirect.Plan
+public import WhiteheadDirect.Relabel
+public import WhiteheadDirect.MixedNames
 
 /-!
 # Polygon data for splitting a letter with mixed lifts
@@ -9,6 +11,8 @@ Keep all old disks and add a single target bigon with one lift for
 each mixed edge. The two sides of each lifted bigon are the original
 edge and its copy with opposite orientations.
 -/
+
+@[expose] public section
 
 open CyclicTowers.Counting
 noncomputable section

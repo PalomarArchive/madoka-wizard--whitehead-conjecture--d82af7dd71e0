@@ -1,4 +1,6 @@
-import WhiteheadDirect.Model
+module
+
+public import WhiteheadDirect.Model
 
 /-!
 # Counting after a letter split
@@ -9,6 +11,8 @@ receives one new occurrence, with multiplicity equal to the number of
 mixed source edges. The equivalences below are on occurrences before
 filtering by level, so the same data determine all levels at once.
 -/
+
+@[expose] public section
 
 open Finset CyclicTowers.Counting
 namespace WhiteheadDirect.Model

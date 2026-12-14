@@ -1,5 +1,7 @@
-import WhiteheadDirect.RoseCW
-import CyclicTowers.CWPair
+module
+
+public import WhiteheadDirect.RoseCW
+public import CyclicTowers.CWPair
 
 /-!
 # Integer weights on the actual one-skeleton
@@ -9,6 +11,8 @@ Integral weights wind about the unit circle and agree at zero on all
 vertices. A real lift recovers the weights as differences of vertex values.
 Neither a maximal tree nor a presentation of the fundamental group is needed.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology CyclicTowers.CWStage
 open OAI.EilenbergGanea.CWCollar WhiteheadDirect.Rose
@@ -28,7 +32,7 @@ abbrev edge (X : Type u) [TopologicalSpace X] [CWComplex (univ : Set X)] :=
 abbrev graph (X : Type u) [TopologicalSpace X] [T2Space X] [CWComplex (univ : Set X)] :=
   Skel (univ : Set X) 2
 
-private abbrev unitCircle := AddCircle (1 : ℝ)
+abbrev unitCircle := AddCircle (1 : ℝ)
 
 def point (v : vertex X) : graph X :=
   skelIncl 1 (charSkel 0 v (OAI.EilenbergGanea.CWCover.diskCenter 0))
@@ -97,12 +101,12 @@ theorem vertex_nonempty (hd : DimLETwo (univ : Set X)) (x : X) :
   · exact ⟨v⟩
   · exact ⟨left e⟩
 
-private def wind (n : ℤ) : C(Disk 1,unitCircle) :=
+def wind (n : ℤ) : C(Disk 1,unitCircle) :=
   ⟨fun z => (((Charts.time z : ℝ) * (n : ℝ) : ℝ) : unitCircle),
     QuotientAddGroup.continuous_mk.comp
       ((continuous_subtype_val.comp Charts.time.continuous).mul continuous_const)⟩
 
-private theorem wind_boundary (n : ℤ) (z : Boundary 1) :
+theorem wind_boundary (n : ℤ) (z : Boundary 1) :
     wind n ⟨z.val,sphere_subset_closedBall z.property⟩ = 0 := by
   let x : Disk 1 := ⟨z.val,sphere_subset_closedBall z.property⟩
   change (((Charts.time x : ℝ) * (n : ℝ) : ℝ) : AddCircle (1 : ℝ)) = 0
@@ -113,7 +117,7 @@ private theorem wind_boundary (n : ℤ) (z : Boundary 1) :
 
 variable [CWComplex.Finite (univ : Set X)]
 
-private def realize (w : edge X → ℤ) : C(graph X,unitCircle) := by
+def realize (w : edge X → ℤ) : C(graph X,unitCircle) := by
   letI : CompactSpace X := isCompact_univ_iff.mp (finite_compact univ)
   exact extendSkel (C := (univ : Set X)) 1 (ContinuousMap.const _ 0)
     (fun e => wind (w e)) (fun e z => wind_boundary (w e) z)

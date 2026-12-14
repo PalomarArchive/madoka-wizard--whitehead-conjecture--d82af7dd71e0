@@ -1,4 +1,6 @@
-import WhiteheadDirect.RimGridData
+module
+
+public import WhiteheadDirect.RimGridData
 
 /-!
 # The disk as a quotient of radial sectors
@@ -8,6 +10,8 @@ identifications are the rim identifications. At radius zero all sectors
 map to the same point.
 -/
 
+@[expose] public section
+
 open Set Metric Topology
 open OAI.EilenbergGanea.CWCover
 open scoped unitInterval
@@ -16,7 +20,7 @@ namespace WhiteheadDirect.RimGrid
 
 variable {n : ℕ} (g : RimGrid n)
 
-private theorem radius (i : Fin n) (r s : I) :
+theorem radius (i : Fin n) (r s : I) :
     ‖(r : ℝ) • (g.arc i s).val‖ = (r : ℝ) := by
   rw [norm_smul_of_nonneg r.2.1,mem_sphere_zero_iff_norm.mp (g.arc i s).property,mul_one]
 

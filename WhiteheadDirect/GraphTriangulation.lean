@@ -1,6 +1,8 @@
-import WhiteheadDirect.EdgeWeakGraph
-import WhiteheadDirect.LinearGraph
-import WhiteheadDirect.ThirdGraph
+module
+
+public import WhiteheadDirect.EdgeWeakGraph
+public import WhiteheadDirect.LinearGraph
+public import WhiteheadDirect.ThirdGraph
 
 /-!
 # Relative triangulation of an arbitrary CW one-skeleton
@@ -9,6 +11,8 @@ Subdividing all one-cells in thirds gives a simple graph, even in the
 presence of loops and parallel edges. A subset containing each closed
 edge whose interior it meets becomes a full subcomplex.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval

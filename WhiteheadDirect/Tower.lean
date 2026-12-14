@@ -1,4 +1,6 @@
-import WhiteheadDirect.Consequences
+module
+
+public import WhiteheadDirect.Consequences
 
 /-!
 # The map assertion along towers
@@ -8,6 +10,8 @@ nullhomotopy lifts along a cover. For a subcomplex, lift the map into
 the preimage of that subcomplex in a contractible cover of the relevant
 component of the previous stage. Apply the original map theorem there.
 -/
+
+@[expose] public section
 
 open Topology CyclicTowers.Topology
 open scoped unitInterval

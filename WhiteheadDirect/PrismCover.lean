@@ -1,5 +1,7 @@
-import WhiteheadDirect.Prism
-import WhiteheadDirect.TrackCover
+module
+
+public import WhiteheadDirect.Prism
+public import WhiteheadDirect.TrackCover
 
 /-!
 # A primitive on a refinement of a cover of a contractible space
@@ -9,6 +11,8 @@ tracks defines a weight at the finer of its two levels. For the
 coboundary formula refine all three pairs to one common level.
 No compactness of the ambient space is used.
 -/
+@[expose] public section
+
 open Set Topology
 open scoped unitInterval
 noncomputable section

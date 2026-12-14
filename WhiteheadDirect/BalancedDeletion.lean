@@ -1,4 +1,6 @@
-import WhiteheadDirect.BalanceCollapse
+module
+
+public import WhiteheadDirect.BalanceCollapse
 
 /-!
 # The ambient presentation after a balanced deletion
@@ -9,6 +11,8 @@ Rational spanning on the removed letters supplies integral dual
 coordinates on all surviving relators. Thus the geometric rule itself
 does not require the coefficient theorem.
 -/
+@[expose] public section
+
 open CyclicTowers.Counting CyclicTowers.Presentation
 namespace WhiteheadDirect
 universe u

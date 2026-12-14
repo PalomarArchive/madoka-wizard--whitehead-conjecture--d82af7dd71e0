@@ -1,5 +1,7 @@
-import WhiteheadDirect.PivotExpandData
-import WhiteheadDirect.GraphSpaceGlue
+module
+
+public import WhiteheadDirect.PivotExpandData
+public import WhiteheadDirect.GraphSpaceGlue
 
 /-!
 # The two vertices of the expanded target graph
@@ -9,6 +11,8 @@ initial vertex. A connecting edge goes from the complementary side to
 the chosen side. Projection of the expanded source vertices to the side
 coordinate is therefore compatible with all the labelled edges.
 -/
+
+@[expose] public section
 
 open CyclicTowers.Counting
 open scoped unitInterval

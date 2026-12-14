@@ -1,5 +1,7 @@
-import WhiteheadDirect.GraphSpaceCW
-import WhiteheadDirect.BouquetGraph
+module
+
+public import WhiteheadDirect.GraphSpaceCW
+public import WhiteheadDirect.BouquetGraph
 
 /-!
 # The one-vertex case of the graph cell structure
@@ -7,6 +9,8 @@ import WhiteheadDirect.BouquetGraph
 A marked bouquet already gives the graph and its edge parametrizations.
 Apply the same chart construction as for any other finite graph.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
@@ -27,7 +31,7 @@ theorem no_cells (n : ℕ) (hn : 2 < n) : IsEmpty (Cell.{u} J L n) :=
 
 variable [Finite L] [T2Space X]
 
-private abbrev graph : GraphSpace.{u} Unit L (fun _ => ()) := by
+abbrev graph : GraphSpace.{u} Unit L (fun _ => ()) := by
   letI : CompactSpace a.lower := m.b.quotient.surjective.compactSpace m.b.quotient.continuous
   exact m.b.asGraph (fun _ => true)
 

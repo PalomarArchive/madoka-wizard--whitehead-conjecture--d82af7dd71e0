@@ -1,6 +1,8 @@
-import WhiteheadDirect.Plan
-import WhiteheadDirect.GraphSpaceGlue
-import WhiteheadDirect.WordRose
+module
+
+public import WhiteheadDirect.Plan
+public import WhiteheadDirect.GraphSpaceGlue
+public import WhiteheadDirect.WordRose
 
 /-!
 # Mapping a realized graph to a signed bouquet
@@ -9,6 +11,8 @@ All vertices map to the common bouquet point. The label of the positive
 edge determines its image, and consistency gives the pointwise formula
 for the opposite traversal.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval

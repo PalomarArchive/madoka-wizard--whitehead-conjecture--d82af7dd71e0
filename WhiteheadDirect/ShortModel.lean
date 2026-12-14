@@ -1,5 +1,7 @@
-import WhiteheadDirect.ShortCW
-import WhiteheadDirect.DeleteCounts
+module
+
+public import WhiteheadDirect.ShortCW
+public import WhiteheadDirect.DeleteCounts
 
 /-!
 # Numbering the reparametrized cellular map
@@ -8,6 +10,8 @@ The inputs at this point concern the incidence diagram and its marking.
 There is no choice of the underlying spaces, characteristic squares,
 map, quotient projections, profile or height left to make.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology CyclicTowers.Counting
 open OAI.EilenbergGanea.CWCover
 noncomputable section
@@ -44,7 +48,7 @@ structure Numbering where
 namespace Numbering
 variable {S} (N : S.Numbering)
 
-private def pairEquiv (m : Model) (F : Finset (Fin m.faces)) :
+def pairEquiv (m : Model) (F : Finset (Fin m.faces)) :
     (Σ j : {i : Fin m.faces // i ∉ F}, Fin (m.X.k j.val)) ≃
       {j : (Σ j : Fin m.faces, Fin (m.X.k j)) // j.1 ∉ F} where
   toFun j := ⟨⟨j.1.val,j.2⟩,j.1.property⟩

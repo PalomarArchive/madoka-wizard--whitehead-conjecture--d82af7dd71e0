@@ -1,5 +1,7 @@
-import WhiteheadDirect.Balance
-import IdentitySystem.Solution
+module
+
+public import WhiteheadDirect.Balance
+public import IdentitySystem.Solution
 
 /-!
 # Exact specialization of the nonsingular systems theorem
@@ -8,6 +10,8 @@ The full statement is recorded here to explain the reduction to the
 identity matrix. The unconditional proof in WhiteheadDirect.IdentityBridge
 uses only the formalized identity case.
 -/
+
+@[expose] public section
 
 open CyclicTowers.Presentation
 namespace WhiteheadDirect

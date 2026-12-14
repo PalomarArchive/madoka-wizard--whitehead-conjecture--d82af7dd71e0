@@ -1,4 +1,6 @@
-import WhiteheadDirect.NerveFactor
+module
+
+public import WhiteheadDirect.NerveFactor
 
 /-!
 # Transporting the surjection along a homeomorphism
@@ -6,6 +8,8 @@ import WhiteheadDirect.NerveFactor
 Lift a target loop after changing coordinates. Moving it back preserves
 the based homotopy, including the two casts at the basepoint.
 -/
+@[expose] public section
+
 open Set Topology
 namespace WhiteheadDirect
 

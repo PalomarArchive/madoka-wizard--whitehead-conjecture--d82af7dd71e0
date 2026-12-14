@@ -1,5 +1,7 @@
-import WhiteheadDirect.Polygon
-import WhiteheadDirect.ReadIntervals
+module
+
+public import WhiteheadDirect.Polygon
+public import WhiteheadDirect.ReadIntervals
 
 /-!
 # Numbered target from parametrized loops
@@ -8,6 +10,8 @@ The subdivision of every boundary loop gives both the identity in
 the fundamental group and the pointwise incidence required to form
 target subcomplexes. Nonemptiness of each word follows from the model.
 -/
+@[expose] public section
+
 open Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

@@ -1,4 +1,6 @@
-import IdentitySystem.FaceFlow
+module
+
+public import IdentitySystem.FaceFlow
 
 /-!
 # One word per face
@@ -7,6 +9,8 @@ A face has no preferred start. We take its quotient representative, go once
 around the face, and invert the resulting product. Changing the start
 conjugates the product, so its triviality is independent of this choice.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace IdentitySystem.Diagrams

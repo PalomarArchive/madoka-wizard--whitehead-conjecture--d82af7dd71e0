@@ -1,6 +1,10 @@
-import OAI.GroupTheory.Kervaire.SignedIncidence
+module
+
+public import OAI.GroupTheory.Kervaire.SignedIncidence
 
 /-! Common definitions for a family of coupled incidence maps. -/
+@[expose] public section
+
 noncomputable section
 
 open OAI OAI.KervaireIncidenceCurrent

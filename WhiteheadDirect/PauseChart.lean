@@ -1,5 +1,7 @@
-import WhiteheadDirect.Pause
-import WhiteheadDirect.CollapseCharts
+module
+
+public import WhiteheadDirect.Pause
+public import WhiteheadDirect.CollapseCharts
 
 /-!
 # Images of characteristic charts after removing pauses
@@ -8,6 +10,8 @@ Surjectivity of the parameter map, together with preservation and
 reflection of the interior, identifies both images. An interior point
 in a descended chart still has a singleton fibre in the whole disk.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology OAI.EilenbergGanea.CWCover
 open scoped unitInterval

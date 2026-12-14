@@ -1,5 +1,7 @@
-import WhiteheadDirect.ConseqCube
-import CyclicTowers.DiskPort
+module
+
+public import WhiteheadDirect.ConseqCube
+public import CyclicTowers.DiskPort
 
 /-!
 # Extending a contraction one dimension at a time
@@ -10,6 +12,8 @@ on its boundary, so the corresponding homotopy group is precisely the
 obstruction. The quotient topology of the attachment allows any number
 of cells in one dimension.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

@@ -1,4 +1,6 @@
-import WhiteheadDirect.GraphSpace
+module
+
+public import WhiteheadDirect.GraphSpace
 
 /-!
 # Orienting the edges of a bouquet as a graph
@@ -6,6 +8,8 @@ import WhiteheadDirect.GraphSpace
 A false sign reverses the unit-interval parameter. The common vertex
 is fixed, and each point of the original closed edge remains covered.
 -/
+
+@[expose] public section
 
 open Topology
 open scoped unitInterval
@@ -15,7 +19,7 @@ universe u
 
 variable {X : Type u} [TopologicalSpace X] {L : Type} {x : X}
 
-private def param (s : Bool) : C(I,I) :=
+def param (s : Bool) : C(I,I) :=
   if s then ContinuousMap.id I else ⟨unitInterval.symm,unitInterval.continuous_symm⟩
 
 private theorem param_apply (s : Bool) (t : I) :
@@ -24,7 +28,7 @@ private theorem param_apply (s : Bool) (t : I) :
 private theorem param_inv (s : Bool) (t : I) : param s (param s t) = t := by
   cases s <;> simp [param_apply]
 
-private theorem param_end (s : Bool) (t : I) (h : param s t = 0 ∨ param s t = 1) :
+theorem param_end (s : Bool) (t : I) (h : param s t = 0 ∨ param s t = 1) :
     t = 0 ∨ t = 1 := by
   rw [← param_inv s t]
   cases s <;> rcases h with h | h <;> simp [h,param_apply]

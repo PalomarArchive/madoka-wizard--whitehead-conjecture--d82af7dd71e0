@@ -1,4 +1,6 @@
-import CyclicTowers.GroupImports
+module
+
+public import CyclicTowers.GroupImports
 
 /-!
 # Laurent descent for a cyclic cover (the algebra in Lemma 2.2)
@@ -8,6 +10,8 @@ sequence of elements of M indexed by ℤ. Translation is multiplication by t,
 the difference operator is multiplication by t - 1 and augmentation is
 specialization at 1. No finiteness of the set of cells is needed.
 -/
+
+@[expose] public section
 
 namespace CyclicTowers.Laurent
 

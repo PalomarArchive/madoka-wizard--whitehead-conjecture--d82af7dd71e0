@@ -1,8 +1,12 @@
-import IdentitySystem.Mixer
-import IdentitySystem.BandMatrix
-import OAI.GroupTheory.Kervaire.Rotations
+module
+
+public import IdentitySystem.Mixer
+public import IdentitySystem.BandMatrix
+public import OAI.GroupTheory.Kervaire.Rotations
 
 /-! The fixed-space estimate on the actual darts of a closed diagram. -/
+@[expose] public section
+
 noncomputable section
 namespace IdentitySystem.Diagrams.ClosedDiagram
 open OAI.KervaireIncidenceCurrent OAI.KervaireUnitaryHomotopy

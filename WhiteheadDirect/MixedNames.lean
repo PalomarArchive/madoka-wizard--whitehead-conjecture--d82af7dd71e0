@@ -1,4 +1,6 @@
-import WhiteheadDirect.PureNames
+module
+
+public import WhiteheadDirect.PureNames
 
 /-!
 # Lifting the words after copying the mixed edges
@@ -8,6 +10,8 @@ old name, and its copy takes the new name. An unmixed edge changes
 name only when a lift of a complementary occurrence requires it.
 All lifts preserve their original orientation.
 -/
+
+@[expose] public section
 
 open Finset
 noncomputable section

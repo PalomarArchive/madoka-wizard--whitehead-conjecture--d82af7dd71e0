@@ -1,4 +1,6 @@
-import WhiteheadDirect.ConseqRose
+module
+
+public import WhiteheadDirect.ConseqRose
 
 /-!
 # Killing the disk obstructions of a balanced presentation
@@ -8,6 +10,8 @@ The graph is first contracted in the total space. The resulting face
 maps determine a correction on the graph with values in its loop space.
 The final homotopy moves the bottom side through that correction.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology CyclicTowers.Presentation
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

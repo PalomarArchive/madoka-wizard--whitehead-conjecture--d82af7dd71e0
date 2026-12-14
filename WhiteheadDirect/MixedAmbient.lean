@@ -1,6 +1,8 @@
-import WhiteheadDirect.MixedPlan
-import WhiteheadDirect.PlanMark
-import WhiteheadDirect.Parallel
+module
+
+public import WhiteheadDirect.MixedPlan
+public import WhiteheadDirect.PlanMark
+public import WhiteheadDirect.Parallel
 
 /-!
 # Ambient presentation of a split with a bigon
@@ -9,6 +11,8 @@ Forgetting the distinction between the two edge names takes each
 old attaching word back to its original value. The new face reads
 the parallel-edge relation in the enlarged alphabet.
 -/
+
+@[expose] public section
 
 namespace WhiteheadDirect.Model.Polygon
 universe u

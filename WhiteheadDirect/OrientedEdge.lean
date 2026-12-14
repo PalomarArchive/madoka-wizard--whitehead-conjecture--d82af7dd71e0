@@ -1,8 +1,12 @@
-import WhiteheadDirect.UnusedCell
+module
+
+public import WhiteheadDirect.UnusedCell
 
 /-!
 # The two orientations of a source edge
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology CyclicTowers.CWStage WhiteheadDirect.Rose
 open scoped unitInterval
@@ -11,7 +15,7 @@ namespace WhiteheadDirect.EdgeMap
 
 variable {X : Type*} [TopologicalSpace X] [T2Space X] [CWComplex (univ : Set X)]
 
-private def parameter (b : Bool) : I ≃ₜ I :=
+def parameter (b : Bool) : I ≃ₜ I :=
   if b then Homeomorph.refl I else unitInterval.symmHomeomorph
 
 /-- Increasing chart parameter for the positive orientation, decreasing for the other. -/

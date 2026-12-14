@@ -1,6 +1,8 @@
-import WhiteheadDirect.NerveCharts
-import WhiteheadDirect.NervePlan
-import WhiteheadDirect.PlanSpace
+module
+
+public import WhiteheadDirect.NerveCharts
+public import WhiteheadDirect.NervePlan
+public import WhiteheadDirect.PlanSpace
 
 /-!
 # Realizing the triangular charts on the actual source CW complex
@@ -9,6 +11,8 @@ The characteristic squares and the barycentric charts trace the same
 three closed intervals on the lower graph, including both endpoints
 and the three stationary sides of the square.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

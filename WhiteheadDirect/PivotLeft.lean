@@ -1,7 +1,9 @@
-import WhiteheadDirect.PivotGraph
-import WhiteheadDirect.PivotLists
-import WhiteheadDirect.PlanDrop
-import WhiteheadDirect.OriginalGraph
+module
+
+public import WhiteheadDirect.PivotGraph
+public import WhiteheadDirect.PivotLists
+public import WhiteheadDirect.PlanDrop
+public import WhiteheadDirect.OriginalGraph
 
 /-!
 # The original source as a quotient of the expanded source
@@ -10,6 +12,8 @@ Every connecting edge maps to its old vertex. All original oriented
 edges retain their parameters. The corresponding change of time on each
 expanded disk thus forgets exactly the inserted positions.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

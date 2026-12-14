@@ -1,5 +1,7 @@
-import WhiteheadDirect.PivotRight
-import WhiteheadDirect.PivotSquare
+module
+
+public import WhiteheadDirect.PivotRight
+public import WhiteheadDirect.PivotSquare
 
 /-!
 # The square on the new side of the common expansion
@@ -8,6 +10,8 @@ On each lifted disk both projections use the same time change. An
 old edge labelled by the pivot is sent to a vertex, while a connector
 is read in the chosen direction of that pivot.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

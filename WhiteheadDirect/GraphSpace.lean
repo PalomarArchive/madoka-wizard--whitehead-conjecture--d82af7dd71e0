@@ -1,4 +1,6 @@
-import WhiteheadDirect.ConseqCorrection
+module
+
+public import WhiteheadDirect.ConseqCorrection
 
 /-!
 # Realizing a finite graph with fixed endpoint maps
@@ -7,6 +9,8 @@ Interpolate the vertex coordinates linearly. On the interior of an
 edge, two additional coordinates recover both its index and its
 parameter. This allows loops, parallel edges and isolated vertices.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval

@@ -1,4 +1,6 @@
-import WhiteheadDirect.Pivot
+module
+
+public import WhiteheadDirect.Pivot
 
 /-!
 # Embedding a presentation in an acyclic one
@@ -8,6 +10,8 @@ ranges. Pulling the remaining relators back along the resulting alphabet
 equivalence expresses the large presentation in the form required by
 `Ambient`. No finiteness of the ambient presentation is needed.
 -/
+
+@[expose] public section
 
 open CyclicTowers.Presentation
 namespace WhiteheadDirect.Ambient

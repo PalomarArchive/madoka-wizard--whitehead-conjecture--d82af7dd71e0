@@ -1,8 +1,10 @@
-import IdentitySystem.Assembly
-import IdentitySystem.CyclePhase
-import IdentitySystem.MixerRelations
-import IdentitySystem.OperatorShift
-import IdentitySystem.Solution
+module
+
+public import IdentitySystem.Assembly
+public import IdentitySystem.CyclePhase
+public import IdentitySystem.MixerRelations
+public import IdentitySystem.OperatorShift
+public import IdentitySystem.Solution
 
 /-!
 # Group equations with identity exponent matrix
@@ -10,6 +12,8 @@ import IdentitySystem.Solution
 The analytic estimate uses a common tuple for all rows, chosen after the
 boundary rotations. The group-theoretic reduction is independent of that choice.
 -/
+@[expose] public section
+
 namespace IdentitySystem
 open OAI.KervaireFixed Diagrams
 

@@ -1,4 +1,6 @@
-import CyclicTowers.CWHEP
+module
+
+public import CyclicTowers.CWHEP
 
 /-!
 # Ordinary finite CW pairs
@@ -8,6 +10,8 @@ structure by retaining precisely the cells outside the subcomplex. This
 allows the extension and restoration results to take actual subcomplexes
 of ordinary finite CW complexes as input.
 -/
+
+@[expose] public section
 
 open Set Topology Metric
 open scoped unitInterval

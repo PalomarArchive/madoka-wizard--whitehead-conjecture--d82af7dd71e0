@@ -1,5 +1,7 @@
-import WhiteheadDirect.GraphSpaceData
-import WhiteheadDirect.ReattachSpace
+module
+
+public import WhiteheadDirect.GraphSpaceData
+public import WhiteheadDirect.ReattachSpace
 
 /-!
 # Attaching disks to a realized graph
@@ -8,6 +10,8 @@ The quotient construction uses lifted indices in the universe of the
 graph. We retain the original face set in the attachment. The formulas
 also hold on the universal subtype used for a stage carrier.
 -/
+
+@[expose] public section
 
 open Set Metric Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

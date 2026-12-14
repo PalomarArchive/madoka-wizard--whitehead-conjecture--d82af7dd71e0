@@ -1,7 +1,9 @@
-import IdentitySystem.CycleWord
-import IdentitySystem.FacePhase
-import IdentitySystem.BoundaryCount
-import OAI.GroupTheory.Kervaire.MixingOperators
+module
+
+public import IdentitySystem.CycleWord
+public import IdentitySystem.FacePhase
+public import IdentitySystem.BoundaryCount
+public import OAI.GroupTheory.Kervaire.MixingOperators
 
 /-!
 # Phase of the weighted face permutation
@@ -10,6 +12,8 @@ The scalar hypotheses in the boundary argument come from the regular
 representation. The coordinates of a face start at the same dart as its
 word. In the operator product the last inverse label acts on the left.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace IdentitySystem.Diagrams.ClosedDiagram

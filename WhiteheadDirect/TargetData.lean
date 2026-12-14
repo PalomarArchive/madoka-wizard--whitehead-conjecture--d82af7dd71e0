@@ -1,6 +1,8 @@
-import WhiteheadDirect.Subrose
-import WhiteheadDirect.RoseSubcomplex
-import WhiteheadDirect.QuotientMoves
+module
+
+public import WhiteheadDirect.Subrose
+public import WhiteheadDirect.RoseSubcomplex
+public import WhiteheadDirect.QuotientMoves
 
 /-!
 # One reading of the target works for all balanced collapses
@@ -10,6 +12,8 @@ Every point on its attaching path lies at the vertex or on a recorded
 edge. This pointwise condition is stronger than an identity in a free
 group, where a detour across an unrecorded edge could cancel.
 -/
+@[expose] public section
+
 open Topology CyclicTowers.Topology CyclicTowers.Counting
 open OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

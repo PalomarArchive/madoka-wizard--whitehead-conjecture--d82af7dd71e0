@@ -1,7 +1,9 @@
-import WhiteheadDirect.PureAmbient
-import WhiteheadDirect.RelabelModel
-import WhiteheadDirect.WordRose
-import WhiteheadDirect.SplitCounts
+module
+
+public import WhiteheadDirect.PureAmbient
+public import WhiteheadDirect.RelabelModel
+public import WhiteheadDirect.WordRose
+public import WhiteheadDirect.SplitCounts
 
 /-!
 # Splitting a letter without mixed edges
@@ -10,6 +12,8 @@ When no edge needs both names, the source and its attaching maps stay
 fixed. Both names occur on edges. The parallel bigon appears only in
 the ambient presentation, and contributes no position to the model.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

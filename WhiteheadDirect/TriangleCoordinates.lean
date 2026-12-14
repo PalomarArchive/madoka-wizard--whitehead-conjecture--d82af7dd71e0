@@ -1,4 +1,6 @@
-import WhiteheadDirect.Pause
+module
+
+public import WhiteheadDirect.Pause
 
 /-!
 # Real coordinates for the triangular characteristic map
@@ -7,6 +9,8 @@ The radial coordinate is the sum of the two nonconstant barycentric
 coordinates. For fixed positive radius the transverse coordinate is
 strictly increasing on its full interval, with endpoints zero and one.
 -/
+
+@[expose] public section
 
 open Set
 noncomputable section

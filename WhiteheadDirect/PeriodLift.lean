@@ -1,4 +1,6 @@
-import WhiteheadDirect.ConseqCube
+module
+
+public import WhiteheadDirect.ConseqCube
 
 /-!
 # Lifting circle-valued maps
@@ -8,6 +10,8 @@ the initial point of a lift from its endpoint. The displacement is
 independent of the starting sheet. Triviality of this character is the
 covering-space criterion for a continuous real-valued lift.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open scoped unitInterval

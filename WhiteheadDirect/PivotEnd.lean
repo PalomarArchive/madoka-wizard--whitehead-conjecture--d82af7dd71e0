@@ -1,5 +1,7 @@
-import WhiteheadDirect.PivotGraphData
-import WhiteheadDirect.PureNames
+module
+
+public import WhiteheadDirect.PivotGraphData
+public import WhiteheadDirect.PureNames
 
 /-!
 # Retained edge ends and the orientation of a pivot
@@ -8,6 +10,8 @@ Every new connector is oriented from the complement of the cut into
 the cut. Its positive traversal receives the signed pivot direction,
 including when that direction is inverse to the chosen generator.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

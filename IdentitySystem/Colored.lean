@@ -1,6 +1,10 @@
-import IdentitySystem
+module
+
+public import IdentitySystem
 
 /-! Finite colored diagrams for a family of words of unequal lengths. -/
+@[expose] public section
+
 noncomputable section
 namespace IdentitySystem.Diagrams
 

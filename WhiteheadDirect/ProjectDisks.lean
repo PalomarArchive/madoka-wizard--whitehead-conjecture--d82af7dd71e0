@@ -1,4 +1,6 @@
-import WhiteheadDirect.Pause
+module
+
+public import WhiteheadDirect.Pause
 
 /-!
 # Projection across a family of reparametrized disks
@@ -7,6 +9,8 @@ A monotone change of time can identify points along the bottom of a
 square but is injective on its interior. Compatible disk maps therefore
 extend a graph map without adding any nontrivial fibres outside the graph.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

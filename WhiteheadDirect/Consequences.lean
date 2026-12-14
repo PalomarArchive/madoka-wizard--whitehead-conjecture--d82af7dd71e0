@@ -1,5 +1,7 @@
-import WhiteheadDirect.ConseqCells
-import WhiteheadDirect.ConseqCover
+module
+
+public import WhiteheadDirect.ConseqCells
+public import WhiteheadDirect.ConseqCover
 
 /-!
 # Consequences of the direct finite-source map theorem
@@ -9,6 +11,8 @@ The general kernel theorem uses only realization of balanced presentations.
 The promotion to all higher homotopy groups uses a pointed covering
 and an explicit extension of a contraction over the lifted cells.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open scoped Topology.Homotopy

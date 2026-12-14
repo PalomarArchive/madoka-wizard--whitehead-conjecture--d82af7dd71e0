@@ -1,6 +1,8 @@
-import WhiteheadDirect.RetainedCW
-import WhiteheadDirect.QuotientMoves
-import WhiteheadDirect.EdgeMap
+module
+
+public import WhiteheadDirect.RetainedCW
+public import WhiteheadDirect.QuotientMoves
+public import WhiteheadDirect.EdgeMap
 
 /-!
 # Cellular structure of a component collapse
@@ -11,6 +13,8 @@ new vertices, and retain exactly the positive-dimensional cells outside
 the subcomplex. This also applies when all components are sent to a single
 point.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology
 open scoped unitInterval

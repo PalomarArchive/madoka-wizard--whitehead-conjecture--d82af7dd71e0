@@ -1,6 +1,10 @@
-import CyclicTowers.LiftedCW
+module
+
+public import CyclicTowers.LiftedCW
 
 /-! Characteristic maps of cells obtained from closed disks. -/
+@[expose] public section
+
 open Set Metric Topology
 open OAI.EilenbergGanea.CWCover (Disk diskCenter)
 noncomputable section
@@ -49,7 +53,7 @@ theorem continuous : ContinuousOn (total f) (closedBall 0 1) := by
 variable (inj : ∀ z w : Disk n, ‖z.val‖ < 1 → f z = f w → z = w)
 
 include inj in
-private theorem unique {x y : Fin n → ℝ} (hx : x ∈ ball 0 1) (hy : y ∈ closedBall 0 1)
+theorem unique {x y : Fin n → ℝ} (hx : x ∈ ball 0 1) (hy : y ∈ closedBall 0 1)
     (eq : total f x = total f y) : x = y := by
   rw [total_apply f _ (ball_subset_closedBall hx),total_apply f _ hy] at eq
   have lt : ‖x‖ < 1 := by simpa only [mem_ball,dist_zero_right] using hx

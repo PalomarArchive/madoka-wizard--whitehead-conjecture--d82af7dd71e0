@@ -1,4 +1,6 @@
-import WhiteheadDirect.RetainedCW
+module
+
+public import WhiteheadDirect.RetainedCW
 
 /-!
 # Replacing the characteristic maps of the two-cells
@@ -8,6 +10,8 @@ continuous replacement on a closed disk need only have singleton fibres
 through its interior points. Compactness of the disk then gives continuity
 of the inverse on the open image.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover

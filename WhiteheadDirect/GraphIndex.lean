@@ -1,5 +1,7 @@
-import WhiteheadDirect.VertexEnds
-import WhiteheadDirect.ShortIntervals
+module
+
+public import WhiteheadDirect.VertexEnds
+public import WhiteheadDirect.ShortIntervals
 
 /-!
 # Numbering the actual endpoints of the one-cells
@@ -7,6 +9,8 @@ import WhiteheadDirect.ShortIntervals
 Different numbered vertices give different points of the space. This
 lets us infer the combinatorial joins from equalities on disk boundaries.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open scoped unitInterval
 noncomputable section

@@ -1,6 +1,10 @@
-import IdentitySystem.Basic
+module
+
+public import IdentitySystem.Basic
 
 /-! A product frame adapted to the bracket in each incidence factor. -/
+
+@[expose] public section
 
 noncomputable section
 open OAI OAI.KervaireIncidenceCurrent Module

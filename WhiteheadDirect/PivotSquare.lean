@@ -1,6 +1,8 @@
-import WhiteheadDirect.PivotTarget
-import WhiteheadDirect.PivotRose
-import WhiteheadDirect.PlanDrop
+module
+
+public import WhiteheadDirect.PivotTarget
+public import WhiteheadDirect.PivotRose
+public import WhiteheadDirect.PlanDrop
 
 /-!
 # Descending a projection square to the expanded target
@@ -10,6 +12,8 @@ projection already agrees with the graph projection. Both use the same
 time change, so this gives compatibility on the target without reading
 the attaching words again.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

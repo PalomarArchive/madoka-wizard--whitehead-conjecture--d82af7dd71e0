@@ -1,4 +1,6 @@
-import WhiteheadDirect.TopologyImports
+module
+
+public import WhiteheadDirect.TopologyImports
 
 /-!
 # Finite refinement by path components
@@ -7,6 +9,8 @@ Use pairs consisting of an original index and a component as the new
 indices. This removes duplicate copies of a component before the finite
 subcover is chosen. The original cover itself need not be finite.
 -/
+
+@[expose] public section
 
 open Set Topology
 noncomputable section

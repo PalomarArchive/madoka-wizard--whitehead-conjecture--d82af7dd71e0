@@ -1,5 +1,7 @@
-import WhiteheadDirect.SimplicialSpace
-import WhiteheadDirect.NerveFactor
+module
+
+public import WhiteheadDirect.SimplicialSpace
+public import WhiteheadDirect.NerveFactor
 
 /-!
 # Finite vertex sets and the geometric nerve
@@ -8,6 +10,8 @@ The coordinate map identifies the weak realization with the nerve of
 the vertex incidence sets. Even if faces are listed infinitely often,
 their distinct vertex sets give a finite closed cover of the nerve.
 -/
+
+@[expose] public section
 
 open Set Topology
 noncomputable section
@@ -21,24 +25,24 @@ theorem sets_ne (i : J) : (D.sets i).Nonempty := D.cover i
 
 variable [Fintype J]
 
-private theorem supported (y : Nerve D.sets) (t : T)
+theorem supported (y : Nerve D.sets) (t : T)
     (hz : ∀ i, i ∉ D.face t → y.val i = 0) : y.val ∈ D.simplex t := by
   refine ⟨y.property.1, ?_, hz⟩
   exact (Finset.sum_subset (Finset.subset_univ (D.face t)) (fun i _ => hz i)).trans
     y.property.2.1
 
-private def toNerve (x : D.Space) : Nerve D.sets := by
+def toNerve (x : D.Space) : Nerve D.sets := by
   refine ⟨x.val, ?_⟩
   obtain ⟨t,hx,hs,hz⟩ := x.property
   refine ⟨hx, ?_, t, fun i h => by_contra fun hn => h (hz i hn)⟩
   exact (Finset.sum_subset (Finset.subset_univ (D.face t)) (fun i _ => hz i)).symm.trans hs
 
-private def ofNerve (y : Nerve D.sets) : D.Space := by
+def ofNerve (y : Nerve D.sets) : D.Space := by
   refine ⟨y.val, ?_⟩
   obtain ⟨t,ht⟩ := y.property.2.2
   exact ⟨t,D.supported y t (fun i hi => by_contra fun hn => hi (ht _ hn))⟩
 
-private theorem continuous_ofNerve : Continuous D.ofNerve := by
+theorem continuous_ofNerve : Continuous D.ofNerve := by
   let piece (a : Set.range D.face) := {y : Nerve D.sets | ∀ i, i ∉ a.val → y.val i = 0}
   have closed (a : Set.range D.face) : IsClosed (piece a) := by
     unfold piece

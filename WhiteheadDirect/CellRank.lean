@@ -1,10 +1,14 @@
-import WhiteheadDirect.AlgebraImports
+module
+
+public import WhiteheadDirect.AlgebraImports
 
 /-!
 The integral period homomorphism of the two-cell attaching maps need not
 be presented by a matrix. Rationalize it on the standard basis, and use
 the one-dimensional kernel of the constant vertex functions.
 -/
+@[expose] public section
+
 open Finset
 noncomputable section
 namespace WhiteheadDirect.CellRank

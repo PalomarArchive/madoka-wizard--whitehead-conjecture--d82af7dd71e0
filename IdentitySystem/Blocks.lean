@@ -1,6 +1,10 @@
-import IdentitySystem.Path
+module
+
+public import IdentitySystem.Path
 
 /-! Block sums with repetitions and empty index types, allowing genuine coupling. -/
+@[expose] public section
+
 noncomputable section
 
 open OAI OAI.KervaireIncidenceCurrent OAI.KervaireUnitaryHomotopy

@@ -1,4 +1,6 @@
-import WhiteheadDirect.CapDetect
+module
+
+public import WhiteheadDirect.CapDetect
 
 /-!
 # Uniqueness of points in the simplicial caps
@@ -8,6 +10,8 @@ two adjacent sectors. On their shared radial edge, the next sector has
 zero weight at its second inner vertex. This determines the angular
 parameter and reduces to injectivity in one sector.
 -/
+
+@[expose] public section
 
 open scoped unitInterval
 noncomputable section

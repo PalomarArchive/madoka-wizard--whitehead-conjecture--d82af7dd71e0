@@ -1,8 +1,12 @@
-import IdentitySystem.FaceFlow
-import IdentitySystem.AnalysisImports
+module
+
+public import IdentitySystem.FaceFlow
+public import IdentitySystem.AnalysisImports
 
 /-! The scalar end of the phase proof. Only the phase of a single group
 element needs a continuity hypothesis. -/
+@[expose] public section
+
 noncomputable section
 namespace IdentitySystem.Diagrams.ClosedDiagram
 open Filter Set

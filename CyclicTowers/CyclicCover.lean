@@ -6,7 +6,9 @@ Source: TauCetiProject/TauCeti, commit 22551463964c5558f34eb05c0bf847b3daa36760,
 TauCeti/AlgebraicTopology/UniversalCover/Covering.lean.
 Changes: direct integer fibers and a different topology from path weights.
 -/
-import CyclicTowers.Realization
+module
+
+public import CyclicTowers.Realization
 
 /-!
 # Cyclic covers from integer characters
@@ -17,6 +19,8 @@ in mathlib4#38292 and TauCeti/AlgebraicTopology/UniversalCover/Covering.lean.
 Here the topology is defined directly on pairs consisting of a point and an integer,
 so we do not need a prior universal cover, an orbit space or a deck group computation.
 -/
+@[expose] public section
+
 open Set Topology
 open scoped unitInterval
 noncomputable section
@@ -43,7 +47,7 @@ section Anchors
 open Path.Homotopic.Quotient
 variable [PathConnectedSpace X] (χ : FundamentalGroup X x →* Multiplicative ℤ)
 
-private def anchor (x y : X) : Path.Homotopic.Quotient x y := by
+def anchor (x y : X) : Path.Homotopic.Quotient x y := by
   classical
   exact if h : x = y then h ▸ Path.Homotopic.Quotient.refl x
     else Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath x y)
@@ -51,10 +55,10 @@ private def anchor (x y : X) : Path.Homotopic.Quotient x y := by
 private lemma anchor_self (x : X) : anchor x x = Path.Homotopic.Quotient.refl x := by
   simp [anchor]
 
-private def loop {a b : X} (x : X) (p : Path a b) : Path.Homotopic.Quotient x x :=
+def loop {a b : X} (x : X) (p : Path a b) : Path.Homotopic.Quotient x x :=
   ((anchor x a).trans (.mk p)).trans (anchor x b).symm
 
-private lemma loop_add {a b c : X} (x : X) (p : Path a b) (q : Path b c) :
+lemma loop_add {a b c : X} (x : X) (p : Path a b) (q : Path b c) :
     loop x (p.trans q) = (loop x p).trans (loop x q) := by
   simp only [loop,mk_trans,trans_assoc]
   rw [← trans_assoc (anchor x b).symm, symm_trans, refl_trans]
@@ -193,13 +197,13 @@ local instance iContractible : ContractibleSpace I :=
 local instance iLocal : LocallyPathConnectedSpace I :=
   Convex.locallyPathConnectedSpace ℝ (convex_Icc (0 : ℝ) 1)
 
-private def init (γ : C(I,X)) (t : I) : Path (γ 0) (γ t) :=
+def init (γ : C(I,X)) (t : I) : Path (γ 0) (γ t) :=
   (PathConnectedSpace.somePath 0 t).map γ.continuous
 
-private def along (w : Weight X) (γ : C(I,X)) (m : ℤ) (t : I) : Point w :=
+def along (w : Weight X) (γ : C(I,X)) (m : ℤ) (t : I) : Point w :=
   ⟨γ t,m + w.val (init γ t)⟩
 
-private theorem along_continuous (w : Weight X) (γ : C(I,X)) (m : ℤ) :
+theorem along_continuous (w : Weight X) (γ : C(I,X)) (m : ℤ) :
     Continuous (along w γ m) := by
   apply continuous_def.mpr
   intro S hs
@@ -226,14 +230,14 @@ private theorem along_continuous (w : Weight X) (γ : C(I,X)) (m : ℤ) :
     rw [he,add_assoc]
   exact (show along w γ m r ∈ S from hz.symm ▸ h q hq)
 
-private theorem along_start {a b : X} (w : Weight X) (γ : Path a b) (m : ℤ) :
+theorem along_start {a b : X} (w : Weight X) (γ : Path a b) (m : ℤ) :
     along w γ.toContinuousMap m 0 = ⟨a,m⟩ := by
   have hh := w.hom ((SimplyConnectedSpace.paths_homotopic
     (PathConnectedSpace.somePath (0 : I) 0) (Path.refl 0)).map γ.toContinuousMap)
   have he : w.val (init γ.toContinuousMap 0) = 0 := hh.trans (w.zero (γ 0))
   exact Point.ext γ.source ((congrArg (m + ·) he).trans (add_zero _))
 
-private theorem along_end {a b : X} (w : Weight X) (γ : Path a b) (m : ℤ) :
+theorem along_end {a b : X} (w : Weight X) (γ : Path a b) (m : ℤ) :
     along w γ.toContinuousMap m 1 = ⟨b,m + w.val γ⟩ := by
   let idPath : Path (0 : I) 1 := ⟨ContinuousMap.id _,rfl,rfl⟩
   have hh := w.hom ((SimplyConnectedSpace.paths_homotopic

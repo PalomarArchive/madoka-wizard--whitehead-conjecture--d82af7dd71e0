@@ -1,8 +1,12 @@
-import WhiteheadDirect.CapBandOnto
+module
+
+public import WhiteheadDirect.CapBandOnto
 
 /-!
 # Detecting sectors by barycentric coordinates
 -/
+@[expose] public section
+
 open Set Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval Classical

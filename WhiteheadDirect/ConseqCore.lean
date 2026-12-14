@@ -1,6 +1,8 @@
-import CyclicTowers.Realization
-import CyclicTowers.Indicability
-import WhiteheadDirect.TopologyImports
+module
+
+public import CyclicTowers.Realization
+public import CyclicTowers.Indicability
+public import WhiteheadDirect.TopologyImports
 
 /-!
 # The direct theorem, finite presentation tests and transfer along coverings
@@ -10,6 +12,8 @@ of dimension at most two with no infinite cyclic quotient of the fundamental
 group. The test uses no tower factorizations. A separate theorem below reduces
 the characterization of the kernel to the lifted subcomplex.
 -/
+
+@[expose] public section
 
 open Topology CyclicTowers.Topology
 open scoped Topology.Homotopy

@@ -1,4 +1,6 @@
-import WhiteheadDirect.Polygon
+module
+
+public import WhiteheadDirect.Polygon
 
 /-!
 # Time change for a word with deleted intervals
@@ -7,6 +9,8 @@ The last position in the list is traversed first. Each retained interval
 contributes its elapsed time, capped at one. Summing these contributions
 and dividing by the shortened length removes the pauses continuously.
 -/
+
+@[expose] public section
 
 open scoped unitInterval
 noncomputable section

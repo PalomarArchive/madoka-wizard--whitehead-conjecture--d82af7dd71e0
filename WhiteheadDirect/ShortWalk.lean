@@ -1,4 +1,6 @@
-import WhiteheadDirect.ShortCW
+module
+
+public import WhiteheadDirect.ShortCW
 
 /-!
 # Oriented edges after shortening the attaching maps
@@ -7,6 +9,8 @@ Reparametrizing the two-cells leaves every one-cell unchanged. Both
 oriented walks are therefore the original walks followed by projection
 and the canonical homeomorphism of the reparametrized carrier.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology OAI.EilenbergGanea.CWCover
 open scoped unitInterval

@@ -1,5 +1,7 @@
-import WhiteheadDirect.NerveData
-import WhiteheadDirect.NerveMap
+module
+
+public import WhiteheadDirect.NerveData
+public import WhiteheadDirect.NerveMap
 
 /-!
 # The map of nerves induced by a colouring
@@ -9,6 +11,8 @@ intersection of its colours. The coordinate formula itself depends
 only on the colours, even when the underlying spaces differ.
 -/
 
+@[expose] public section
+
 open Set Topology
 noncomputable section
 namespace WhiteheadDirect.Nerve.Coloring
@@ -16,9 +20,9 @@ namespace WhiteheadDirect.Nerve.Coloring
 variable {X Y : Type*} {I B : Type} [Fintype I] [Fintype B]
     {V : I → Set X} {U : B → Set Y} {φ : I → B} (C : Coloring V U φ)
 
-private def witness (x : X) := (C.refines x).choose
+def witness (x : X) := (C.refines x).choose
 
-private def weights : C(Nerve V,Nerve (fun b => C.witness ⁻¹' U b)) :=
+def weights : C(Nerve V,Nerve (fun b => C.witness ⁻¹' U b)) :=
   Nerve.map φ (fun i x hx => (C.refines x).choose_spec i hx)
 
 def push : C(Nerve V,Nerve U) where

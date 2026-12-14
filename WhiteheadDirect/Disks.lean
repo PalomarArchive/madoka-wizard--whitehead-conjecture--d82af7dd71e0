@@ -1,4 +1,6 @@
-import CyclicTowers.Components
+module
+
+public import CyclicTowers.Components
 
 /-!
 The source word above each target face is specified position by position.
@@ -7,6 +9,8 @@ genuine end of a source edge, so a loop still has two different ends.
 In particular the hypotheses on flags used in the count follow from
 these data.
 -/
+@[expose] public section
+
 open Finset CyclicTowers.Counting
 namespace WhiteheadDirect
 variable {D A V E J P : Type*}

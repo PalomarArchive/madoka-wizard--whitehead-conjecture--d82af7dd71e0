@@ -4,7 +4,11 @@ lean/OAI/GroupTheory/FiniteType/DiskHEP.lean.
 Apache License 2.0. See LICENSE-OpenAI.
 Changes: isolated the disk extension, narrowed imports, changed namespace.
 -/
-import CyclicTowers.TopologyImports
+module
+
+public import CyclicTowers.TopologyImports
+
+@[expose] public section
 
 namespace CyclicTowers
 noncomputable section

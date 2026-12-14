@@ -1,4 +1,6 @@
-import WhiteheadDirect.PivotGraphData
+module
+
+public import WhiteheadDirect.PivotGraphData
 
 /-!
 # The two graph collapses in a pivot
@@ -7,6 +9,8 @@ Forgetting the side contracts the new joining edges. In the other
 projection we keep these edges and contract the old pivot edges.
 We take the quotient by the components of the latter subgraph.
 -/
+
+@[expose] public section
 
 open Set
 noncomputable section

@@ -1,8 +1,12 @@
-import WhiteheadDirect.Moves
+module
+
+public import WhiteheadDirect.Moves
 
 /-!
 # Collapsing a subcomplex and the components of its preimage
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open scoped unitInterval
 
@@ -28,7 +32,7 @@ variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- A closed equivalence relation makes the projection closed. Disjoint
 fibers can then be separated by saturated open neighborhoods. -/
-private theorem quotient_t2 [CompactSpace X] [T2Space X] {q : C(X,Y)}
+theorem quotient_t2 [CompactSpace X] [T2Space X] {q : C(X,Y)}
     (hq : IsQuotientMap q) (rel : IsClosed {z : X × X | q z.1 = q z.2}) :
     T2Space Y := by
   have closed : IsClosedMap q := by
@@ -107,7 +111,7 @@ def componentRelation (S : Set X) (x y : X) : Prop :=
   x = y ∨ JoinedIn S x y
 
 omit [TopologicalSpace Y] in
-private theorem single_equiv (D : Set Y) : Equivalence (singleRelation D) := by
+theorem single_equiv (D : Set Y) : Equivalence (singleRelation D) := by
   refine ⟨fun _ => .inl rfl,?_,?_⟩
   · rintro x y (rfl|⟨hx,hy⟩)
     · exact .inl rfl
@@ -118,7 +122,7 @@ private theorem single_equiv (D : Set Y) : Equivalence (singleRelation D) := by
     · exact .inr ⟨hx,hy⟩
     · exact .inr ⟨hx,hz⟩
 
-private theorem component_equiv (S : Set X) : Equivalence (componentRelation S) := by
+theorem component_equiv (S : Set X) : Equivalence (componentRelation S) := by
   refine ⟨fun _ => .inl rfl,?_,?_⟩
   · rintro x y (rfl|h)
     · exact .inl rfl
@@ -143,7 +147,7 @@ private theorem joined_closed [LocallyPathConnectedSpace X] :
   exact hxy ((show Joined x a from ha).trans
     ((show Joined a b from hab).trans (show Joined y b from hb).symm))
 
-private theorem component_closed [CompactSpace X] [T2Space X]
+theorem component_closed [CompactSpace X] [T2Space X]
     {S : Set X} [LocallyPathConnectedSpace S] (hs : IsClosed S) :
     IsClosed {z : X × X | componentRelation S z.1 z.2} := by
   let : CompactSpace S := isCompact_iff_compactSpace.mp hs.isCompact
@@ -191,7 +195,7 @@ theorem source_paths : PathConnectedFibres (source f hd).proj := by
 variable [CompactSpace Y] [T2Space Y]
 
 omit [CompactSpace X] [T2Space X] [LocallyPathConnectedSpace (f ⁻¹' D : Set X)] in
-private theorem collapse_factors : ∀ x y, componentRelation (f ⁻¹' D) x y →
+theorem collapse_factors : ∀ x y, componentRelation (f ⁻¹' D) x y →
     ((target hd).proj.comp f) x = ((target hd).proj.comp f) y := by
   rintro x y (rfl|h)
   · rfl
@@ -238,7 +242,7 @@ namespace Model
 
 open QuotientMoves
 
-private theorem carrier_compact (A : Stage.{u}) (hf : CWComplex.Finite A.carrier) :
+theorem carrier_compact (A : Stage.{u}) (hf : CWComplex.Finite A.carrier) :
     CompactSpace A.carrier :=
   isCompact_iff_compactSpace.mp (CyclicTowers.CWStage.finite_compact A.carrier)
 

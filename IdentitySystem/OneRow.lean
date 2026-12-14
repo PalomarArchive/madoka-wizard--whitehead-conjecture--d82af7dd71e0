@@ -1,9 +1,13 @@
-import IdentitySystem.Euler
-import IdentitySystem.MarkedOps
+module
+
+public import IdentitySystem.Euler
+public import IdentitySystem.MarkedOps
 
 /-! A marked annulus realizes either orientation of a single colored row.
 The vertices, bands, faces and components are counted by explicit orbit
 representatives. The potential at the marker is the identity. -/
+@[expose] public section
+
 noncomputable section
 namespace IdentitySystem.Diagrams
 open Monoid

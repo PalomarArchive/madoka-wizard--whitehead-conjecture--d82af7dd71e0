@@ -1,5 +1,7 @@
-import WhiteheadDirect.WeakGraph
-import WhiteheadDirect.GraphIndexSpace
+module
+
+public import WhiteheadDirect.WeakGraph
+public import WhiteheadDirect.GraphIndexSpace
 
 /-!
 # The one-skeleton is a graph in the weak topology
@@ -7,6 +9,8 @@ import WhiteheadDirect.GraphIndexSpace
 The closed-set test uses the CW axiom and compactness of the individual
 closed intervals. The skeleton and ambient complex need not be compact.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval

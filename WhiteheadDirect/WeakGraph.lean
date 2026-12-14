@@ -1,4 +1,6 @@
-import WhiteheadDirect.GraphTriangulationData
+module
+
+public import WhiteheadDirect.GraphTriangulationData
 
 /-!
 # Graphs with the final topology on their intervals
@@ -6,6 +8,8 @@ import WhiteheadDirect.GraphTriangulationData
 No finiteness is required. Closed sets can be tested on the individual
 paths, since the remaining cells are singletons.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval

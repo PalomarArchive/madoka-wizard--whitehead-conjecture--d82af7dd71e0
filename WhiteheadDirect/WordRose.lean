@@ -1,5 +1,7 @@
-import WhiteheadDirect.WordRoseLoop
-import WhiteheadDirect.GraphSpaceAttach
+module
+
+public import WhiteheadDirect.WordRoseLoop
+public import WhiteheadDirect.GraphSpaceAttach
 
 /-!
 # Realizing words on a one-vertex graph
@@ -7,6 +9,8 @@ import WhiteheadDirect.GraphSpaceAttach
 The usual graph attachment supplies all the cells. Its identification
 of the lower skeleton preserves the parametrization of each edge.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open scoped unitInterval

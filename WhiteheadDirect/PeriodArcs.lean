@@ -1,4 +1,6 @@
-import WhiteheadDirect.ConseqCube
+module
+
+public import WhiteheadDirect.ConseqCube
 
 /-!
 # A quotient presentation of the boundary of the sup-norm disk
@@ -6,6 +8,8 @@ import WhiteheadDirect.ConseqCube
 In unit-square coordinates the arcs run from (0,0) to (1,1) along opposite
 sides of the diagonal. Their only identifications occur at the endpoints.
 -/
+
+@[expose] public section
 
 open Set Metric Topology
 open OAI.EilenbergGanea.CWCover

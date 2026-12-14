@@ -1,4 +1,6 @@
-import WhiteheadDirect.Model
+module
+
+public import WhiteheadDirect.Model
 
 /-!
 # Effect of deleting a support on height and complexity
@@ -8,6 +10,8 @@ incidence and the multiplicity at each position are needed here.
 Every new face has a position. This also controls height when deletion
 removes all positions, since in that case there are no new faces.
 -/
+
+@[expose] public section
 
 open Finset CyclicTowers.Counting
 namespace WhiteheadDirect.Model

@@ -1,4 +1,6 @@
-import IdentitySystem.Pinch
+module
+
+public import IdentitySystem.Pinch
 
 /-!
 # Outer-word equality for the cap operation
@@ -7,6 +9,8 @@ Removing adjacent inverse letters appends the coefficient following the
 second letter to the preceding corner. The preceding corner can be the
 marker. We use its zero sign to include it in the same list calculation.
 -/
+
+@[expose] public section
 
 namespace IdentitySystem.Pinch
 open Monoid

@@ -1,5 +1,7 @@
-import CyclicTowers.Bipolar
-import CyclicTowers.Counting
+module
+
+public import CyclicTowers.Bipolar
+public import CyclicTowers.Counting
 
 /-!
 # Partitions of turn graphs (adapted from CyclicTowers.Cut)
@@ -12,6 +14,8 @@ of the simple turn graph, determine the new lengths.
 The topological justification for the move is an input: `NoReducingPartition`
 states that no such profile lowers the complexity of the chosen diagram.
 -/
+
+@[expose] public section
 
 open Finset CyclicTowers.Bipolar
 

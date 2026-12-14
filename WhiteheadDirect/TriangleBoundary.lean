@@ -1,5 +1,7 @@
-import WhiteheadDirect.TriangleWord
-import WhiteheadDirect.BalanceCollapse
+module
+
+public import WhiteheadDirect.TriangleWord
+public import WhiteheadDirect.BalanceCollapse
 
 /-!
 # Integral independence of the triangles and vertex paths
@@ -8,6 +10,8 @@ A cochain realizing prescribed values on the triangles can be corrected
 by a vertex coboundary to realize arbitrary values on the paths out of
 the base vertex. The correction vanishes around every triangle.
 -/
+
+@[expose] public section
 
 open CyclicTowers.Presentation Multiplicative
 

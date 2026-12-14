@@ -1,7 +1,9 @@
-import WhiteheadDirect.WordRoseData
-import WhiteheadDirect.PolygonGraph
-import WhiteheadDirect.OccurrenceList
-import WhiteheadDirect.IntervalTarget
+module
+
+public import WhiteheadDirect.WordRoseData
+public import WhiteheadDirect.PolygonGraph
+public import WhiteheadDirect.OccurrenceList
+public import WhiteheadDirect.IntervalTarget
 
 /-!
 # Relabelling the edges of a polygonal map
@@ -10,6 +12,8 @@ A new name is assigned to each edge and each occurrence. A letter map
 forgets the names. The old copies, the subdivision and the signs stay
 fixed, so the very same characteristic maps still close up upstairs.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

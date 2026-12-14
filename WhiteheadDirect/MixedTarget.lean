@@ -1,6 +1,8 @@
-import WhiteheadDirect.MixedGraph
-import WhiteheadDirect.Bigon
-import WhiteheadDirect.PlanSpace
+module
+
+public import WhiteheadDirect.MixedGraph
+public import WhiteheadDirect.Bigon
+public import WhiteheadDirect.PlanSpace
 
 /-!
 # Forgetting a split name on the target
@@ -10,6 +12,8 @@ bigon projects to that loop at the radial parameter. To check the
 boundary of a target disk, lift it to a single source copy and use
 the formula on the source graph.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

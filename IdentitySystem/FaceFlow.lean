@@ -1,7 +1,11 @@
-import IdentitySystem.Planar
-import OAI.GroupTheory.Kervaire.BoundaryFlow
+module
+
+public import IdentitySystem.Planar
+public import OAI.GroupTheory.Kervaire.BoundaryFlow
 
 /-! Face weights are measured in turns, as in `scalarRotation`. -/
+@[expose] public section
+
 noncomputable section
 namespace IdentitySystem.Diagrams.ClosedDiagram
 open OAI.KervaireFlow

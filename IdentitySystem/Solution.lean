@@ -1,4 +1,6 @@
-import IdentitySystem
+module
+
+public import IdentitySystem
 
 /-!
 # Solving a system in its universal quotient
@@ -6,6 +8,8 @@ import IdentitySystem
 For any number of rows and variables, the images of the free generators
 give a simultaneous solution as soon as the coefficient group embeds.
 -/
+@[expose] public section
+
 namespace IdentitySystem
 universe u
 

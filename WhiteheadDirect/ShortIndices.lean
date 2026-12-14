@@ -1,5 +1,7 @@
-import WhiteheadDirect.PullWalk
-import WhiteheadDirect.ShortReading
+module
+
+public import WhiteheadDirect.PullWalk
+public import WhiteheadDirect.ShortReading
 
 /-!
 # Numbering the surviving cells and reading the shortened boundaries
@@ -7,6 +9,8 @@ import WhiteheadDirect.ShortReading
 No choice of a new walk is required. The old positions are filtered
 in order and the actual endpoints in the quotient reconstruct the joins.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open scoped unitInterval
 noncomputable section

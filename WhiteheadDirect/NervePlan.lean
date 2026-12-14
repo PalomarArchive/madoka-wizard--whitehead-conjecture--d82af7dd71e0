@@ -1,5 +1,7 @@
-import WhiteheadDirect.NerveData
-import WhiteheadDirect.Plan
+module
+
+public import WhiteheadDirect.NerveData
+public import WhiteheadDirect.Plan
 
 /-!
 # A triangle plan for a coloured nerve
@@ -9,6 +11,8 @@ three colours. The boundary runs from the first to the second vertex,
 then to the third, then back to the first. The list records the three
 factors in reverse order of traversal.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace WhiteheadDirect.Nerve.Coloring

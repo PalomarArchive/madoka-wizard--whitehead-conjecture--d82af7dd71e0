@@ -1,4 +1,6 @@
-import WhiteheadDirect.WeakGraph
+module
+
+public import WhiteheadDirect.WeakGraph
 
 /-!
 # Subdivision parameters
@@ -6,6 +8,8 @@ import WhiteheadDirect.WeakGraph
 The three affine subintervals cover the unit interval. The parameter
 of an interior point determines its subinterval uniquely.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval

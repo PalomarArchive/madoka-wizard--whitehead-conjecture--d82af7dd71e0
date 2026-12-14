@@ -1,4 +1,6 @@
-import WhiteheadDirect.Nerve
+module
+
+public import WhiteheadDirect.Nerve
 
 /-!
 # Edges and faces of a coloured nerve
@@ -8,6 +10,8 @@ have distinct colours, so the colour map on each triangle respects
 the orientation of all three edges. Its image determines which
 target letters and faces occur.
 -/
+
+@[expose] public section
 
 open Set
 namespace WhiteheadDirect.Nerve

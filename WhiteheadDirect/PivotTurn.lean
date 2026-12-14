@@ -1,4 +1,6 @@
-import WhiteheadDirect.PivotCounts
+module
+
+public import WhiteheadDirect.PivotCounts
 
 /-!
 # Indexing the turns that cross a pivot cut
@@ -8,6 +10,8 @@ direction inside the cut is either the start of this position or
 the terminal direction of the preceding position. These alternatives
 recover exactly the two orientations in the weighted crossing count.
 -/
+
+@[expose] public section
 
 open Finset
 noncomputable section
@@ -30,19 +34,19 @@ theorem cross_next (p : Fin m.positions) :
       (m.X.opp (m.W.start p) ∈ H ∧ m.W.start (m.W.next p) ∉ H) := by
   rw [crosses,m.back]
 
-private def successor : Equiv.Perm (Fin m.positions) := by
+def successor : Equiv.Perm (Fin m.positions) := by
   have h : Function.Surjective m.W.next := m.X.predecessor m.W
   exact Equiv.ofBijective _ ⟨Finite.injective_iff_surjective.mpr h,h⟩
 
-private def crossPair (p : Fin m.positions) : Σ _ : Fin m.dirs, Fin m.positions :=
+def crossPair (p : Fin m.positions) : Σ _ : Fin m.dirs, Fin m.positions :=
   if m.W.start p ∈ H then ⟨m.W.start p,p⟩ else
     let q := m.successor.symm p
     ⟨m.X.opp (m.W.start q),q⟩
 
-private def crossPos (a : Σ _ : Fin m.dirs, Fin m.positions) :=
+def crossPos (a : Σ _ : Fin m.dirs, Fin m.positions) :=
   if a.1 = m.W.start a.2 then a.2 else m.W.next a.2
 
-private theorem pair_mem (p : Fin m.positions) (hp : m.crosses H p) :
+theorem pair_mem (p : Fin m.positions) (hp : m.crosses H p) :
     m.crossPair H p ∈ m.pivotCrossings H := by
   rcases hp with ⟨h,k⟩|⟨h,k⟩
   · rw [crossPair,ite_eq_left h,pivotCrossings,mem_sigma,mem_filter]
@@ -58,7 +62,7 @@ private theorem pair_mem (p : Fin m.positions) (hp : m.crosses H p) :
       rw [m.W.turn,eq]
       exact k⟩
 
-private theorem pos_mem (a : Σ _ : Fin m.dirs, Fin m.positions)
+theorem pos_mem (a : Σ _ : Fin m.dirs, Fin m.positions)
     (ha : a ∈ m.pivotCrossings H) : m.crosses H (m.crossPos a) ∧ m.crossPair H (m.crossPos a) = a := by
   obtain ⟨i,p⟩ := a
   simp only [pivotCrossings,mem_sigma,mem_filter] at ha

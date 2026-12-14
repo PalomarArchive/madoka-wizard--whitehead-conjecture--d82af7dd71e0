@@ -1,4 +1,6 @@
-import WhiteheadDirect.Pause
+module
+
+public import WhiteheadDirect.Pause
 
 /-!
 # A parametrized bigon
@@ -9,6 +11,8 @@ parameter traverses the left, top and right sides of the rectangle
 [-t,t] × [0,t]. Only the side at radius zero collapses.
 -/
 
+@[expose] public section
+
 open Set Topology OAI.EilenbergGanea.CWCover
 open scoped unitInterval
 noncomputable section
@@ -16,8 +20,8 @@ namespace WhiteheadDirect.Bigon
 open Rose
 
 /-- Coordinates on the three sides of the unit rectangle. -/
-private def X (s : I) : ℝ := max (-1) (min (4 * (s : ℝ) - 2) 1)
-private def Y (s : I) : ℝ := min 1 (min (4 * (s : ℝ)) (4 - 4 * (s : ℝ)))
+def X (s : I) : ℝ := max (-1) (min (4 * (s : ℝ) - 2) 1)
+def Y (s : I) : ℝ := min 1 (min (4 * (s : ℝ)) (4 - 4 * (s : ℝ)))
 
 private theorem first (s : I) (h : 4 * (s : ℝ) ≤ 1) :
     X s = -1 ∧ Y s = 4 * (s : ℝ) := by
@@ -74,7 +78,7 @@ private theorem cover (x y : ℝ) (hy : 0 ≤ y) (hr : max |x| y = 1) :
     obtain ⟨ha,hb⟩ := middle s (by linarith) (by linarith)
     exact ⟨s,by linarith,hb.trans he.symm⟩
 
-private def hor (t s : I) : I := ⟨(1 + (t : ℝ) * X s)/2,by
+def hor (t s : I) : I := ⟨(1 + (t : ℝ) * X s)/2,by
   have hx : |X s| ≤ 1 := (le_max_left _ _).trans_eq (rim s)
   have he : |(t : ℝ) * X s| ≤ 1 := by
     rw [abs_mul,abs_of_nonneg t.property.1]
@@ -82,7 +86,7 @@ private def hor (t s : I) : I := ⟨(1 + (t : ℝ) * X s)/2,by
   obtain ⟨hl,hu⟩ := abs_le.mp he
   constructor <;> linarith⟩
 
-private def ver (t s : I) : I := ⟨(t : ℝ) * Y s,by
+def ver (t s : I) : I := ⟨(t : ℝ) * Y s,by
   have hy : 0 ≤ Y s := by
     have := s.property.1
     have := s.property.2

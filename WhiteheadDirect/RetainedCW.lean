@@ -1,4 +1,6 @@
-import WhiteheadDirect.CellChart
+module
+
+public import WhiteheadDirect.CellChart
 
 /-!
 # Retaining cells under a quotient
@@ -10,6 +12,8 @@ exclude identifications between an interior point and a boundary point
 of the same parameter disk. Compactness of that disk then gives the
 continuity of the inverse chart.
 -/
+
+@[expose] public section
 
 open Set Metric Topology
 noncomputable section

@@ -1,9 +1,13 @@
-import WhiteheadDirect
-import Lean.Elab.Command
-import Lean.Util.CollectAxioms
+module
+
+public import WhiteheadDirect
+public meta import Lean.Elab.Command
+public meta import Lean.Util.CollectAxioms
 
 /-! Audit each of the four libraries through the public entry point.
 The default build runs this module separately from the library import. -/
+
+@[expose] public section
 
 open Lean in
 run_cmd do

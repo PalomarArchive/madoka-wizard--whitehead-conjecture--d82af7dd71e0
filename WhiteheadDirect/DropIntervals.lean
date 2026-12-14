@@ -1,4 +1,6 @@
-import WhiteheadDirect.ShortDisks
+module
+
+public import WhiteheadDirect.ShortDisks
 
 /-!
 # Removing constant intervals from an attaching map
@@ -7,6 +9,8 @@ Choose a retained occurrence covering the new time, including either
 endpoint. Its old time has the same image as the given parameter.
 Constancy on fibres accounts for all intervening erased intervals.
 -/
+
+@[expose] public section
 
 open OAI.EilenbergGanea.CWCover
 open scoped unitInterval

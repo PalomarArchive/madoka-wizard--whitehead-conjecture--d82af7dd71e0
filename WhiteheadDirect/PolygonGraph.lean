@@ -1,5 +1,7 @@
-import WhiteheadDirect.Polygon
-import WhiteheadDirect.VertexEnds
+module
+
+public import WhiteheadDirect.Polygon
+public import WhiteheadDirect.VertexEnds
 
 /-!
 # Restriction of a polygonal map to the graphs
@@ -9,6 +11,8 @@ If no edge exists, then no target face has an attaching word.
 Conversely an interior point of a source face maps into the
 interior of the corresponding target face.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCollar

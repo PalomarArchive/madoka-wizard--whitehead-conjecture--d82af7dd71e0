@@ -1,4 +1,6 @@
-import WhiteheadDirect.BalanceCollapse
+module
+
+public import WhiteheadDirect.BalanceCollapse
 
 /-!
 # Changes of free basis and the Whitehead move
@@ -9,6 +11,8 @@ of the boundary through the abelianized inverse. Independent conjugations of
 the attaching words are allowed, for instance when changing their starting
 points.
 -/
+
+@[expose] public section
 
 open CyclicTowers.Presentation
 
@@ -27,7 +31,7 @@ section Transport
 
 variable {A B J : Type*} {r : J → FreeGroup A} {s : J → FreeGroup B}
 
-private theorem normal_le {G : Type*} [Group G] {v w : J → G}
+theorem normal_le {G : Type*} [Group G] {v w : J → G}
     (hc : ∀ j, IsConj (v j) (w j)) :
     Subgroup.normalClosure (Set.range w) ≤ Subgroup.normalClosure (Set.range v) := by
   apply Subgroup.normalClosure_le_normal
@@ -96,7 +100,7 @@ def extend (U : Type*) (e : FreeGroup A ≃* FreeGroup B) :
     extend U e (FreeGroup.of (Sum.inr u)) = FreeGroup.of (Sum.inr u) := by
   simp [extend]
 
-private theorem extend_inverse (U : Type*) (e : FreeGroup A ≃* FreeGroup B) :
+theorem extend_inverse (U : Type*) (e : FreeGroup A ≃* FreeGroup B) :
     (extend U e.symm).comp (extend U e) = MonoidHom.id _ := by
   refine FreeGroup.ext_hom _ _ fun x => ?_
   cases x with
@@ -126,7 +130,7 @@ def slide (a : A) (p q : A → ℤ) : FreeGroup A →* FreeGroup A :=
       FreeGroup.of a ^ p b * FreeGroup.of b * FreeGroup.of a ^ q b :=
   FreeGroup.lift_apply_of
 
-private theorem slide_inverse (a : A) (p q : A → ℤ) (hp : p a = 0) (hq : q a = 0) :
+theorem slide_inverse (a : A) (p q : A → ℤ) (hp : p a = 0) (hq : q a = 0) :
     (slide a (-p) (-q)).comp (slide a p q) = MonoidHom.id _ := by
   refine FreeGroup.ext_hom _ _ fun b => ?_
   have ha : slide a (-p) (-q) (FreeGroup.of a) = FreeGroup.of a := by

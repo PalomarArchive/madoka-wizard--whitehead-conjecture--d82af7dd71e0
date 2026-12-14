@@ -1,4 +1,6 @@
-import WhiteheadDirect.AlgebraImports
+module
+
+public import WhiteheadDirect.AlgebraImports
 
 /-!
 # Cyclic walks from lists of positions
@@ -8,6 +10,8 @@ factors in a fundamental group product. Traversing the boundary reads it
 from right to left. At the left end the walk returns to the last position,
 including the case of a one-letter word.
 -/
+@[expose] public section
+
 namespace WhiteheadDirect
 
 structure WordCycle {J R : Type*} (w : J → List R) (owner : R → J) where
@@ -39,7 +43,7 @@ theorem bijective : Function.Bijective C.next := by
     obtain ⟨i,hi⟩ := C.cyclic (C.next p) p (C.same p)
     exact ⟨C.next^[i] p, (Function.iterate_succ_apply' C.next i p).symm.trans hi⟩
 
-private theorem adjacent_of_order {p q : R} {u v : List R}
+theorem adjacent_of_order {p q : R} {u v : List R}
     (h : q = (v ++ u).getLast?.getD p) :
     (∃ x, u = x ++ [q]) ∨ (u = [] ∧ ∃ x, p :: v = x ++ [q]) := by
   by_cases hu : u = []
@@ -76,7 +80,7 @@ theorem step (j : J) (p : R) (own : owner p = j) :
       exact .inr (.inl ⟨t,word.trans hx⟩)
 
 /-- Each position has a unique decomposition into its prefix and suffix. -/
-private theorem unique_split (p : R) (u v x y : List R) (hd : (u ++ p :: v).Nodup)
+theorem unique_split (p : R) (u v x y : List R) (hd : (u ++ p :: v).Nodup)
     (he : u ++ p :: v = x ++ p :: y) : u = x ∧ v = y := by
   classical
   have pos (s t : List R) (h : (s ++ p :: t).Nodup) :
@@ -106,7 +110,7 @@ private theorem chain (l : List R) (f : R → R)
     rw [List.length_cons,Function.iterate_succ_apply',ih a (u ++ [p]) sub]
     exact pair p a u (b ++ q :: v) (by simpa only [List.append_assoc,List.cons_append] using word)
 
-private theorem orbit (l : List R) (f : R → R)
+theorem orbit (l : List R) (f : R → R)
     (order : ∀ p u v, l = u ++ p :: v → f p = (v ++ u).getLast?.getD p)
     (p q : R) (hp : p ∈ l) (hq : q ∈ l) : ∃ n : ℕ, f^[n] p = q := by
   cases l with

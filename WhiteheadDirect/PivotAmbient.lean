@@ -1,6 +1,8 @@
-import WhiteheadDirect.PivotBlock
-import WhiteheadDirect.PlanMark
-import WhiteheadDirect.Pivot
+module
+
+public import WhiteheadDirect.PivotBlock
+public import WhiteheadDirect.PlanMark
+public import WhiteheadDirect.Pivot
 
 /-!
 # The free change of basis for the pivot words
@@ -10,6 +12,8 @@ The successive powers cancel when a turn stays on one side of the
 cut. A crossing leaves exactly the signed connecting edge. At the
 cyclic seam the change in starting point conjugates the relation.
 -/
+
+@[expose] public section
 
 open CyclicTowers.Counting
 noncomputable section

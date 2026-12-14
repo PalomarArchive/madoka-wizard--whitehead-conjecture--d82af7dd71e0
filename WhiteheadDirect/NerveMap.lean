@@ -1,4 +1,6 @@
-import WhiteheadDirect.Nerve
+module
+
+public import WhiteheadDirect.Nerve
 
 /-!
 # Maps between geometric nerves
@@ -8,6 +10,8 @@ The resulting coordinates are finite sums over the fibres of the
 refinement, including empty fibres.
 -/
 
+@[expose] public section
+
 open Set Topology
 open scoped Classical
 noncomputable section
@@ -16,7 +20,7 @@ namespace WhiteheadDirect.Nerve
 variable {X J K : Type*} [Fintype J] [Fintype K] {V : J → Set X} {U : K → Set X}
     (φ : J → K) (h : ∀ j, V j ⊆ U (φ j))
 
-private def weights (y : Nerve V) (k : K) := ∑ j, if φ j = k then y.val j else 0
+def weights (y : Nerve V) (k : K) := ∑ j, if φ j = k then y.val j else 0
 
 omit [Fintype K] in
 private theorem positive (y : Nerve V) (k : K) :
@@ -40,7 +44,7 @@ private theorem positive (y : Nerve V) (k : K) :
     · rwa [ite_eq_left rfl]
 
 include h in
-private theorem weights_mem (y : Nerve V) : weights φ y ∈ Nerve U := by
+theorem weights_mem (y : Nerve V) : weights φ y ∈ Nerve U := by
   have hn (k : K) : 0 ≤ weights φ y k := by
     refine Finset.sum_nonneg fun j _ => ?_
     split

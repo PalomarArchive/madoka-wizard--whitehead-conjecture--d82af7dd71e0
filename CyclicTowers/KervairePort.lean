@@ -1,4 +1,6 @@
-import CyclicTowers.GroupImports
+module
+
+public import CyclicTowers.GroupImports
 
 /-!
 Adapted from OpenAI, openai/math, commit 0a7d702ba75db81ba09de7600adeefcd637588c1
@@ -6,6 +8,8 @@ lean/OAI/GroupTheory/Kervaire/Model.lean and Reductions.lean.
 Apache 2.0, see LICENSE-OpenAI. Changes: combine the two modules and narrow
 imports for Lean 4.31.0-rc2. Does not import or assume the Kervaire theorem.
 -/
+
+@[expose] public section
 
 namespace OAI
 

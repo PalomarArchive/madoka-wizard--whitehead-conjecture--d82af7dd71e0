@@ -1,4 +1,6 @@
-import WhiteheadDirect.Mesh
+module
+
+public import WhiteheadDirect.Mesh
 
 /-!
 # Orienting the cochains of a cover
@@ -7,6 +9,8 @@ Alternating a function supported on increasing triples gives the original
 coefficient on each ordered face. For group values we orient an edge by
 inversion and transport the triangle equation across adjacent swaps.
 -/
+
+@[expose] public section
 
 open Set
 namespace WhiteheadDirect.Mesh

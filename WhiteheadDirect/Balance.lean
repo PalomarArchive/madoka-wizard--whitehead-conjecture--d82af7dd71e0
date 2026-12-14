@@ -1,6 +1,8 @@
-import CyclicTowers.Counting
-import CyclicTowers.Presentation
-import WhiteheadDirect.AlgebraImports
+module
+
+public import CyclicTowers.Counting
+public import CyclicTowers.Presentation
+public import WhiteheadDirect.AlgebraImports
 
 /-!
 # Acyclic presentations and balanced supports
@@ -11,6 +13,8 @@ the same ambient presentation works for every supported subfamily, by
 reindexing generators and relators. The equation theorem is a separate
 parameter, used only after equality of the two cardinalities is established.
 -/
+
+@[expose] public section
 
 open CyclicTowers.Counting CyclicTowers.Presentation
 

@@ -1,5 +1,7 @@
-import CyclicTowers.Presentation
-import CyclicTowers.Topology
+module
+
+public import CyclicTowers.Presentation
+public import CyclicTowers.Topology
 
 /-!
 # Finite presentation tests for local indicability (Corollary 1.2)
@@ -9,6 +11,8 @@ individual finite presentations and homomorphisms from their presented groups.
 The selection of relators from a possibly infinitely generated kernel, and the
 passage from rational linear functionals to epimorphisms onto ℤ, are algebraic.
 -/
+
+@[expose] public section
 
 namespace CyclicTowers.Indicability
 

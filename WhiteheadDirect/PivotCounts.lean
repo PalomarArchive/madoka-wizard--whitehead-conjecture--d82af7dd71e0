@@ -1,4 +1,6 @@
-import WhiteheadDirect.Model
+module
+
+public import WhiteheadDirect.Model
 
 /-!
 # Counting the positions of a Whitehead move
@@ -8,6 +10,8 @@ of that edge corresponds to a crossing indexed by its direction inside
 the chosen part and its position. The correspondence is imposed once,
 before filtering by multiplicity.
 -/
+
+@[expose] public section
 
 open Finset CyclicTowers.Counting
 namespace WhiteheadDirect.Model

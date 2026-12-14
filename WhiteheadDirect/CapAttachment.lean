@@ -1,6 +1,8 @@
-import WhiteheadDirect.CapPlan
-import WhiteheadDirect.SimplicialInduced
-import WhiteheadDirect.RelativeAttach
+module
+
+public import WhiteheadDirect.CapPlan
+public import WhiteheadDirect.SimplicialInduced
+public import WhiteheadDirect.RelativeAttach
 
 /-!
 # Attaching the triangulated caps
@@ -10,6 +12,8 @@ contained in a single old face. To recover the quotient topology test
 closedness on each generating tile. A new tile lies in the image of one
 compact closed disk, so the argument works also with infinitely many caps.
 -/
+
+@[expose] public section
 
 open Set Metric Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

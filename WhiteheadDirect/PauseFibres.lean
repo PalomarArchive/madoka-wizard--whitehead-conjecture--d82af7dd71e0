@@ -1,4 +1,6 @@
-import WhiteheadDirect.Polygon
+module
+
+public import WhiteheadDirect.Polygon
 
 /-!
 # Descending over the pauses of a shortened boundary walk
@@ -10,6 +12,8 @@ covered by finitely many closed pieces of these two kinds. Connectedness
 then propagates equality across their common endpoints. The codomain of
 the function need not carry a topology.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval

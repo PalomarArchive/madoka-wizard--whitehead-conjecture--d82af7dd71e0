@@ -1,6 +1,8 @@
-import WhiteheadDirect.Relabel
-import WhiteheadDirect.LabelGraph
-import WhiteheadDirect.RimSlide
+module
+
+public import WhiteheadDirect.Relabel
+public import WhiteheadDirect.LabelGraph
+public import WhiteheadDirect.RimSlide
 
 /-!
 # Extending a labelling across every disk
@@ -9,6 +11,8 @@ The square with the prescribed target disk commutes pointwise.
 Parametrized edges determine the entire boundary, including the three
 constant sides. No group presentation calculation is needed here.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

@@ -1,5 +1,7 @@
-import WhiteheadDirect.Polygon
-import WhiteheadDirect.OrientedEdge
+module
+
+public import WhiteheadDirect.Polygon
+public import WhiteheadDirect.OrientedEdge
 
 /-!
 # Pulling a supported target subcomplex back along a polygonal map
@@ -9,6 +11,8 @@ open source disk maps into the interior of its numbered disk. Thus the
 inverse image of the selected closed subcomplex is a union of whole open
 cells, including any isolated vertices it contains.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover

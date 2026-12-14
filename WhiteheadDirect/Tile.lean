@@ -1,8 +1,12 @@
-import WhiteheadDirect.SimplicialSpace
+module
+
+public import WhiteheadDirect.SimplicialSpace
 
 /-!
 # Coordinates on a triangular tile, allowing a repeated vertex
 -/
+@[expose] public section
+
 open Set Topology
 open scoped Classical
 noncomputable section

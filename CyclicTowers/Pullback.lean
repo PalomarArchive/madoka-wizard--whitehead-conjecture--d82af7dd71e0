@@ -1,4 +1,8 @@
-import CyclicTowers.TopologyImports
+module
+
+public import CyclicTowers.TopologyImports
+@[expose] public section
+
 open scoped unitInterval
 open Topology
 

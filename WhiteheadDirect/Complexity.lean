@@ -1,4 +1,6 @@
-import CyclicTowers.Cut
+module
+
+public import CyclicTowers.Cut
 
 /-!
 # Minimal counterexamples and the three changes of target
@@ -11,6 +13,8 @@ letters is bounded, which is essential to well-foundedness.
 The move hypotheses below concern membership in a set of attainable
 profiles. They are separate from the arithmetic of strict improvement.
 -/
+
+@[expose] public section
 
 open Finset CyclicTowers.Counting
 

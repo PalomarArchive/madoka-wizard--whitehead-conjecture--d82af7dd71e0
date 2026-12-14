@@ -1,4 +1,6 @@
-import WhiteheadDirect.CoverEpi
+module
+
+public import WhiteheadDirect.CoverEpi
 
 /-!
 # Local control of a homotopy by closed dyadic intervals
@@ -8,6 +10,8 @@ on each closed time interval. Compactness of that interval gives a
 tube, and finitely many tubes give a common neighbourhood of the
 starting parameter. Refinement preserves the chosen cover members.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval

@@ -1,8 +1,12 @@
-import WhiteheadDirect.PauseTime
+module
+
+public import WhiteheadDirect.PauseTime
 
 /-!
 # Common time change for a family of projections
 -/
+@[expose] public section
+
 open scoped unitInterval
 noncomputable section
 namespace WhiteheadDirect

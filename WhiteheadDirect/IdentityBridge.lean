@@ -1,5 +1,7 @@
-import WhiteheadDirect.Howie
-import IdentitySystem.Main
+module
+
+public import WhiteheadDirect.Howie
+public import IdentitySystem.Main
 
 /-!
 # Coefficient injectivity for Whitehead's argument
@@ -8,6 +10,8 @@ Both projects use the same free product, projection to the variables and
 quotient by the normal closure. The exponent in the presentation library
 is written multiplicatively. The identity matrix case suffices here.
 -/
+
+@[expose] public section
 
 open CyclicTowers.Presentation
 namespace WhiteheadDirect

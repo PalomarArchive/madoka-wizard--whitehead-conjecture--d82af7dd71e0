@@ -1,12 +1,16 @@
-import CyclicTowers.CWPair
-import CyclicTowers.CWLocal
-import CyclicTowers.Euler
+module
+
+public import CyclicTowers.CWPair
+public import CyclicTowers.CWLocal
+public import CyclicTowers.Euler
 
 /-!
 On the source we collapse path components. On the target, collapsing
 a contractible subcomplex gives a homotopy equivalence by the extension
 property and quotient descent.
 -/
+
+@[expose] public section
 
 open Topology CyclicTowers.Topology
 open scoped unitInterval

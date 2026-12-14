@@ -1,5 +1,7 @@
-import WhiteheadDirect.RetainedCW
-import WhiteheadDirect.OrientedEdge
+module
+
+public import WhiteheadDirect.RetainedCW
+public import WhiteheadDirect.OrientedEdge
 
 /-!
 # The stage of a quotient with retained cells
@@ -9,6 +11,8 @@ Since the carrier is universal, all parameter values of a characteristic
 map are unchanged by this transport. In particular it respects the two
 orientations of every surviving edge.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology
 open scoped unitInterval

@@ -1,5 +1,7 @@
-import WhiteheadDirect.PivotSquare
-import WhiteheadDirect.PivotLeft
+module
+
+public import WhiteheadDirect.PivotSquare
+public import WhiteheadDirect.PivotLeft
 
 /-!
 # The square for the projection onto the original map
@@ -8,6 +10,8 @@ Both horizontal projections use the same change of time on every
 expanded disk. The connecting edges are sent to original vertices
 upstairs and to the bouquet point downstairs.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover

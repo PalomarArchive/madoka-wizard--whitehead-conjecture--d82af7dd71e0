@@ -1,9 +1,11 @@
-import WhiteheadDirect.DropIntervals
-import WhiteheadDirect.ProjectDisks
-import WhiteheadDirect.GraphDrop
-import WhiteheadDirect.GraphForest
-import WhiteheadDirect.Plan
-import WhiteheadDirect.PivotScale
+module
+
+public import WhiteheadDirect.DropIntervals
+public import WhiteheadDirect.ProjectDisks
+public import WhiteheadDirect.GraphDrop
+public import WhiteheadDirect.GraphForest
+public import WhiteheadDirect.Plan
+public import WhiteheadDirect.PivotScale
 
 /-!
 # Collapsing components of the erased edges in a polygonal plan
@@ -14,6 +16,8 @@ same projection works on all lifts of a face. The fibres are path
 connected. When the edges have disjoint endpoints each nontrivial
 fibre is a single closed edge.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

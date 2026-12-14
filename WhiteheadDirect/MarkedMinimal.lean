@@ -1,5 +1,7 @@
-import WhiteheadDirect.PolygonalRules
-import WhiteheadDirect.CellEuler
+module
+
+public import WhiteheadDirect.PolygonalRules
+public import WhiteheadDirect.CellEuler
 
 /-!
 # The contradiction for a minimal polygonal map
@@ -7,6 +9,8 @@ import WhiteheadDirect.CellEuler
 The lower and upper bounds count the same source darts in the union
 of the closed faces. The Euler inequality on that union is strict.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology CyclicTowers.Counting
 namespace WhiteheadDirect
 universe u

@@ -1,10 +1,14 @@
-import IdentitySystem.Basic
+module
+
+public import IdentitySystem.Basic
 
 /-! Brackets for a product incidence map with shared input variables.
 
 The coupled factor sees only the input projection. The frame factor is
 coordinatewise, so its derivative can be computed by the one-block lemma.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,13 @@
-import IdentitySystem.BoundaryCount
+module
+
+public import IdentitySystem.BoundaryCount
 
 /-! Coordinate changes between row copies and variable blocks. Each unsigned
 position belongs to one pair of opposite disks. Within one row, a positive
 occurrence is paired with each negative occurrence of the same variable,
 with a single extra positive occurrence on the diagonal. -/
+@[expose] public section
+
 noncomputable section
 namespace IdentitySystem.Diagrams
 
@@ -45,7 +49,7 @@ abbrev AuxCopies (j : Fin m) := Σ a : Aux rows j, K (auxRow rows j a)
 abbrev Half (j : Fin m) :=
   K j ⊕ AuxCopies rows K j ⊕ AuxCopies rows K j
 
-private def flatten (j : Fin m) :
+def flatten (j : Fin m) :
     AuxCopies rows K j ≃ Occurrences rows K j (-1) :=
   (Equiv.sigmaAssoc (fun i (_ : (rows i).Occ j (-1)) => K i)).trans
     (Equiv.sigmaCongrRight fun _ => Equiv.sigmaEquivProd _ _)
@@ -68,7 +72,7 @@ def matchOcc (i j : Fin m) :
     ({_u : Unit // i = j} ⊕ (rows i).Occ j (-1)) ≃ (rows i).Occ j 1 :=
   Fintype.equivOfCardEq ((Fintype.card_sum).trans (count_occ hw i j).symm)
 
-private def diagonal (j : Fin m) :
+def diagonal (j : Fin m) :
     K j ≃ (Σ i, {_u : Unit // i = j} × K i) where
   toFun k := ⟨j, ⟨(), rfl⟩, k⟩
   invFun x := x.2.1.property ▸ x.2.2
@@ -93,10 +97,10 @@ theorem positive_pair (j i : Fin m) (p : (rows i).Occ j (-1)) (k : K i) :
     positive K hw j (.inr ⟨i,p,k⟩) =
       ⟨i, matchOcc hw i j (.inr p), k⟩ := rfl
 
-private def forget {j : Fin m} {s : ℤ} (x : Occurrences rows K j s) : Address rows K :=
+def forget {j : Fin m} {s : ℤ} (x : Occurrences rows K j s) : Address rows K :=
   ⟨x.1, x.2.2, x.2.1.val⟩
 
-private def untag (r : Fin m → Row G m) :
+def untag (r : Fin m → Row G m) :
     (Σ j, Occurrences r K j 1 ⊕ Occurrences r K j (-1)) ≃ Address r K where
   toFun x := Sum.elim (forget K) (forget K) x.2
   invFun x := ⟨(r x.1).color x.2.2, if h : (r x.1).sign x.2.2 = 1 then
@@ -145,7 +149,7 @@ def forward {K : Fin m → Type} (a : Address rows K) : Prop :=
 instance {K : Fin m → Type} (a : Address rows K) : Decidable (forward a) :=
   inferInstanceAs (Decidable ((rows a.1).sign a.2.2 = 1))
 
-private def chooseDisk (r : Fin m → Row G m) :
+def chooseDisk (r : Fin m → Row G m) :
     (Address r K ⊕ Address r K) ≃ (Address r K ⊕ Address r K) :=
   let f : (Address r K ⊕ Address r K) → (Address r K ⊕ Address r K) :=
     Sum.elim (fun a => if forward a then .inl a else .inr a)
@@ -175,14 +179,14 @@ namespace ClosedDiagram
 variable (C : ClosedDiagram rows D V) [Fintype D] [Fintype V]
   (hw : ∀ i j, exponent (rows i).word j = if i = j then 1 else 0)
 
-private abbrev Fiber (i : Fin m) (s : ℤ) :=
+abbrev Fiber (i : Fin m) (s : ℤ) :=
   {v : V // C.atlas.row v = i ∧ C.atlas.orient v = s}
 
-private def plus (i : Fin m) : C.Copies i ≃ C.Fiber i 1 :=
+def plus (i : Fin m) : C.Copies i ≃ C.Fiber i 1 :=
   (Fintype.equivFinOfCardEq (α := C.Fiber i 1) (n := diskCount C.atlas.row C.atlas.orient i 1)
     (Fintype.card_subtype _)).symm
 
-private def minus (i : Fin m) : C.Copies i ≃ C.Fiber i (-1) :=
+def minus (i : Fin m) : C.Copies i ≃ C.Fiber i (-1) :=
   (Fintype.equivFinOfCardEq (α := C.Fiber i (-1)) (n := diskCount C.atlas.row C.atlas.orient i 1)
     ((Fintype.card_subtype _).trans (C.balance hw i).symm)).symm
 
@@ -221,7 +225,7 @@ theorem diskEquiv_neg (i : Fin m) (k : C.Copies i) :
 
 open Letters
 
-private def retag {i : Fin m} {v : V} (h : C.atlas.row v = i) :
+def retag {i : Fin m} {v : V} (h : C.atlas.row v = i) :
     (rows i).Pos ≃ (rows (C.atlas.row v)).Pos :=
   finCongr (congrArg (fun j => (rows j).n + 1) h.symm)
 
@@ -310,7 +314,7 @@ theorem letter_neg (j : Fin m) (x : Half rows C.Copies j) :
     have hp := C.address_pos hw a.1 a.2.1 a.2.2
     exact ⟨hp.1.trans h, hp.2.1.trans (((rows a.1).unit _).resolve_left ha)⟩
 
-private theorem band_partner (j : Fin m) (x : Half rows C.Copies j) :
+theorem band_partner (j : Fin m) (x : Half rows C.Copies j) :
     ∃ y : Half rows C.Copies j, C.ribbon.θ (C.letterEquiv hw ⟨j,.inl x⟩) =
       C.letterEquiv hw ⟨j,.inr y⟩ := by
   obtain ⟨⟨k,y|y⟩, e⟩ := (C.letterEquiv hw).surjective

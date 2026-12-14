@@ -1,4 +1,6 @@
-import WhiteheadDirect.ShortRoseData
+module
+
+public import WhiteheadDirect.ShortRoseData
 
 /-!
 # The one-vertex skeleton and its disk attachment
@@ -8,6 +10,8 @@ numbering of its edges. The disk attachment of a finite complex can also
 be indexed by any numbering of the two-cells. No assumptions on its
 relators are needed for either construction.
 -/
+@[expose] public section
+
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval
@@ -27,7 +31,7 @@ def loopAt (a : B) : Path (point (default : vertex X)) (point default) where
   source' := (path_zero _).trans (congrArg point (Subsingleton.elim _ _))
   target' := (path_one _).trans (congrArg point (Subsingleton.elim _ _))
 
-private theorem away_vertex (a : B) (t : I) (h : loopAt e a t = point default) :
+theorem away_vertex (a : B) (t : I) (h : loopAt e a t = point default) :
     t = 0 ∨ t = 1 := by
   apply (path_notMem_openCell_iff (e a) t).mp
   change path (e a) t = point default at h

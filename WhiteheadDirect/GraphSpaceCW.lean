@@ -1,5 +1,7 @@
-import WhiteheadDirect.CellChart
-import WhiteheadDirect.GraphSpace
+module
+
+public import WhiteheadDirect.CellChart
+public import WhiteheadDirect.GraphSpace
 
 /-!
 # Cell structure on an attachment over a finite graph
@@ -9,6 +11,8 @@ the parametrized graph paths as the one-cell charts. Their open parts
 are embedded and avoid all vertices, while the two-cell interiors
 are disjoint from the entire lower graph.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover (Disk diskCenter)
@@ -150,7 +154,7 @@ theorem total_apply (c : Cell.{u} V E J n) (z : Fin n → ℝ) (hz : z ∈ close
     total m c z = diskMap m n c ⟨z,hz⟩ :=
   CellChart.total_apply (diskMap m n c) z hz
 
-private theorem disk_unique (c : Cell.{u} V E J n) (x y : Disk n) (hx : ‖x.val‖ < 1)
+theorem disk_unique (c : Cell.{u} V E J n) (x y : Disk n) (hx : ‖x.val‖ < 1)
     (he : diskMap m n c x = diskMap m n c y) : x = y :=
   (same m c c x y hx he).2
 

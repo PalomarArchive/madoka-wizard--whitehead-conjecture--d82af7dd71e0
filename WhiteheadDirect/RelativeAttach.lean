@@ -1,5 +1,7 @@
-import WhiteheadDirect.EdgeMap
-import WhiteheadDirect.ConseqCells
+module
+
+public import WhiteheadDirect.EdgeMap
+public import WhiteheadDirect.ConseqCells
 
 /-!
 # Restriction of a disk attachment to a closed subspace
@@ -8,6 +10,8 @@ An open disk which meets the subspace must have its whole characteristic
 image in the subspace. For the other disks, the closed set test reduces
 to a test on the lower skeleton. No local finiteness is required.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
@@ -29,18 +33,18 @@ def R : Set a.lower := {x | x.val ∈ S}
 
 abbrev Keep := {j : J // ∀ z, a.chart j z ∈ S}
 
-private def low : Set S := Subtype.val ⁻¹' a.lower
+def low : Set S := Subtype.val ⁻¹' a.lower
 
-private def chart (j : Keep a S) : C(Disk 2,S) :=
+def chart (j : Keep a S) : C(Disk 2,S) :=
   ⟨fun z => ⟨a.chart j.val z,j.property z⟩,(a.chart j.val).continuous.subtype_mk _⟩
 
-private def q : low a S ⊕ (Σ _ : Keep a S, Disk 2) → S :=
+def q : low a S ⊕ (Σ _ : Keep a S, Disk 2) → S :=
   Sum.elim Subtype.val (fun p => chart a S p.1 p.2)
 
 variable {a S} (h : RelativeAttach a S)
 
 include h in
-private theorem quotient : IsQuotientMap (q a S) := by
+theorem quotient : IsQuotientMap (q a S) := by
   apply isQuotientMap_iff_isClosed.mpr
   refine ⟨?_,fun A => ⟨fun hA => hA.preimage (continuous_subtype_val.sumElim
     (continuous_sigma fun j => (chart a S j).continuous)),?_⟩⟩

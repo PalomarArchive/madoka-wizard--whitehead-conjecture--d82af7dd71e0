@@ -1,4 +1,6 @@
-import WhiteheadDirect.RimGridClock
+module
+
+public import WhiteheadDirect.RimGridClock
 
 /-!
 # Equal closed subintervals of the rim path
@@ -7,6 +9,8 @@ The index permutation rotates by one. The final marked parameter is
 identified with zero by the rim path, and these are its only distinct
 parameters with equal images.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval
@@ -55,7 +59,7 @@ private theorem mark_eq (i : Fin n) (s t : I) :
   have pos : 0 < (n : ℝ) := by exact_mod_cast Nat.zero_lt_of_lt i.isLt
   rw [← mark_mul,mul_left_inj' pos.ne',Subtype.ext_iff]
 
-private theorem join (i : Fin n) :
+theorem join (i : Fin n) :
     clock (mark i 1) = clock (mark (finRotate n i) 0) := by
   rcases rotate i with e|⟨e,z⟩
   · apply congrArg clock
@@ -94,7 +98,7 @@ private theorem adj {i j : Fin n} {s t : I} (ij : i.val < j.val)
   · rw [Set.Icc.coe_zero]
     linarith [s.2.2,t.2.1]
 
-private theorem arc_unique (i j : Fin n) (s t : I)
+theorem arc_unique (i j : Fin n) (s t : I)
     (e : clock (mark i s) = clock (mark j t)) :
     (i = j ∧ s = t) ∨ (finRotate n i = j ∧ s = 1 ∧ t = 0) ∨
       (finRotate n j = i ∧ t = 1 ∧ s = 0) := by
@@ -108,7 +112,7 @@ private theorem arc_unique (i j : Fin n) (s t : I)
   · exact .inr (.inl (end_unique h₁ h₀))
   · exact .inr (.inr (end_unique h₁ h₀))
 
-private theorem arc_onto (hn : 3 ≤ n) (z : S) :
+theorem arc_onto (hn : 3 ≤ n) (z : S) :
     ∃ (i : Fin n) (s : I), clock (mark i s) = z := by
   obtain ⟨t,rfl⟩ := clock_onto z
   by_cases ht : t = 1

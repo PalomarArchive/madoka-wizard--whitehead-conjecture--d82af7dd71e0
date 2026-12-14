@@ -1,7 +1,9 @@
-import WhiteheadDirect.Relabel
-import WhiteheadDirect.PureNames
-import WhiteheadDirect.ShortReading
-import WhiteheadDirect.Parallel
+module
+
+public import WhiteheadDirect.Relabel
+public import WhiteheadDirect.PureNames
+public import WhiteheadDirect.ShortReading
+public import WhiteheadDirect.Parallel
 
 /-!
 # Ambient presentation after a split without mixed edges
@@ -10,6 +12,8 @@ Forgetting the distinction between the two names recovers the old
 signed word occurrence by occurrence. The parallel bigon may therefore
 be retained in the ambient presentation outside the marked target.
 -/
+
+@[expose] public section
 
 open CyclicTowers.Counting
 namespace WhiteheadDirect

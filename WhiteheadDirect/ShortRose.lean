@@ -1,4 +1,6 @@
-import WhiteheadDirect.ShortRoseCells
+module
+
+public import WhiteheadDirect.ShortRoseCells
 
 /-!
 # Geometric realization of the target after shortening
@@ -7,6 +9,8 @@ The reparametrized graph still has a single vertex. Its edge paths
 are the original loops followed by the quotient projection, and
 the disk paths along the bottom edge give the new attaching loops.
 -/
+@[expose] public section
+
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

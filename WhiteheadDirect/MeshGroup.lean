@@ -1,6 +1,8 @@
-import WhiteheadDirect.MeshSign
-import WhiteheadDirect.FlatCover
-import CyclicTowers.Presentation
+module
+
+public import WhiteheadDirect.MeshSign
+public import WhiteheadDirect.FlatCover
+public import CyclicTowers.Presentation
 
 /-!
 # Killing the paths out of one vertex
@@ -10,6 +12,8 @@ orientation. The union of the reachable charts is clopen. Recording
 the effect of each path on every vertex potential lets us specialize
 to the presented group only after the paths have been chosen.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Presentation
 namespace WhiteheadDirect.Mesh

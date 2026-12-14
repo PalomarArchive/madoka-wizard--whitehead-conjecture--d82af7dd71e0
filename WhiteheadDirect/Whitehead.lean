@@ -1,5 +1,7 @@
-import WhiteheadDirect.Main
-import WhiteheadDirect.IdentityBridge
+module
+
+public import WhiteheadDirect.Main
+public import WhiteheadDirect.IdentityBridge
 
 /-!
 # Whitehead's conclusion and local indicability
@@ -8,6 +10,8 @@ The ambient complex may be infinite and disconnected. The only hypotheses
 are on the given spaces. Neither a system theorem nor a geometric rule
 is an argument of the results in this file.
 -/
+@[expose] public section
+
 open Topology CyclicTowers.Topology
 open scoped Topology.Homotopy
 namespace WhiteheadDirect

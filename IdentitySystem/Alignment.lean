@@ -1,11 +1,15 @@
-import IdentitySystem.ComponentRigidity
-import OAI.GroupTheory.Kervaire.Capping
+module
+
+public import IdentitySystem.ComponentRigidity
+public import OAI.GroupTheory.Kervaire.Capping
 
 /-!
 Colored cap alignment. Adapted from OAI.KervaireRibbon.cap_alignment
 (OpenAI, Apache 2.0). The disk type and its row now depend on the vertex.
 The new pairing must also preserve the generator label.
 -/
+@[expose] public section
+
 noncomputable section
 namespace IdentitySystem.Diagrams
 open Equiv Equiv.Perm OAI.KervaireRibbon

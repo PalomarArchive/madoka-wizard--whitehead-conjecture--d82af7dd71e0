@@ -1,4 +1,6 @@
-import WhiteheadDirect.GraphSpaceData
+module
+
+public import WhiteheadDirect.GraphSpaceData
 
 /-!
 # Descending compatible vertex and edge maps
@@ -7,6 +9,8 @@ The graph is a compact Hausdorff quotient of the finite sum of its
 vertices and closed intervals. Endpoint compatibility suffices for
 descent to an arbitrary topological space.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval

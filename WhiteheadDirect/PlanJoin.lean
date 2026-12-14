@@ -1,10 +1,14 @@
-import WhiteheadDirect.WordRun
-import WhiteheadDirect.Plan
-import WhiteheadDirect.GraphDrop
+module
+
+public import WhiteheadDirect.WordRun
+public import WhiteheadDirect.Plan
+public import WhiteheadDirect.GraphDrop
 
 /-!
 # Passing the joins of a lifted word through a graph collapse
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

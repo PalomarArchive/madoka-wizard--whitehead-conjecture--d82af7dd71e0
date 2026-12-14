@@ -1,6 +1,8 @@
-import WhiteheadDirect.SimplicialFinite
-import WhiteheadDirect.SimplicialMap
-import WhiteheadDirect.SimplicialCompact
+module
+
+public import WhiteheadDirect.SimplicialFinite
+public import WhiteheadDirect.SimplicialMap
+public import WhiteheadDirect.SimplicialCompact
 
 /-!
 # Factoring compact maps through a finite simplicial subcomplex
@@ -9,6 +11,8 @@ Retain the vertices in the support of the image. Generating faces in
 the restricted complex are precisely the subsets of these vertices
 contained in an old simplex. Forget empty intersections.
 -/
+@[expose] public section
+
 open Set Topology
 open scoped Classical
 noncomputable section

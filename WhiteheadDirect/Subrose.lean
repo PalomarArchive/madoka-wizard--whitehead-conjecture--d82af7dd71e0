@@ -1,5 +1,7 @@
-import WhiteheadDirect.Selected
-import WhiteheadDirect.ConseqTest
+module
+
+public import WhiteheadDirect.Selected
+public import WhiteheadDirect.ConseqTest
 
 /-!
 # Restricting a presentation to its geometric support
@@ -8,6 +10,8 @@ Only pointwise containment of the selected boundary paths is needed.
 The retraction of the bouquet kills the omitted edges. It carries the
 original reading to the required reading on the selected subalphabet.
 -/
+@[expose] public section
+
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval

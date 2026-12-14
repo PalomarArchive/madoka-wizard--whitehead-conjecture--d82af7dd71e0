@@ -6,7 +6,11 @@ Apache License 2.0, see LICENSE-OpenAI distributed with this project.
 Changes: port of the attachment, collar and open disk to 4.31.0-rc2.
 The chain-complex and circle portions and their imports have been removed.
 -/
-import CyclicTowers.CyclicCover
+module
+
+public import CyclicTowers.CyclicCover
+@[expose] public section
+
 namespace OAI
 
 noncomputable section

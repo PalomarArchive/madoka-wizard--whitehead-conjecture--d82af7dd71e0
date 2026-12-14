@@ -1,4 +1,6 @@
-import IdentitySystem.Bracket
+module
+
+public import IdentitySystem.Bracket
 
 /-!
 # Simultaneous fixed spaces: the initial endpoint
@@ -8,6 +10,8 @@ fiber of the identity.  We choose the volume form by transporting one
 arbitrary horizontal basis to the identity gauge.  No choice of coordinates
 on a Grassmannian, and no ordering of the rows, is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace IdentitySystem.Fixed

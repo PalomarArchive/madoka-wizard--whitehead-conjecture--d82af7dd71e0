@@ -1,5 +1,7 @@
-import WhiteheadDirect.ShortPolygon
-import WhiteheadDirect.Pivot
+module
+
+public import WhiteheadDirect.ShortPolygon
+public import WhiteheadDirect.Pivot
 
 /-!
 # Simultaneous renumbering of generators and relators
@@ -8,6 +10,8 @@ Reordering the relators does not change their range. The corresponding
 permutation of the ambient columns preserves linear independence. A
 renaming of generators is then a change of free basis.
 -/
+
+@[expose] public section
 
 open CyclicTowers.Presentation
 namespace WhiteheadDirect.Ambient

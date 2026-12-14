@@ -1,6 +1,8 @@
-import WhiteheadDirect.GraphSpaceGlue
-import WhiteheadDirect.GraphIndex
-import WhiteheadDirect.UnusedCell
+module
+
+public import WhiteheadDirect.GraphSpaceGlue
+public import WhiteheadDirect.GraphIndex
+public import WhiteheadDirect.UnusedCell
 
 /-!
 # A finite stage graph as a parametrized graph space
@@ -9,6 +11,8 @@ The open one-cells are disjoint from every vertex, and every parameter
 in an open edge is uniquely recovered by the CW chart. Numbering these
 charts makes the graph gluing lemma available on old stages too.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCollar

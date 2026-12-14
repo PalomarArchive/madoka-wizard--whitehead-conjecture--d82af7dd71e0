@@ -1,6 +1,8 @@
-import WhiteheadDirect.Preimage
-import WhiteheadDirect.ComponentCW
-import WhiteheadDirect.RetainedStage
+module
+
+public import WhiteheadDirect.Preimage
+public import WhiteheadDirect.ComponentCW
+public import WhiteheadDirect.RetainedStage
 
 /-!
 # Canonical source and target of a supported collapse
@@ -9,6 +11,8 @@ A single support determines both quotients and their CW structures. The
 new map is the descent of the original map. The construction precedes
 the choice of an ordering and parametrizations for the surviving words.
 -/
+@[expose] public section
+
 open Set Topology CyclicTowers.Topology
 noncomputable section
 namespace WhiteheadDirect.Model.Polygon
@@ -17,7 +21,7 @@ universe u
 variable {m : Model.{u}} (P : Polygon m) (F : Finset (Fin m.faces))
     (L : Finset (Fin m.letters)) (h : Supported m.X F L)
 
-private theorem compactStage (A : Stage) (hf : CWComplex.Finite A.carrier) :
+theorem compactStage (A : Stage) (hf : CWComplex.Finite A.carrier) :
     CompactSpace A.carrier :=
   isCompact_iff_compactSpace.mp (CyclicTowers.CWStage.finite_compact A.carrier)
 

@@ -1,6 +1,8 @@
-import WhiteheadDirect.PivotBaseVertex
-import WhiteheadDirect.PivotExpand
-import WhiteheadDirect.PlanSpace
+module
+
+public import WhiteheadDirect.PivotBaseVertex
+public import WhiteheadDirect.PivotExpand
+public import WhiteheadDirect.PlanSpace
 
 /-!
 # The expanded target of a pivot
@@ -10,6 +12,8 @@ expanded disk. Projecting the source vertices to the side coordinate
 respects the joining law. With the same subdivision in both graphs, the
 map extends to the disks by the identity on the parameter square.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover
@@ -21,7 +25,7 @@ universe u
 variable {m : Model.{u}} (P : Polygon m) (H : Finset (Fin m.dirs)) (ess : m.Essential)
 
 include P ess in
-private theorem baseJoin (p : m.expandPos H) :
+theorem baseJoin (p : m.expandPos H) :
     m.baseVertex H (reverseEnd (m.expandStart H p)) =
       m.baseVertex H (m.expandStart H ((P.expandCycle H).next p)) := by
   have reads (q : m.expandPos H) :

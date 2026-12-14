@@ -1,9 +1,13 @@
-import IdentitySystem.AllRows
+module
+
+public import IdentitySystem.AllRows
 
 /-!
 The mixer on dart coordinates. In each summand the two halves correspond
 to the exponents +1 and -1, independently of the orientation of the disk.
 -/
+@[expose] public section
+
 noncomputable section
 namespace IdentitySystem.Fixed
 open Matrix OAI.KervaireIncidenceCurrent OAI.KervaireFixed OAI.KervaireUnitaryHomotopy

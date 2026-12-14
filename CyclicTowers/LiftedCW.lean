@@ -11,7 +11,12 @@ lifting lemma in place of local path connectedness for disks, and added the
 inverse image subcomplex and application to Corollary 1.2.
 -/
 
-import CyclicTowers.Topology
+module
+
+public import CyclicTowers.Topology
+public import Mathlib.Analysis.Normed.Module.Convex
+
+@[expose] public section
 
 namespace OAI
 noncomputable section

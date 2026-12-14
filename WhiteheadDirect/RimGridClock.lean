@@ -1,4 +1,6 @@
-import WhiteheadDirect.RimGridData
+module
+
+public import WhiteheadDirect.RimGridData
 
 /-!
 # An interval parametrization of the entire rim
@@ -7,13 +9,15 @@ Traverse the two arcs of the square in opposite directions, identifying
 only the initial and final points of the resulting closed path.
 -/
 
+@[expose] public section
+
 open Set Topology
 open scoped unitInterval
 noncomputable section
 namespace WhiteheadDirect.RimGrid
 open Period
 
-private theorem middle (t : I) (h : 2 * (t : ℝ) = 1) :
+theorem middle (t : I) (h : 2 * (t : ℝ) = 1) :
     first (high t) = second (unitInterval.symm (low t)) := by
   have a : high t = 1 := Subtype.ext (by simp [high,h])
   have b : low t = 0 := Subtype.ext (by simp [low,h])

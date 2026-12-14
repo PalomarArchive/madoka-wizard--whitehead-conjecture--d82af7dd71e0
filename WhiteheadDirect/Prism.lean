@@ -1,4 +1,6 @@
-import WhiteheadDirect.Mesh
+module
+
+public import WhiteheadDirect.Mesh
 
 /-!
 # The prism formula for a two-cocycle
@@ -8,6 +10,8 @@ at a subdivision point gives two signed triangles. Duplicating every
 label inserts only degenerate triangles, so tracks of different dyadic
 depths can be compared on any common refinement.
 -/
+@[expose] public section
+
 open Set Topology
 open scoped unitInterval
 noncomputable section

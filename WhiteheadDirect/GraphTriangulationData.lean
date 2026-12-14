@@ -1,5 +1,7 @@
-import WhiteheadDirect.SimplicialSpace
-import WhiteheadDirect.EdgeMap
+module
+
+public import WhiteheadDirect.SimplicialSpace
+public import WhiteheadDirect.EdgeMap
 
 /-!
 # A relative triangulation of a one-skeleton
@@ -7,6 +9,8 @@ import WhiteheadDirect.EdgeMap
 Membership in the specified subset is detected by the vertices with
 positive barycentric coordinates.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval

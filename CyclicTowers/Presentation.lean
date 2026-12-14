@@ -1,4 +1,6 @@
-import CyclicTowers.GroupImports
+module
+
+public import CyclicTowers.GroupImports
 
 /-!
 # Presentations and the reduction in Proposition 1.3
@@ -7,6 +9,8 @@ We work with genuine free groups, normal closures and group quotients. The relat
 and generator types may be infinite. Only the identity-matrix hypothesis concerns
 finite systems.
 -/
+
+@[expose] public section
 
 namespace CyclicTowers.Presentation
 

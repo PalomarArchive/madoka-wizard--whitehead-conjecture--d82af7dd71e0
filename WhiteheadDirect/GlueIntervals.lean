@@ -1,4 +1,6 @@
-import WhiteheadDirect.Polygon
+module
+
+public import WhiteheadDirect.Polygon
 
 /-!
 # Gluing paths parametrized by a second interval
@@ -8,6 +10,8 @@ Extend each strip by constant endpoint values to the real line. Then
 the prescribed endpoint agreement suffices for continuous gluing at
 each cut, even if a position appears repeatedly in the list.
 -/
+@[expose] public section
+
 open Set Topology
 open scoped unitInterval
 noncomputable section

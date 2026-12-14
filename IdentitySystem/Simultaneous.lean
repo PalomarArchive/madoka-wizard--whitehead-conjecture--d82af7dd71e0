@@ -1,5 +1,7 @@
-import IdentitySystem.Blocks
-import IdentitySystem.Product
+module
+
+public import IdentitySystem.Blocks
+public import IdentitySystem.Product
 
 /-!
 # Simultaneous fixed spaces
@@ -8,6 +10,8 @@ Each auxiliary unitary may use every unknown matrix. In the block version
 an occurrence type records repetitions, and may be empty. All the fixed-space
 bounds use the same tuple of unitary matrices.
 -/
+@[expose] public section
+
 noncomputable section
 
 open OAI OAI.KervaireIncidenceCurrent OAI.KervaireUnitaryHomotopy

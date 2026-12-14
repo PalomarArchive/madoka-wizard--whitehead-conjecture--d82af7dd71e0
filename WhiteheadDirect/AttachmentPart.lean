@@ -1,4 +1,6 @@
-import CyclicTowers.Collar
+module
+
+public import CyclicTowers.Collar
 
 /-!
 # Attaching disks in two groups
@@ -6,6 +8,8 @@ import CyclicTowers.Collar
 When the indices are a disjoint sum, include the second group of closed
 disks in the lower space. The first group keeps exactly the same charts.
 -/
+
+@[expose] public section
 
 open Set Metric Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
@@ -15,11 +19,11 @@ namespace WhiteheadDirect
 variable {X J K : Type*} [TopologicalSpace X] [T2Space X] [CompactSpace X]
   [Finite J] [Finite K] {n : ℕ} (a : Attachment X (J ⊕ K) n)
 
-private def partSpace : Set X :=
+def partSpace : Set X :=
   {x | x ∈ a.lower ∨ ∃ k z, a.chart (.inr k) z = x}
 
 omit [CompactSpace X] [Finite J] in
-private theorem partSpace_closed : IsClosed (partSpace a) := by
+theorem partSpace_closed : IsClosed (partSpace a) := by
   let d : C((Σ _ : K, Disk n),X) :=
     ⟨fun u => a.chart (.inr u.1) u.2, continuous_sigma fun k => (a.chart (.inr k)).continuous⟩
   have he : partSpace a = a.lower ∪ range d := by

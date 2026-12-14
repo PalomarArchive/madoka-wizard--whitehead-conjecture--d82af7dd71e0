@@ -1,5 +1,7 @@
-import IdentitySystem.MarkedOps
-import IdentitySystem.Alignment
+module
+
+public import IdentitySystem.MarkedOps
+public import IdentitySystem.Alignment
 
 /-!
 # Capping two opposite occurrences of one generator
@@ -8,6 +10,8 @@ Adapted from the uncolored surgery in OAI.KervaireRibbon.OuterRibbon.cap,
 nodup_remove_pair and circle_cap (OpenAI, Apache 2.0). Both deleted darts
 become isolated. All disks keep their row, orientation and parametrization.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace IdentitySystem.Diagrams

@@ -1,9 +1,13 @@
-import WhiteheadDirect.CapFill
-import WhiteheadDirect.CapAttachment
+module
+
+public import WhiteheadDirect.CapFill
+public import WhiteheadDirect.CapAttachment
 
 /-!
 # The boundary and the support of a triangulated disk
 -/
+@[expose] public section
+
 open Set Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval Classical

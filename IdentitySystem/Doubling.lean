@@ -1,11 +1,15 @@
-import IdentitySystem.Simultaneous
-import OAI.GroupTheory.Kervaire.FixedSpaces
+module
+
+public import IdentitySystem.Simultaneous
+public import OAI.GroupTheory.Kervaire.FixedSpaces
 
 /-!
 For the passage back to a diagram, a row acts on the coordinates for both
 letter signs. First put the fixed vectors into disjoint coordinate blocks.
 Then apply the one-block doubling lemma before summing the dimensions.
 -/
+@[expose] public section
+
 noncomputable section
 
 open OAI OAI.KervaireIncidenceCurrent OAI.KervaireUnitaryHomotopy

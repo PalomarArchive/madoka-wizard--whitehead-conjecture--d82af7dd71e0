@@ -1,6 +1,8 @@
-import WhiteheadDirect.SimplicialMap
-import WhiteheadDirect.RimGridData
-import WhiteheadDirect.ConseqCells
+module
+
+public import WhiteheadDirect.SimplicialMap
+public import WhiteheadDirect.RimGridData
+public import WhiteheadDirect.ConseqCells
 
 /-!
 # A simplicial mapping cylinder capped by a cone
@@ -9,6 +11,8 @@ Give each attaching circle its own inner ring and central vertex.
 The outer vertices may repeat, including along constant intervals.
 On those intervals the outer triangle degenerates to an edge.
 -/
+@[expose] public section
+
 open Set Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar
 open scoped unitInterval Classical

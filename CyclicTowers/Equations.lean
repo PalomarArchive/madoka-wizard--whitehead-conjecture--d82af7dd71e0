@@ -1,11 +1,15 @@
-import CyclicTowers.Presentation
-import CyclicTowers.KervairePort
+module
+
+public import CyclicTowers.Presentation
+public import CyclicTowers.KervairePort
 
 /-!
 Comparison to the actual statement in OAI.GroupTheory.Kervaire.Main.
 The one-relator input is used only in the one-equation theorem.
 For commutative coefficients we construct a retraction for arbitrary systems.
 -/
+@[expose] public section
+
 namespace CyclicTowers.Presentation
 open Multiplicative OAI.Kervaire
 noncomputable section

@@ -1,5 +1,7 @@
-import WhiteheadDirect.ConseqCells
-import CyclicTowers.CWHEP
+module
+
+public import WhiteheadDirect.ConseqCells
+public import CyclicTowers.CWHEP
 
 /-!
 # Projections that change only the lower skeleton
@@ -10,6 +12,8 @@ itself therefore suffices for homotopy equivalence. After extension
 across the disks, the terminal map and the projected homotopy descend
 through the quotient.
 -/
+
+@[expose] public section
 
 open Set Metric Topology CyclicTowers.Topology
 open OAI.EilenbergGanea.CWCover OAI.EilenbergGanea.CWCollar

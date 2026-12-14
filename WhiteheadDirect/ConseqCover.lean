@@ -8,7 +8,9 @@ TauCeti/AlgebraicTopology/UniversalCover/Covering.lean.
 Changes: use endpoint-dependent homotopy classes with the path-extension
 topology and include the empty fibers of a disconnected base.
 -/
-import CyclicTowers.CWLocal
+module
+
+public import CyclicTowers.CWLocal
 
 /-!
 # A pointed universal covering
@@ -17,6 +19,8 @@ The space above x is the path-class cover of the component of x.
 A continuous lift is obtained by concatenation, so two paths with equal
 endpoints upstairs project to paths with equal classes downstairs.
 -/
+
+@[expose] public section
 
 open Set Topology CyclicTowers.Topology
 open scoped unitInterval Topology.Homotopy

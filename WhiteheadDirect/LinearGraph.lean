@@ -1,4 +1,6 @@
-import WhiteheadDirect.WeakGraph
+module
+
+public import WhiteheadDirect.WeakGraph
 
 /-!
 # A simple graph as a one-dimensional simplicial complex
@@ -6,6 +8,8 @@ import WhiteheadDirect.WeakGraph
 Use one singleton for each vertex and one pair for each edge. The linear
 parameter of each pair is a quotient map onto the closed simplex.
 -/
+
+@[expose] public section
 
 open Set Topology
 open scoped unitInterval Classical

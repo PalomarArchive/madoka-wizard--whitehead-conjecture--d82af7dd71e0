@@ -1,10 +1,14 @@
-import IdentitySystem.NormalizeRows
-import IdentitySystem.OneRow
-import IdentitySystem.SplicePlanar
-import IdentitySystem.WhiskerPlanar
-import IdentitySystem.Cap
+module
+
+public import IdentitySystem.NormalizeRows
+public import IdentitySystem.OneRow
+public import IdentitySystem.SplicePlanar
+public import IdentitySystem.WhiskerPlanar
+public import IdentitySystem.Cap
 
 /-! Reduction from arbitrary words to the closed-diagram boundary statement. -/
+@[expose] public section
+
 namespace IdentitySystem
 open Diagrams
 

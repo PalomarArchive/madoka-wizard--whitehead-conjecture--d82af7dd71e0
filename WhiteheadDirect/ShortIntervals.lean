@@ -1,4 +1,6 @@
-import WhiteheadDirect.CollapseCharts
+module
+
+public import WhiteheadDirect.CollapseCharts
 
 /-!
 # Intervals before and after erasing letters
@@ -7,6 +9,8 @@ A copy of a surviving disk is indexed by the same lift number as before.
 The path on its lower edge is constant on each of the deleted intervals,
 including both endpoints. All copies use exactly the same subdivision.
 -/
+@[expose] public section
+
 open Set Metric Topology CyclicTowers.Topology OAI.EilenbergGanea.CWCover
 open scoped unitInterval
 noncomputable section
