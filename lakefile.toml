@@ -1,6 +1,6 @@
 name = "WhiteheadDirect"
 version = "0.1.0"
-defaultTargets = ["WhiteheadDirect", "WhiteheadDirect.Audit"]
+defaultTargets = ["WhiteheadDirect", "WhiteheadDirect.Audit", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -20,3 +20,11 @@ name = "CyclicTowers"
 
 [[lean_lib]]
 name = "WhiteheadDirect"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WhiteheadAsphericity.nullhomotopic_of_subcomplex_of_contractible",
+    "WhiteheadAsphericity.aspherical_and_locallyIndicable_of_subcomplex_of_contractible",
+    "WhiteheadAsphericity.whitehead_asphericity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
