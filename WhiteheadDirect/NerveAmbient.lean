@@ -1,6 +1,5 @@
 import WhiteheadDirect.NervePlan
 import WhiteheadDirect.PlanMark
-import WhiteheadDirect.SideReading
 
 /-!
 # Restricting triangle relators to the image of a colouring

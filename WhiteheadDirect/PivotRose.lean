@@ -16,25 +16,20 @@ namespace WhiteheadDirect.Model
 universe u
 
 private def collapsePair {A B : Type} (v : A × Bool → Bool) (a : A)
-    (ends : Function.Bijective (fun b => v (a,b)))
+    (ends : Function.Surjective (fun b => v (a,b)))
     (edge : {e // e ∉ ({a} : Set A)} ≃ B) :
     GraphDrop v (fun _ : B × Bool => ()) where
   R := {a}
   point _ := ()
   edge := edge
   onto _ := ⟨true,rfl⟩
+  erased_ends _ _ := rfl
   same := by
-    intro x y
-    obtain ⟨b,hb⟩ := ends.surjective x
-    obtain ⟨c,hc⟩ := ends.surjective y
-    exact ⟨fun _ => .inr ⟨⟨a,rfl⟩,b,c,hb,hc⟩,fun _ => rfl⟩
+    intro r _ glue x y _
+    obtain ⟨b,rfl⟩ := ends x
+    obtain ⟨c,rfl⟩ := ends y
+    exact glue ⟨a,rfl⟩ b c
   ends _ _ := rfl
-  matching := by
-    rintro ⟨e,b⟩ he ⟨f,c⟩ hf h
-    change e = a at he
-    change f = a at hf
-    subst e f
-    exact Prod.ext rfl (ends.injective h)
 
 variable (m : Model.{u}) (i : Fin m.dirs) (H : Finset (Fin m.dirs))
 
@@ -66,17 +61,13 @@ private def newBaseEdges :
     by_cases h : l = m.X.letter i <;> simp [h]
 
 def baseOld : GraphDrop (m.baseVertex H) (fun _ : Fin m.letters × Bool => ()) :=
-  collapsePair (m.baseVertex H) (.inr ()) (by
-    refine (fun h => ⟨Finite.injective_iff_surjective.mpr h,h⟩) ?_
-    intro b
-    exact ⟨!b,Bool.not_not b⟩) m.oldBaseEdges
+  collapsePair (m.baseVertex H) (.inr ()) (fun b => ⟨!b,Bool.not_not b⟩) m.oldBaseEdges
 
 variable (hi : i ∈ H) (ho : m.X.opp i ∉ H)
 
 include hi ho in
 theorem pivot_ends :
-    Function.Bijective (fun b : Bool => m.baseVertex H (.inl (m.X.letter i),b)) := by
-  refine (fun h => ⟨Finite.injective_iff_surjective.mpr h,h⟩) ?_
+    Function.Surjective (fun b : Bool => m.baseVertex H (.inl (m.X.letter i),b)) := by
   intro b
   cases b
   · refine ⟨!(m.X.direction i).2,?_⟩
@@ -89,6 +80,13 @@ def baseNew (hi : i ∈ H) (ho : m.X.opp i ∉ H) :
     GraphDrop (m.baseVertex H) (fun _ : Fin m.letters × Bool => ()) :=
   collapsePair (m.baseVertex H) (.inl (m.X.letter i))
     (m.pivot_ends i H hi ho) (m.newBaseEdges i)
+
+theorem baseNew_matching : Set.InjOn (m.baseVertex H) {z | z.1 ∈ (m.baseNew i H hi ho).R} := by
+  rintro ⟨e,b⟩ he ⟨f,c⟩ hf h
+  change e = .inl (m.X.letter i) at he
+  change f = .inl (m.X.letter i) at hf
+  subst e f
+  exact Prod.ext rfl (Finite.injective_iff_surjective.mpr (m.pivot_ends i H hi ho) h)
 
 @[simp] theorem baseOld_mem_inl (l : Fin m.letters) :
     Sum.inl l ∉ (m.baseOld H).R := by

@@ -1,6 +1,5 @@
 import WhiteheadDirect.PlanIndex
 import WhiteheadDirect.ShortReading
-import WhiteheadDirect.SideRose
 import WhiteheadDirect.IntervalTarget
 import WhiteheadDirect.BoundaryIncidence
 
@@ -15,6 +14,51 @@ namespace WhiteheadDirect
 universe u
 
 attribute [local instance] Stage.internal
+
+namespace Model.TargetData
+
+section Relabel
+variable {X : Type*} [TopologicalSpace X] [T2Space X] {D E : Type} [Finite D]
+
+def renumberDisks (a : Attachment X E 2) [CompactSpace a.lower] (e : D ≃ E) :
+    Attachment X D 2 where
+  lower := a.lower
+  closed_lower := a.closed_lower
+  chart i := a.chart (e i)
+  boundary i := a.boundary (e i)
+  interior i := a.interior (e i)
+  disjoint i j z w hz hw h :=
+    (a.disjoint (e i) (e j) z w hz hw h).imp_left fun he => e.injective he
+  quotient := by
+    refine IsQuotientMap.of_surjective_continuous ?_
+      (continuous_sum_dom.mpr ⟨continuous_subtype_val,
+        continuous_sigma fun j => (a.chart (e j)).continuous⟩)
+    intro x
+    obtain ⟨r,rfl⟩ := a.quotient.surjective x
+    rcases r with y|⟨j,z⟩
+    · exact ⟨.inl y,rfl⟩
+    · obtain ⟨i,rfl⟩ := e.surjective j
+      exact ⟨.inr ⟨i,z⟩,rfl⟩
+
+def renumberBouquet {x : X} (b : Rose.Bouquet E x) (e : D ≃ E) :
+    Rose.Bouquet D x where
+  edge a := b.edge (e a)
+  away a := b.away (e a)
+  disjoint a c s t ne h :=
+    (b.disjoint (e a) (e c) s t ne h).imp_left fun he => e.injective he
+  quotient := by
+    refine IsQuotientMap.of_surjective_continuous ?_
+      (continuous_sum_dom.mpr ⟨continuous_const,continuous_sigma fun a => (b.edge (e a)).continuous⟩)
+    intro y
+    obtain ⟨r,rfl⟩ := b.quotient.surjective y
+    rcases r with u|⟨k,t⟩
+    · exact ⟨.inl u,rfl⟩
+    · obtain ⟨a,rfl⟩ := e.surjective k
+      exact ⟨.inr ⟨a,t⟩,rfl⟩
+
+end Relabel
+
+end Model.TargetData
 
 variable {V E L J R K : Type}
 namespace Plan
@@ -116,7 +160,6 @@ theorem marked (amb : Ambient.{u} W.relator) : (C.model S sc e).Marked := by
   let t := C.target S sc e amb
   let a : Model.SourceData (C.model S sc e) := {
     edge := (C.graph S).edge
-    vertex := (C.graph S).point
     label := C.label S
     starts := (C.graph S).starts
     reads := C.reads S

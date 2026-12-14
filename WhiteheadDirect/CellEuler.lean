@@ -1,15 +1,15 @@
 import WhiteheadDirect.CellRank
-import WhiteheadDirect.Period
-import WhiteheadDirect.EdgeMap
-import WhiteheadDirect.Model
+import WhiteheadDirect.OriginalGraph
+import WhiteheadDirect.ProperSupport
 
 /-!
-# An Euler bound for finite two-dimensional CW spaces
+# Positive Euler characteristic of the union of closed source faces
 
 A weight gives a circle map on the graph. Every two-cell records one
 integer obstruction. Vanishing of those obstructions gives an extension
 to the whole space. If the fundamental group has no infinite cyclic
 quotient, the extension lifts and the weight is a vertex gradient.
+Extending by zero lets us count just the edges and vertices of the faces.
 -/
 
 open Set Metric Topology CyclicTowers.Topology
@@ -48,30 +48,40 @@ theorem exact_at_edges (hd : DimLETwo (univ : Set X)) (x : X)
   obtain ⟨g,hg⟩ := Period.lift x hn f
   exact potential w (g.comp (incl a.lower)) (fun y => (hg y.val).trans (hl y))
 
-theorem bound (hd : DimLETwo (univ : Set X)) (x : X)
-    (hn : ¬ MapsOntoZ (FundamentalGroup X x)) :
-    Nat.card (edge X) < Nat.card (vertex X) + Nat.card (RelCWComplex.cell (univ : Set X) 2) := by
-  classical
-  letI : Nonempty (vertex X) := vertex_nonempty hd x
-  letI (n : ℕ) : Finite (RelCWComplex.cell (univ : Set X) n) :=
-    RelCWComplex.FiniteType.finite_cell n
-  letI (n : ℕ) : Fintype (RelCWComplex.cell (univ : Set X) n) := Fintype.ofFinite _
-  exact CellRank.bound (exact_at_edges hd x hn)
-
 end CellEuler
 
-theorem Model.euler_unconditional (m : Model) (z : m.NoZ) :
-    Fintype.card (Fin m.edges) < Fintype.card (Fin m.vertices) + ∑ j, m.X.k j := by
-  obtain ⟨x,hx⟩ := z
-  letI := m.src.internal
-  letI : CWComplex.Finite (univ : Set m.src.carrier) := Model.finite_internal _ m.sf
-  letI := m.sc
-  letI := m.src.localPathConnected
-  have he : Nat.card (RelCWComplex.cell m.src.carrier 1) <
-      Nat.card (RelCWComplex.cell m.src.carrier 0) +
-      Nat.card (RelCWComplex.cell m.src.carrier 2) :=
-    CellEuler.bound (X := m.src.carrier) m.src.dim x hx
-  rw [m.ec,m.vc,m.fc] at he
-  simpa only [Fintype.card_fin] using he
+namespace Model.Polygon
 
+theorem euler_positive {m : Model} (P : Polygon m) (ess : m.Essential) (z : m.NoZ) :
+    m.X.usedEdges.card < m.X.usedVertices.card + ∑ j, m.X.k j := by
+  obtain ⟨j⟩ := P.exists_face ess z
+  obtain ⟨p,_⟩ := m.W.nonempty j
+  have used : (m.disks.endAt p 0).1 ∈ m.X.usedEdges :=
+    m.X.mem_usedEdges.mpr ((m.disks.uses_iff _).mp ⟨p,0,m.pos _,rfl⟩)
+  let endpoint (b : Bool) (e : ↥m.X.usedEdges) : ↥m.X.usedVertices :=
+    ⟨m.X.vertex (e.val,b),Finset.mem_image.mpr
+      ⟨(e.val,b),Finset.mem_product.mpr ⟨e.property,Finset.mem_univ _⟩,rfl⟩⟩
+  let : Nonempty ↥m.X.usedVertices := ⟨endpoint true ⟨_,used⟩⟩
+  obtain ⟨x,hx⟩ := z
+  let := m.src.internal
+  let : CWComplex.Finite (univ : Set m.src.carrier) := Model.finite_internal _ m.sf
+  let := m.sc
+  let := m.src.localPathConnected
+  let : Finite (RelCWComplex.cell (univ : Set m.src.carrier) 2) :=
+    RelCWComplex.FiniteType.finite_cell 2
+  let : Fintype (RelCWComplex.cell (univ : Set m.src.carrier) 2) := Fintype.ofFinite _
+  let G := Relabel.graph P
+  have he : Nat.card ↥m.X.usedEdges < Nat.card ↥m.X.usedVertices +
+      Nat.card (RelCWComplex.cell m.src.carrier 2) := by
+    refine CellRank.bound_on (CellEuler.exact_at_edges (X := m.src.carrier) m.src.dim x hx)
+      (fun e : ↥m.X.usedEdges => G.edge e.val) (fun _ _ h => Subtype.ext (G.edge.injective h))
+      (fun v : ↥m.X.usedVertices => G.vert v.val) (endpoint true) (endpoint false) ?_ ?_
+    all_goals
+      intro e
+      simp only [endpoint,← P.graph_vertex]
+      simp [GraphIndex.vertex,G]
+  rw [← Nat.card_congr P.face,Nat.card_sigma] at he
+  simpa only [Nat.card_eq_fintype_card,Fintype.card_coe,Fintype.card_fin] using he
+
+end Model.Polygon
 end WhiteheadDirect

@@ -65,9 +65,6 @@ theorem newTarget {m : Model.{u}} (T : TargetData m)
   refine ⟨{
     stage := S.stage
     finite := S.finite
-    tv := (Nat.card_congr S.vertices.symm).trans T.markedVertex
-    te := (Nat.card_congr (T.markedEdges.trans S.edges).symm).trans (Nat.card_fin _)
-    tj := (Nat.card_congr (T.markedFaces.trans S.faces).symm).trans (Nat.card_fin _)
     disks := labelDisks S.disks T.markedFaces
     base := b
     attach := ?_

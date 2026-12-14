@@ -43,11 +43,6 @@ def newLetters :
     {l : Fin m.letters // l ∉ L} ≃ RelCWComplex.cell (P.targetStage F L h).carrier 1 :=
   (P.targetSurvivingEdges F L h (P.projectTarget F L h).proj).symm
 
-theorem vertex_count : Nat.card (RelCWComplex.cell (P.targetStage F L h).carrier 0) = 1 := by
-  letI : Unique (RelCWComplex.cell (P.targetStage F L h).carrier 0) :=
-    P.targetSurvivingVertex F L h (P.projectTarget F L h).proj
-  exact Nat.card_unique
-
 def chart (A : Stage.{u}) (j : RelCWComplex.cell A.carrier 2) (z : Disk 2) : A.carrier :=
   letI := A.internal
   RelCWComplex.map (C := (univ : Set A.carrier)) 2 j z.val

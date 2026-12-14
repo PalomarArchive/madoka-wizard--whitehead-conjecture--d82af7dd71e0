@@ -51,7 +51,7 @@ theorem pivot_erased (p : m.expandPos H) (t : ℕ) (ht : t < m.X.k (m.expandOwne
 namespace Polygon
 
 variable {m : Model.{u}} (P : Polygon m) (i : Fin m.dirs) (H : Finset (Fin m.dirs))
-    (ess : m.Essential) (hi : i ∈ H) (ho : m.X.opp i ∉ H) (matchEdges : Matching m.X i H)
+    (ess : m.Essential) (hi : i ∈ H) (ho : m.X.opp i ∉ H)
 
 def finalPlan : Plan (m.pivotV i H) (m.pivotE i) (Fin m.letters) (Fin m.faces)
     (m.pivotPos i H) (Σ j : Fin m.faces, Fin (m.X.k j)) where
@@ -69,7 +69,7 @@ def finalPlan : Plan (m.pivotV i H) (m.pivotE i) (Fin m.letters) (Fin m.faces)
   consistent := m.pivot_consistent i
   reads := m.pivot_reads i H
   joins := by
-    refine Plan.drop_joins (P.expand H ess) (m.pivotDrop i H matchEdges) (m.newKeep i H)
+    refine Plan.drop_joins (P.expand H ess) (m.pivotDrop i H) (m.newKeep i H)
       (m.includePos i H) (P.pivotCycle i H hi ho) (m.pivotEnds i H)
       (P.new_list i H ess) (m.pivot_erased i H) ?_
     intro p t ht

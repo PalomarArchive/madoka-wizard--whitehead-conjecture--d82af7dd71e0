@@ -1,5 +1,6 @@
 import WhiteheadDirect.Relabel
 import WhiteheadDirect.LabelGraph
+import WhiteheadDirect.RimSlide
 
 /-!
 # Extending a labelling across every disk
@@ -41,9 +42,9 @@ theorem realize : ∃ g, N.Realizes P B g := by
     obtain ⟨a,u,v,t,w,time⟩ := portion P j.1 s
     have own := (P.tgt.owner j.1 a).mp (by simp [w])
     have ht : j.2.val < m.X.k (m.X.owner a) := by rw [own]; exact j.2.isLt
-    have eq : x = CancelMap.walkPoint P (m.disks.endAt a j.2.val) t := by
+    have eq : x = walkPoint P (m.disks.endAt a j.2.val) t := by
       apply Subtype.ext
-      rw [hx,P.bottom j.1 j.2 a u v w t s time,CancelMap.walk_old]
+      rw [hx,P.bottom j.1 j.2 a u v w t s time,walk_old]
     change _ = (f x).val
     rw [eq,reads,m.disks.labels a j.2.val ht,N.lift a _ ht,B.bottom,N.interval P B j.1 a u v w t s time]
   have rim (i : RelCWComplex.cell m.src.carrier 2) (z : Disk 2) (hz : ‖z.val‖ = 1) :
@@ -74,8 +75,8 @@ theorem realize : ∃ g, N.Realizes P B g := by
       exact ⟨_,low a⟩
     · exact ⟨_,maps ⟨j,⟨0,m.pos j⟩⟩ z⟩
   · intro a t
-    rw [← CancelMap.walk_old P a t]
-    exact (low (CancelMap.walkPoint P a t)).trans (congrArg Subtype.val (reads a t))
+    rw [← walk_old P a t]
+    exact (low (walkPoint P a t)).trans (congrArg Subtype.val (reads a t))
 
 end Relabel
 end WhiteheadDirect.Model.Polygon

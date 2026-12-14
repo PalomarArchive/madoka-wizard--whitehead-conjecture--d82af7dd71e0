@@ -1,14 +1,13 @@
 import WhiteheadDirect.PivotExpandData
 import WhiteheadDirect.GraphDrop
-import WhiteheadDirect.Matching
 
 /-!
 # Edges and vertices of the two projections of a pivot
 
 For the old projection forget the side at each vertex. For the new
 projection take the quotient identifying both ends of each old edge
-labelled by the pivot letter. The vertex type is independent of the
-proof that the contracted edges form a matching.
+labelled by the pivot letter. This quotients by the entire connected
+component, even when pivot edges meet.
 -/
 
 open Set
@@ -35,7 +34,7 @@ def pivotR : Set (Fin m.edges ⊕ Fin m.vertices) :=
     | .inr _ => False }
 
 def pivotRel (x y : Fin m.vertices × Bool) : Prop :=
-  x = y ∨ ∃ e : m.pivotR i, ∃ b c : Bool, m.expandVertex H (e.val,b) = x ∧
+  ∃ e : m.pivotR i, ∃ b c : Bool, m.expandVertex H (e.val,b) = x ∧
     m.expandVertex H (e.val,c) = y
 
 def pivotV : Type := Quot (m.pivotRel i H)

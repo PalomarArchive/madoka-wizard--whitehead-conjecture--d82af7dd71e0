@@ -41,6 +41,13 @@ two. If $\pi_1(X)$ has no infinite cyclic quotient, the
 [map theorem](WhiteheadDirect/Whitehead.lean#L16-L17) says that
 every map $X \to S$ is nullhomotopic.
 
+The [proof](docs/Proof.md) compares polygonal maps by face multiplicity,
+word length and number of distinct letters. In a minimal counterexample,
+[counting marked darts](CyclicTowers/Counting.lean#L454-L463) in the union
+of the closed source faces forces its Euler characteristic to be at most
+zero. The [source hypothesis](WhiteheadDirect/CellEuler.lean#L55) forces
+it to be positive.
+
 Taking $X = S^2$ gives $\pi_2(S) = 0$. Applying the same theorem to
 [finite presentation complexes](WhiteheadDirect/ConseqSpaces.lean#L128-L146)
 with invertible rational exponent matrices gives local indicability

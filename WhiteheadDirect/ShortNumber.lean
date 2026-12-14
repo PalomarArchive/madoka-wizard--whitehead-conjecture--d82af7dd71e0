@@ -56,8 +56,7 @@ theorem reading : (C.numbering short proper).Reading (C.lists short).word where
 theorem alignment (eq : F.card = L.card) :
     Nonempty (C.numbering short proper).Alignment := by
   let T := C.lists short
-  refine (C.reading short proper).alignment eq T.nodup T.cycle.mem T.cycle.order
-    C.graph.point ?_
+  refine (C.reading short proper).alignment eq T.nodup T.cycle.mem T.cycle.order ?_
   intro a
   let x : m.End := ((C.edge a.1).val,a.2)
   have st := S.walk x (C.edge a.1).property 0

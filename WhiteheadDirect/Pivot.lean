@@ -17,6 +17,16 @@ namespace WhiteheadDirect
 universe u
 noncomputable section
 
+theorem Ambient.relator_ne_one {J B : Type} {r : J → FreeGroup B}
+    (amb : Ambient.{u} r) (j : J) : r j ≠ 1 := by
+  classical
+  intro he
+  have hz : (Finsupp.single j (1 : ℚ)) = 0 := by
+    apply amb.inj
+    simp [boundary,he]
+  have := DFunLike.congr_fun hz j
+  simp at this
+
 namespace Pivot
 
 section Transport

@@ -14,9 +14,6 @@ universe u
 structure WordRose (J L : Type) (w : J → List (L × Bool)) where
   stage : Stage.{u}
   finite : CWComplex.Finite stage.carrier
-  tv : Nat.card (RelCWComplex.cell stage.carrier 0) = 1
-  te : Nat.card (RelCWComplex.cell stage.carrier 1) = Nat.card L
-  tj : Nat.card (RelCWComplex.cell stage.carrier 2) = Nat.card J
   disks : Attachment stage.carrier J 2
   pt : disks.lower
   b : Rose.Bouquet L pt

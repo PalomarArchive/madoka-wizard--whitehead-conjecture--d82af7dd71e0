@@ -1,209 +1,142 @@
 import CyclicTowers.CWPair
 import CyclicTowers.Topology
+import Mathlib.Analysis.Convex.Contractible
 
 /-!
-# Restricting an essential map across an unused bridge
+# Maps supported on a contractible set and finitely many bridges
 
-The source is a finite Hausdorff CW complex. Its two closed subcomplexes
-are joined by one embedded arc. We construct retractions onto both
-pieces. For essentiality we glue nullhomotopies on their disjoint union
-and use the homotopy extension property. The final map factors through
-the bridge interval, for which we give an explicit contraction.
+An interval coordinate is constant at an endpoint off each open bridge.
+This lets us cut one bridge at a time without building new CW complexes.
 -/
 
-open Topology CyclicTowers.Topology
+open Set Topology CyclicTowers.Topology
 open scoped unitInterval
-
 namespace WhiteheadDirect
 
 variable {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
-    [CWComplex (Set.univ : Set Y)]
-    (A B : CWComplex.Subcomplex (Set.univ : Set Y))
+    [CWComplex (univ : Set Y)]
 
-/-- The arc meets each piece exactly at its designated endpoint. -/
-structure BridgeArc (e : C(I,Y)) : Prop where
-  separate : Disjoint (A : Set Y) (B : Set Y)
-  injective : Function.Injective e
-  left : ∀ t, e t ∈ (A : Set Y) ↔ t = 0
-  right : ∀ t, e t ∈ (B : Set Y) ↔ t = 1
-  cover : ∀ y : Y, y ∈ (A : Set Y) ∨ y ∈ (B : Set Y) ∨ ∃ t, e t = y
+/-- The subcomplex left after deleting an open edge lies over the two
+endpoints of an interval, and the closed edge is a section. -/
+structure BridgeArc (C : CWComplex.Subcomplex (univ : Set Y)) (e : C(I,Y)) (q : C(Y,I)) : Prop where
+  cover : ∀ y, y ∈ (C : Set Y) ∨ ∃ t, e t = y
+  path : ∀ t, q (e t) = t
+  ends : ∀ y ∈ (C : Set Y), q y = 0 ∨ q y = 1
+  attach : ∀ t, e t ∈ (C : Set Y) ↔ t = 0 ∨ t = 1
 
-def IsBridge : Prop := ∃ e, BridgeArc A B e
+variable [T2Space Y] {C : CWComplex.Subcomplex (univ : Set Y)} {e : C(I,Y)} {q : C(Y,I)}
 
-/-- The union subcomplex is constructed from the union of the cell sets
-in each dimension. -/
-private def pieces : CWComplex.Subcomplex (Set.univ : Set Y) where
-  carrier := (A : Set Y) ∪ (B : Set Y)
-  «I» n := A.I n ∪ B.I n
-  closed' := A.closed.union B.closed
-  union' := by
-    rw [Set.empty_union, ← CWComplex.Subcomplex.union (E := A),
-        ← CWComplex.Subcomplex.union (E := B)]
-    ext y
-    simp only [Set.mem_union,Set.mem_iUnion,Subtype.exists]
-    constructor
-    · rintro ⟨n,i,hi,h⟩
-      rcases hi with ha|hb
-      · exact .inl ⟨n,i,ha,h⟩
-      · exact .inr ⟨n,i,hb,h⟩
-    · rintro (⟨n,i,ha,h⟩|⟨n,i,hb,h⟩)
-      · exact ⟨n,i,.inl ha,h⟩
-      · exact ⟨n,i,.inr hb,h⟩
+/-- Extend either side of the cut by the value at its attaching point. -/
+private theorem BridgeArc.cut (h : BridgeArc C e q) (f : C(Y,Z)) (a b : I) (ne : a ≠ b)
+    (ends : ∀ y ∈ (C : Set Y), q y = a ∨ q y = b) :
+    Continuous (fun y => if q y = a then f y else f (e a)) := by
+  refine Continuous.if ?_ f.continuous continuous_const
+  intro y hy
+  have eq : q y = a := by
+    have cl : IsClosed {z | q z = a} := isClosed_eq q.continuous continuous_const
+    exact (closure_minimal (Subset.refl _) cl) hy.1
+  have sub : {z | q z = a}ᶜ ⊆ {z | q z = b} ∪ range e := by
+    intro z hz
+    rcases h.cover z with hc|ht
+    · exact .inl ((ends z hc).resolve_left hz)
+    · exact .inr ht
+  have cl : IsClosed ({z | q z = b} ∪ range e) :=
+    (isClosed_eq q.continuous continuous_const).union (isCompact_range e.continuous).isClosed
+  have mem : y ∈ frontier ({z | q z = a}ᶜ) := by rwa [frontier_compl]
+  rcases closure_minimal sub cl mem.1 with hb|⟨t,rfl⟩
+  · exact (ne (eq.symm.trans hb)).elim
+  · rw [h.path] at eq
+    rw [eq]
 
-private def sumMaps {X W : Type*} [TopologicalSpace X] [TopologicalSpace W]
-    (l : C(X,Z)) (r : C(W,Z)) : C(X ⊕ W,Z) :=
-  ⟨Sum.elim l r, continuous_sum_dom.mpr ⟨l.continuous,r.continuous⟩⟩
+private def NullOn (q : C(Y,I)) (a : I) (f : C(Y,Z)) : Prop :=
+  ∃ z, ∃ H : C(I × Y,Z), (∀ y, q y = a → H (0,y) = f y) ∧ ∀ y, H (1,y) = z
 
-variable [T2Space Y] [CWComplex.Finite (Set.univ : Set Y)]
+variable [CWComplex.Finite (univ : Set Y)]
 
-/-- A quotient presentation by the two pieces and the arc. Gluing
-requires agreement only at the two endpoints. -/
-private theorem glue_arc {e : C(I,Y)} (h : BridgeArc A B e)
-    (l : C(A,Z)) (r : C(B,Z)) (m : C(I,Z))
-    (hl : l ⟨e 0,(h.left 0).mpr rfl⟩ = m 0)
-    (hr : r ⟨e 1,(h.right 1).mpr rfl⟩ = m 1) :
-    ∃ g : C(Y,Z), (∀ a : A, g a.val = l a) ∧ (∀ b : B, g b.val = r b) ∧
-      ∀ t, g (e t) = m t := by
-  letI : CompactSpace Y := ⟨CyclicTowers.CWStage.finite_compact Set.univ⟩
-  letI : CompactSpace A := isCompact_iff_compactSpace.mp A.closed.isCompact
-  letI : CompactSpace B := isCompact_iff_compactSpace.mp B.closed.isCompact
-  let q := sumMaps (incl (A : Set Y)) (sumMaps (incl (B : Set Y)) e)
-  let f := sumMaps l (sumMaps r m)
-  have onto : Function.Surjective q := by
+/-- Join the homotopies on the two sides, then extend over the edge.
+The resulting map factors through the interval. -/
+private theorem BridgeArc.join (h : BridgeArc C e q) {f : C(Y,Z)}
+    (l : NullOn q 0 f) (r : NullOn q 1 f) : f.Nullhomotopic := by
+  obtain ⟨z,L,l₀,l₁⟩ := l
+  obtain ⟨w,R,r₀,r₁⟩ := r
+  let k : C(I × C,Z) := ⟨fun p => if (q p.2.val : ℝ) ≤ 1/2 then L (p.1,p.2.val)
+    else R (p.1,p.2.val),by
+      refine Continuous.if_le (by fun_prop) (by fun_prop) (by fun_prop) continuous_const ?_
+      intro p hp
+      rcases h.ends _ p.2.property with he|he <;> norm_num [he] at hp⟩
+  have left (t : I) (y : C) (hy : q y.val = 0) : k (t,y) = L (t,y.val) := by
+    norm_num [k,hy]
+  have right (t : I) (y : C) (hy : q y.val = 1) : k (t,y) = R (t,y.val) := by
+    norm_num [k,hy]
+  have start (y : C) : k (0,y) = f y.val := by
+    rcases h.ends _ y.property with hy|hy
+    · exact (left _ _ hy).trans (l₀ _ hy)
+    · exact (right _ _ hy).trans (r₀ _ hy)
+  obtain ⟨H,h₀,res⟩ := CyclicTowers.CWStage.subcomplex_extension C f k start
+  let m := H.comp ((ContinuousMap.const I (1 : I)).prodMk e)
+  have last (y : C) : H (1,y.val) = if q y.val = 0 then z else w := by
+    rw [res]
+    rcases h.ends _ y.property with hy|hy
+    · rw [left _ _ hy,l₁,ite_eq_left hy]
+    · rw [right _ _ hy,r₁,ite_eq_right (by rw [hy]; exact one_ne_zero)]
+  have hom : f.Homotopic (m.comp q) := by
+    refine ⟨⟨H,h₀,?_⟩⟩
     intro y
-    rcases h.cover y with ha|hb|⟨t,rfl⟩
-    · exact ⟨.inl ⟨y,ha⟩,rfl⟩
-    · exact ⟨.inr (.inl ⟨y,hb⟩),rfl⟩
-    · exact ⟨.inr (.inr t),rfl⟩
-  have quotient : IsQuotientMap q := IsQuotientMap.of_surjective_continuous onto q.continuous
-  have apart (a : A) (b : B) : a.val ≠ b.val :=
-    fun he => Set.disjoint_left.mp h.separate a.property (he.symm ▸ b.property)
-  have atLeft (a : A) (t : I) (he : a.val = e t) : l a = m t := by
-    obtain rfl := (h.left t).mp (he ▸ a.property)
-    exact (congrArg l (Subtype.ext he)).trans hl
-  have atRight (b : B) (t : I) (he : b.val = e t) : r b = m t := by
-    obtain rfl := (h.right t).mp (he ▸ b.property)
-    exact (congrArg r (Subtype.ext he)).trans hr
-  have fact : Function.FactorsThrough f q := by
-    rintro (a|b|t) (a'|b'|t') he
-    · exact congrArg l (Subtype.ext he)
-    · exact False.elim (apart a b' he)
-    · exact atLeft a t' he
-    · exact False.elim (apart a' b he.symm)
-    · exact congrArg r (Subtype.ext he)
-    · exact atRight b t' he
-    · exact (atLeft a' t he.symm).symm
-    · exact (atRight b' t he.symm).symm
-    · exact congrArg m (h.injective he)
-  have agrees := DFunLike.congr_fun (quotient.lift_comp f fact)
-  exact ⟨quotient.lift f fact,fun a => agrees (.inl a),
-    fun b => agrees (.inr (.inl b)),fun t => agrees (.inr (.inr t))⟩
-
-/-- Collapsing the bridge and the opposite piece to the attaching point
-gives a retraction onto either piece. -/
-theorem bridge_retractions (h : IsBridge A B) :
-    (∃ r : C(Y,A), r.comp (incl (A : Set Y)) = ContinuousMap.id A) ∧
-    (∃ r : C(Y,B), r.comp (incl (B : Set Y)) = ContinuousMap.id B) := by
-  obtain ⟨e,he⟩ := h
-  let a : A := ⟨e 0,(he.left _).mpr rfl⟩
-  let b : B := ⟨e 1,(he.right _).mpr rfl⟩
-  obtain ⟨r,hr,-,-⟩ := glue_arc A B he (ContinuousMap.id A) (ContinuousMap.const B a)
-    (ContinuousMap.const I a) rfl rfl
-  obtain ⟨s,-,hs,-⟩ := glue_arc A B he (ContinuousMap.const A b) (ContinuousMap.id B)
-    (ContinuousMap.const I b) rfl rfl
-  exact ⟨⟨r,ContinuousMap.ext hr⟩,⟨s,ContinuousMap.ext hs⟩⟩
-
-/-- Glue the homotopies on the disjoint pieces. Extend once over their
-union so that neither prescribed homotopy is altered by the other. -/
-private theorem extend_both (sep : Disjoint (A : Set Y) (B : Set Y))
-    (f : C(Y,Z)) (l : C(I × A,Z)) (r : C(I × B,Z))
-    (hl : ∀ a : A, l (0,a) = f a.val) (hr : ∀ b : B, r (0,b) = f b.val) :
-    ∃ H : C(I × Y,Z), (∀ y, H (0,y) = f y) ∧
-      (∀ t (a : A), H (t,a.val) = l (t,a)) ∧ ∀ t (b : B), H (t,b.val) = r (t,b) := by
-  letI : CompactSpace Y := ⟨CyclicTowers.CWStage.finite_compact Set.univ⟩
-  letI : CompactSpace A := isCompact_iff_compactSpace.mp A.closed.isCompact
-  letI : CompactSpace B := isCompact_iff_compactSpace.mp B.closed.isCompact
-  let U := pieces A B
-  let aU : C(A,U) := ⟨fun a => ⟨a.val,Or.inl a.property⟩,continuous_subtype_val.subtype_mk _⟩
-  let bU : C(B,U) := ⟨fun b => ⟨b.val,Or.inr b.property⟩,continuous_subtype_val.subtype_mk _⟩
-  let q := sumMaps ((ContinuousMap.id I).prodMap aU) ((ContinuousMap.id I).prodMap bU)
-  have onto : Function.Surjective q := by
-    rintro ⟨t,y,hy⟩
-    change y ∈ (A : Set Y) ∪ (B : Set Y) at hy
-    rcases hy with ha|hb
-    · exact ⟨.inl (t,⟨y,ha⟩),rfl⟩
-    · exact ⟨.inr (t,⟨y,hb⟩),rfl⟩
-  have quotient : IsQuotientMap q := IsQuotientMap.of_surjective_continuous onto q.continuous
-  have inj : Function.Injective q := by
-    rintro (a|b) (a'|b') he
-    · exact congrArg Sum.inl (Prod.ext (congrArg (fun z : I × U => z.1) he)
-        (Subtype.ext (congrArg (fun z : I × U => z.2.val) he)))
-    · have eq : a.2.val = b'.2.val := congrArg (fun z : I × U => z.2.val) he
-      exact False.elim (Set.disjoint_left.mp sep a.2.property (eq.symm ▸ b'.2.property))
-    · have eq : b.2.val = a'.2.val := congrArg (fun z : I × U => z.2.val) he
-      exact False.elim (Set.disjoint_left.mp sep a'.2.property (eq ▸ b.2.property))
-    · exact congrArg Sum.inr (Prod.ext (congrArg (fun z : I × U => z.1) he)
-        (Subtype.ext (congrArg (fun z : I × U => z.2.val) he)))
-  have fact : Function.FactorsThrough (sumMaps l r) q := fun _ _ he =>
-    congrArg (sumMaps l r) (inj he)
-  let k := quotient.lift (sumMaps l r) fact
-  have agrees := DFunLike.congr_fun (quotient.lift_comp (sumMaps l r) fact)
-  have k0 : ∀ u : U, k (0,u) = f u.val := by
-    rintro ⟨y,hy⟩
-    change y ∈ (A : Set Y) ∪ (B : Set Y) at hy
-    rcases hy with ha|hb
-    · exact (agrees (.inl (0,⟨y,ha⟩))).trans (hl ⟨y,ha⟩)
-    · exact (agrees (.inr (0,⟨y,hb⟩))).trans (hr ⟨y,hb⟩)
-  obtain ⟨H,z,res⟩ := CyclicTowers.CWStage.subcomplex_extension U f k k0
-  exact ⟨H,z,fun t a => (res t (aU a)).trans (agrees (.inl (t,a))),
-    fun t b => (res t (bU b)).trans (agrees (.inr (t,b)))⟩
-
-/-- Two null restrictions imply that the map itself is null. The final
-map is constant on each of the two pieces, possibly at different values. -/
-theorem bridge_null (h : IsBridge A B) {f : C(Y,Z)}
-    (ha : (f.comp (incl (A : Set Y))).Nullhomotopic)
-    (hb : (f.comp (incl (B : Set Y))).Nullhomotopic) : f.Nullhomotopic := by
-  obtain ⟨e,he⟩ := h
-  obtain ⟨z,⟨L⟩⟩ := ha
-  obtain ⟨w,⟨R⟩⟩ := hb
-  obtain ⟨H,h0,hl,hr⟩ := extend_both A B he.separate f L.toContinuousMap R.toContinuousMap
-    L.apply_zero R.apply_zero
-  obtain ⟨q,qa,qb,qe⟩ := glue_arc A B he (ContinuousMap.const A (0 : I))
-    (ContinuousMap.const B (1 : I)) (ContinuousMap.id I) rfl rfl
-  have left (a : A) : H (1,a.val) = z := (hl 1 a).trans (L.apply_one a)
-  have right (b : B) : H (1,b.val) = w := (hr 1 b).trans (R.apply_one b)
-  let m : C(I,Z) := H.comp ((ContinuousMap.const I (1 : I)).prodMk e)
-  have factors (y : Y) : H (1,y) = (m.comp q) y := by
     change H (1,y) = H (1,e (q y))
-    rcases he.cover y with hy|hy|⟨t,rfl⟩
-    · have eq : q y = 0 := qa ⟨y,hy⟩
-      rw [eq]
-      exact (left ⟨y,hy⟩).trans (left ⟨e 0,(he.left _).mpr rfl⟩).symm
-    · have eq : q y = 1 := qb ⟨y,hy⟩
-      rw [eq]
-      exact (right ⟨y,hy⟩).trans (right ⟨e 1,(he.right _).mpr rfl⟩).symm
-    · rw [qe]
-      rfl
-  have hom : f.Homotopic (m.comp q) := ⟨⟨H,h0,factors⟩⟩
-  let k : C(I × Y,I) := ⟨fun p => min (σ p.1) (q p.2),
-    (unitInterval.continuous_symm.comp continuous_fst).min (q.continuous.comp continuous_snd)⟩
-  have ctr : q.Nullhomotopic := by
-    refine ⟨0,⟨⟨k,?_,?_⟩⟩⟩
-    · intro y
-      change min (σ 0) (q y) = q y
-      rw [unitInterval.symm_zero]
-      exact min_eq_right (q y).2.2
-    · intro y
-      change min (σ 1) (q y) = 0
-      rw [unitInterval.symm_one]
-      exact min_eq_left (q y).2.1
-  obtain ⟨p,hp⟩ := ctr.comp_right m
+    rcases h.cover y with hy|⟨t,rfl⟩
+    · have ha := (h.attach _).mpr (h.ends _ hy)
+      exact (last ⟨y,hy⟩).trans (by simpa only [h.path] using (last ⟨_,ha⟩).symm)
+    · rw [h.path]
+  have ctr : ContractibleSpace I :=
+    (convex_Icc (0 : ℝ) 1).contractibleSpace ⟨0,left_mem_Icc.mpr zero_le_one⟩
+  obtain ⟨p,hp⟩ := (((contractible_iff_id_nullhomotopic _).mp ctr).comp_left q).comp_right m
   exact ⟨p,hom.trans hp⟩
 
-theorem bridge_essential (h : IsBridge A B) {f : C(Y,Z)} (hf : ¬ f.Nullhomotopic) :
-    ¬ (f.comp (incl (A : Set Y))).Nullhomotopic ∨
-    ¬ (f.comp (incl (B : Set Y))).Nullhomotopic := by
-  by_contra! both
-  exact hf (bridge_null A B h both.1 both.2)
+/-- A map into a contractible set except along finitely many open bridges
+is nullhomotopic. -/
+theorem null_off_bridges {κ : Type*} (U : κ → Set Y) (s : Finset κ)
+    {D : Set Z} (ctr : ContractibleSpace D) (f : C(Y,Z))
+    (outside : ∀ y, f y ∉ D → ∃ i ∈ s, y ∈ U i)
+    (cuts : ∀ i ∈ s, ∃ (C : CWComplex.Subcomplex (univ : Set Y)) (e : C(I,Y)) (q : C(Y,I)),
+      BridgeArc C e q ∧ f (e 0) ∈ D ∧ f (e 1) ∈ D ∧ ∀ y ∈ U i, y ∉ (C : Set Y)) :
+    f.Nullhomotopic := by
+  classical
+  induction s using Finset.induction_on generalizing f with
+  | empty =>
+    have into (y : Y) : f y ∈ D := by
+      by_contra hn
+      simpa using outside y hn
+    let g : C(Y,D) := ⟨fun y => ⟨f y,into y⟩,f.continuous.subtype_mk into⟩
+    exact (((contractible_iff_id_nullhomotopic _).mp ctr).comp_left g).comp_right (incl D)
+  | @insert i s _ ih =>
+    obtain ⟨C,e,q,h,h₀,h₁,out⟩ := cuts i (Finset.mem_insert_self _ _)
+    have side (a b : I) (ne : a ≠ b) (ha : f (e a) ∈ D)
+        (ends : ∀ y ∈ (C : Set Y), q y = a ∨ q y = b) : NullOn q a f := by
+      let g : C(Y,Z) := ⟨_,h.cut f a b ne ends⟩
+      have keep (y : Y) (hy : f y ∈ D) : g y ∈ D := by
+        change (if q y = a then f y else f (e a)) ∈ D
+        split <;> assumption
+      have small : g.Nullhomotopic := by
+        apply ih g
+        · intro y hy
+          obtain ⟨j,hj,mem⟩ := outside y (mt (keep y) hy)
+          rcases Finset.mem_insert.mp hj with rfl|hs
+          · obtain ⟨t,rfl⟩ := (h.cover y).resolve_left (out y mem)
+            exfalso
+            apply hy
+            change (if q (e t) = a then f (e t) else f (e a)) ∈ D
+            rw [h.path]
+            split
+            · rename_i ht
+              exact ht.symm ▸ ha
+            · exact ha
+          · exact ⟨j,hs,mem⟩
+        · intro j hj
+          obtain ⟨B,d,p,hd,hl,hr,ho⟩ := cuts j (Finset.mem_insert_of_mem hj)
+          exact ⟨B,d,p,hd,keep _ hl,keep _ hr,ho⟩
+      obtain ⟨z,⟨H⟩⟩ := small
+      exact ⟨z,H.toContinuousMap,fun y hy => (H.apply_zero y).trans (ite_eq_left hy),H.apply_one⟩
+    exact h.join (side 0 1 zero_ne_one h₀ h.ends)
+      (side 1 0 one_ne_zero h₁ (fun y hy => (h.ends y hy).symm))
 
 end WhiteheadDirect

@@ -52,15 +52,14 @@ theorem alignment (eq : F.card = L.card)
     (nodup : ∀ j, (w j).Nodup) (mem : ∀ j p, p ∈ w j ↔ N.X.owner p = j)
     (order : ∀ j p (u v : List (Fin N.positions)),
       w j = u ++ p :: v → N.W.next p = (v ++ u).getLast?.getD p)
-    (vertex : Fin N.vertices → S.src.carrier)
     (starts : ∀ a : N.model.End,
-      S.sourceHomeo (P.sourceProj F L h (P.src.vertex (m.X.vertex (N.oldEnd a)))) =
-        vertex (N.X.vertex a)) :
+      S.sourceHomeo (P.sourceProj F L h (m.vertexPoint (m.X.vertex (N.oldEnd a)))) =
+        N.model.vertexPoint (N.X.vertex a)) :
     Nonempty N.Alignment := by
   obtain ⟨T⟩ := S.rose N.face N.letter
   let t := intervalTarget N.model w nodup mem T.disks T.pt T.b T.loop T.bottom T.sides
     (R.interval T) ((P.tgt.presented.ambient_deleted F L h eq).renumber
       N.face N.letter R.compatible)
-  exact ⟨⟨t,vertex,starts,R.labels,R.lifted,R.words,order,T.charts,T.edges⟩⟩
+  exact ⟨⟨t,starts,R.labels,R.lifted,R.words,order,T.charts,T.edges⟩⟩
 
 end WhiteheadDirect.Model.Polygon.Shortened.Numbering.Reading

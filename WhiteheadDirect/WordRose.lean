@@ -30,28 +30,6 @@ def stage : Stage.{u} where
 
 theorem finite : CWComplex.Finite A.stage.carrier := A.marking.finiteCW
 
-theorem tv : Nat.card (RelCWComplex.cell A.stage.carrier 0) = 1 := by
-  letI : Unique (Cell.{u} J L 0) :=
-    { default := .point
-      uniq := by intro c; cases c; rfl }
-  exact Nat.card_unique (α := Cell.{u} J L 0)
-
-theorem te : Nat.card (RelCWComplex.cell A.stage.carrier 1) = Nat.card L := by
-  have he : Function.Bijective (Cell.edge : L → Cell.{u} J L 1) := by
-    refine ⟨fun _ _ h => Cell.edge.inj h,?_⟩
-    intro c
-    cases c
-    exact ⟨_,rfl⟩
-  exact Nat.card_congr (Equiv.ofBijective _ he).symm
-
-theorem tj : Nat.card (RelCWComplex.cell A.stage.carrier 2) = Nat.card J := by
-  have he : Function.Bijective (Cell.face : J → Cell.{u} J L 2) := by
-    refine ⟨fun _ _ h => Cell.face.inj h,?_⟩
-    intro c
-    cases c
-    exact ⟨_,rfl⟩
-  exact Nat.card_congr (Equiv.ofBijective _ he).symm
-
 end WordRose.Presentation
 
 open Reattachment WordRose in
@@ -65,7 +43,7 @@ theorem wordRose {J L : Type} [Finite J] [Finite L] (w : J → List (L × Bool))
   let A := realizeWords b w ne hp R e
   let h : R.space ≃ₜ A.stage.carrier := e.trans (Homeomorph.Set.univ _).symm
   let C := realizeWords b w ne hp R h
-  exact ⟨⟨A.stage,A.finite,A.tv,A.te,A.tj,C.disks,C.marking.pt,C.marking.b,
+  exact ⟨⟨A.stage,A.finite,C.disks,C.marking.pt,C.marking.b,
     C.marking.loop,C.marking.bottom,C.marking.sides,C.interval⟩⟩
 
 end WhiteheadDirect

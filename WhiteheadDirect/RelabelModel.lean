@@ -40,12 +40,7 @@ def model : Model.{u} where
   disks := (N.table P).disks
   pos := m.pos
   incident _ := (graph P).onto m.sf m.sc edge
-  vc := m.vc
-  ec := m.ec
-  fc := m.fc
-  tv := B.tv
-  te := B.te.trans (Nat.card_fin _)
-  tj := B.tj.trans (Nat.card_fin _)
+  vert := m.vert
 
 def label (i : Fin N.d) : C(I,B.stage.carrier) :=
   if (N.dir i).2 then (incl B.disks.lower).comp (B.b.edge (N.dir i).1).toContinuousMap
@@ -75,7 +70,6 @@ theorem marked (amb : Ambient.{u} (fun j => readWord (N.table P).diagram
     simp only [table,Equiv.apply_symm_apply]
   let S : SourceData (N.model P B h edge) := {
     edge := P.src.edge
-    vertex := (graph P).point
     label := N.label P B
     starts := (graph P).starts
     reads := reads

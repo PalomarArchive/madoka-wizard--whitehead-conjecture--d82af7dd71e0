@@ -1,5 +1,5 @@
 import WhiteheadDirect.Polygon
-import WhiteheadDirect.FoldFibres
+import WhiteheadDirect.OrientedEdge
 
 /-!
 # Pulling a supported target subcomplex back along a polygonal map

@@ -77,10 +77,10 @@ private def pivotReindex (n : Model.{u}) (r : Fin m.letters ≃ Fin n.letters)
 namespace Polygon
 
 variable {m : Model.{u}} (P : Polygon m) (i : Fin m.dirs) (H : Finset (Fin m.dirs))
-    (ess : m.Essential) (hi : i ∈ H) (ho : m.X.opp i ∉ H) (matchEdges : Matching m.X i H)
+    (ess : m.Essential) (hi : i ∈ H) (ho : m.X.opp i ∉ H)
 
-def pivotCounts (C : (P.finalPlan i H ess hi ho matchEdges).Index)
-    (S : (P.finalPlan i H ess hi ho matchEdges).Space.{u})
+def pivotCounts (C : (P.finalPlan i H ess hi ho).Index)
+    (S : (P.finalPlan i H ess hi ho).Space.{u})
     (sc : ConnectedSpace S.A.stage.carrier) (e : m.pivotE i) :
     PivotCounts m (C.model S sc e) i H := by
   refine m.pivotReindex i H (C.model S sc e) C.letter.symm C.pos ?_ ?_

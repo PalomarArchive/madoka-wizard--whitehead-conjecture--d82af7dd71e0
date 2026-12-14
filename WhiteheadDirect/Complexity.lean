@@ -1,7 +1,7 @@
 import CyclicTowers.Cut
 
 /-!
-# The direct argument, §§1, 2 and 4. Minimization and the three moves
+# Minimal counterexamples and the three changes of target
 
 At each level, minimize total word length, then maximize the number of
 distinct letters. Compare higher levels first. There is no bound on the
@@ -81,60 +81,18 @@ theorem exists_minimal (M : ℕ) (S : Set Profile) (hS : S.Nonempty)
       intro e he
       exact equal e (mem_Icc.mpr ⟨(mem_Icc.mp he).1,Nat.le_succ_of_le (mem_Icc.mp he).2⟩)
 
-/-- The comparison is well-founded on profiles having at most as many
-distinct letters as positions. -/
-theorem better_wellFounded (M : ℕ) :
-    WellFounded (fun p q : {p : Profile // Valid p} => Better M p.1 q.1) := by
-  let R := fun p q : {p : Profile // Valid p} => Better M p.1 q.1
-  refine WellFounded.intro (fun p => ?_)
-  by_contra hp
-  let S := Subtype.val '' {q | ¬ Acc R q}
-  obtain ⟨_,⟨q,hq,rfl⟩,minim⟩ := exists_minimal M S ⟨p.1,p,hp,rfl⟩
-    (by rintro _ ⟨x,_,rfl⟩; exact x.2)
-  apply hq
-  refine Acc.intro q (fun r hr => ?_)
-  by_contra bad
-  exact minim r.1 ⟨r,bad,rfl⟩ hr
-
-/-- Once all the levels agree, minimize the number of source edges. -/
-theorem exists_best {α : Type*} (M : ℕ) (S : Set α) (hS : S.Nonempty)
-    (p : α → Profile) (edges : α → ℕ) (valid : ∀ x ∈ S, Valid (p x)) :
-    ∃ x ∈ S, Minimal M (p '' S) (p x) ∧
-      ∀ y ∈ S, (∀ d ∈ Icc 1 M, p y d = p x d) → edges x ≤ edges y := by
-  obtain ⟨_,⟨a,ha,rfl⟩,ma⟩ := exists_minimal M (p '' S) (Set.image_nonempty.mpr hS)
-    (by rintro _ ⟨x,hx,rfl⟩; exact valid x hx)
-  let T := {x ∈ S | ∀ d ∈ Icc 1 M, p x d = p a d}
-  obtain ⟨x,hx,mx⟩ := minimizeNat T ⟨a,ha,fun _ _ => rfl⟩ edges
-  refine ⟨x,hx.1,?_,fun y hy he => mx y ⟨hy,fun d hd => (he d hd).trans (hx.2 d hd)⟩⟩
-  rintro r hr ⟨d,hd,eq,lt⟩
-  apply ma r hr
-  refine ⟨d,hd,fun t ht h => (eq t ht h).trans (hx.2 t ht),?_⟩
-  rwa [← hx.2 d hd]
-
-/-- The order on competing diagrams in §1. The height is the maximum
-face multiplicity, taken before considering any level. -/
-structure Optimal {α : Type*} (S : Set α) (p : α → Profile) (height edges : α → ℕ)
-    (x : α) : Prop where
-  least : ∀ y ∈ S, height x ≤ height y
-  minimal : Minimal (height x) (p '' {y ∈ S | height y ≤ height x}) (p x)
-  fewest : ∀ y ∈ S, height y ≤ height x →
-    (∀ d ∈ Icc 1 (height x), p y d = p x d) → edges x ≤ edges y
-
-/-- Neither the maximum multiplicity nor the number of source edges need
-be bounded in the original set of competitors. -/
+/-- Minimize the largest multiplicity first, then compare the levels from
+the highest down. No tie-break on the source is needed. -/
 theorem exists_optimal {α : Type*} (S : Set α) (hS : S.Nonempty)
-    (p : α → Profile) (height edges : α → ℕ) (valid : ∀ x ∈ S, Valid (p x)) :
-    ∃ x ∈ S, Optimal S p height edges x := by
+    (p : α → Profile) (height : α → ℕ) (valid : ∀ x ∈ S, Valid (p x)) :
+    ∃ x ∈ S, Minimal (height x) (p '' {y ∈ S | height y ≤ height x}) (p x) := by
   obtain ⟨a,ha,ma⟩ := minimizeNat S hS height
   let T := {y ∈ S | height y ≤ height a}
-  obtain ⟨x,hx,mx,fx⟩ := exists_best (height a) T ⟨a,ha,le_rfl⟩ p edges
-    (fun y hy => valid y hy.1)
-  have he := le_antisymm hx.2 (ma x hx.1)
-  refine ⟨x,hx.1,fun y hy => he.le.trans (ma y hy),?_,?_⟩
-  · rw [he]
-    exact mx
-  · rw [he]
-    exact fun y hy le => fx y ⟨hy,le⟩
+  obtain ⟨_,⟨x,hx,rfl⟩,minimal⟩ := exists_minimal (height a) (p '' T)
+    ⟨p a,a,⟨ha,le_rfl⟩,rfl⟩ (by rintro _ ⟨y,hy,rfl⟩; exact valid y hy.1)
+  refine ⟨x,hx.1,?_⟩
+  rw [le_antisymm hx.2 (ma x hx.1)]
+  exact minimal
 
 /-- At the highest changed level, a weak improvement is strict. No
 condition on lower levels is needed. -/

@@ -1,5 +1,8 @@
 import WhiteheadDirect.WordRoseData
-import WhiteheadDirect.CancelModel
+import WhiteheadDirect.PolygonGraph
+import WhiteheadDirect.OccurrenceList
+import WhiteheadDirect.ReattachMap
+import WhiteheadDirect.ReattachTarget
 import WhiteheadDirect.IntervalTarget
 
 /-!
@@ -37,9 +40,8 @@ variable (N : Relabel m) (P : Polygon m)
 def pair (p : Fin m.positions) := (N.occ p,(m.X.direction (m.W.start p)).2)
 def word (j : Fin m.faces) := (P.tgt.positions j).map N.pair
 
-def graph (P : Polygon m) : GraphIndex m.src (Fin m.vertices) (Fin m.edges) := by
-  letI : Finite (RelCWComplex.cell m.src.carrier 0) := m.sf.finite_cell 0
-  exact ⟨(finCongr m.vc.symm).trans (Finite.equivFin _).symm,P.src.edge⟩
+def graph (P : Polygon m) : GraphIndex m.src (Fin m.vertices) (Fin m.edges) :=
+  ⟨m.vert,P.src.edge⟩
 
 def table : WordMap m.src (Fin m.vertices) (Fin m.edges) (Fin N.d) (Fin N.l)
     (Fin m.faces) (Fin m.positions) where
@@ -84,7 +86,8 @@ theorem interval (j : Fin m.faces) (p : Fin m.positions) (u v : List (Fin m.posi
 theorem portion (j : Fin m.faces) (s : I) :
     ∃ p u v, ∃ t : I, P.tgt.positions j = u ++ p :: v ∧
       (s : ℝ) * ((P.tgt.positions j).length : ℝ) = (v.length : ℝ) + (t : ℝ) :=
-  Sweep.portion (P := P) (j := j) s
+  divide _ (P.nonempty_word j) _ (mul_nonneg s.2.1 (Nat.cast_nonneg _))
+    (mul_le_of_le_one_left (Nat.cast_nonneg _) s.2.2)
 
 end Relabel
 end WhiteheadDirect.Model.Polygon

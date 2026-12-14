@@ -1,7 +1,7 @@
 import WhiteheadDirect.PivotExpandData
 import WhiteheadDirect.Plan
 import WhiteheadDirect.PureNames
-import WhiteheadDirect.Potentials
+import WhiteheadDirect.Model
 
 /-!
 # Polygon data before collapsing the pivot edges

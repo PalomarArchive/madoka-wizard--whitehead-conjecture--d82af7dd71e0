@@ -1,31 +1,22 @@
 import WhiteheadDirect.ReplaceCW
+import WhiteheadDirect.Howie
 
 /-!
-# Polygonal normalization and all six moves for arbitrary CW pairs
+# From a simplicial replacement to arbitrary CW pairs
 
-Compactness of the source suffices even for an infinite target.
-The coefficient theorem enters only in the minimality argument.
+The target is dominated by a subcomplex of a contractible simplicial
+complex. Only a finite part of that complex meets the image.
 -/
 open Topology CyclicTowers.Topology
 namespace WhiteheadDirect
 universe u
 
-theorem initial_normalization {A B : Stage.{u}} (hb : IsSubcomplexOfContractible B)
-    (fa : CWComplex.Finite A.carrier) (ca : ConnectedSpace A.carrier)
-    (f : C(A.carrier,B.carrier)) :
-    ∃ m : Model.{u}, m.Marked ∧ m.NormalForm A B f :=
-  (simplicialTargetOfSubcomplexOfContractible B hb).normalize (A := A) fa ca f
-
-theorem polygonalConstruction : PolygonalConstruction.{u} :=
-  simplicialReplacement.construction
-
-theorem polygonalRules : PolygonalRules Model.Marked.{u} :=
-  polygonalConstruction.rules
-
 theorem direct_of_coefficients_only (coef : Coefficients) : DirectTheorem.{u} := by
   intro B hB A hf hc a hz f
-  exact null_of_normalization (A := A) (B := B) coef
-    (fun g _ => initial_normalization (A := A) (B := B) hB hf hc g) a hz f
+  obtain ⟨_,_,_,_,_,_,hcM,⟨e⟩,u,v,h⟩ := simplicialTargetOfSubcomplexOfContractible B hB
+  have hn := e.null (A := A) coef hf hc a hz (u.comp f)
+  obtain ⟨z,hz'⟩ := hn.comp_right v
+  exact ⟨z,(h.symm.comp (.refl f)).trans hz'⟩
 
 theorem direct_of_howie (howie : Howie) : DirectTheorem.{u} :=
   direct_of_coefficients_only howie.coefficients

@@ -247,30 +247,4 @@ theorem Marking.contractible (m : Marking a r)
     (bij : Function.Bijective (boundary ℤ r)) : ContractibleSpace X :=
   m.contractible_of_edges (fun _ => h1.elim _ _) bij
 
-universe u
-
-/-- A change of attaching parametrization may replace the original
-complex by a homotopy equivalent presentation space. -/
-def Realized (A : Stage.{u}) (r : J → FreeGroup L) : Prop :=
-  ∃ (Z : Type u) (_ : TopologicalSpace Z) (a : Attachment Z J 2),
-    Nonempty (Marking a r) ∧ Nonempty (ContinuousMap.HomotopyEquiv A.carrier Z)
-
-theorem Realized.contractible {A : Stage.{u}} (H : Realized A r)
-    (hc : ConnectedSpace A.carrier) (x : A.carrier)
-    (h1 : Subsingleton (FundamentalGroup A.carrier x))
-    (bij : Function.Bijective (boundary ℤ r)) : ContractibleSpace A.carrier := by
-  obtain ⟨Z, _, a, ⟨m⟩, ⟨e⟩⟩ := H
-  letI := A.localPathConnected
-  letI : PathConnectedSpace A.carrier := .of_locallyPathConnectedSpace
-  letI : SimplyConnectedSpace A.carrier := by
-    apply simply_connected_iff_loops_nullhomotopic.mpr
-    refine ⟨inferInstance, fun y γ => ?_⟩
-    have hs : Subsingleton (FundamentalGroup A.carrier y) :=
-      (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected x y).surjective.subsingleton
-    exact Path.Homotopic.Quotient.eq.mp
-      (congrArg FundamentalGroup.toPath (hs.elim (cls γ) (cls (Path.refl y))))
-  letI : SimplyConnectedSpace Z := e.symm.simplyConnectedSpace
-  letI : ContractibleSpace Z := m.contractible inferInstance bij
-  exact e.contractibleSpace
-
 end WhiteheadDirect.Rose

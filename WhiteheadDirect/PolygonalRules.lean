@@ -1,91 +1,78 @@
-import WhiteheadDirect.Constructions
-import WhiteheadDirect.FoldPolygon
-import WhiteheadDirect.BridgeProfile
 import WhiteheadDirect.ShortNumber
-import WhiteheadDirect.SidePolygon
 import WhiteheadDirect.ProperSupport
-import WhiteheadDirect.PointModel
-import WhiteheadDirect.Cancel
 import WhiteheadDirect.PivotMove
 
 /-!
-# Polygonal rules for the fixed geometric marking
+# Three consequences of minimality
 
-The three elementary moves (fold, cancellation and restriction to a
-side of a bridge) are constructed from the actual charts. Splitting
-either relabels the map or adds one parallel bigon per mixed edge.
-The Whitehead move uses a common expansion and two forest collapses.
-Balanced deletion uses rational spanning and the quotient map of
-ambient groups. All geometric rules are independent of the coefficient theorem.
+Collapsing a balanced subcomplex, moving a vertex of the Whitehead graph
+and splitting a letter all give competitors for the same profile.
+In particular a loop is ruled out by the singleton partition.
 -/
-open Topology CyclicTowers.Topology CyclicTowers.Counting
-namespace WhiteheadDirect
+open Finset Topology CyclicTowers.Topology CyclicTowers.Counting
+namespace WhiteheadDirect.Model
 universe u
 
-namespace Model.Polygon
-variable {m : Model.{u}}
+def counterexamples : Set Model.{u} :=
+  {m | m.Marked ∧ m.NoZ ∧ m.Essential}
 
-theorem bridge (P : Polygon m) (ess : m.Essential) (e : Fin m.edges) :
-    P.src.AfterCut Marked e :=
-  P.afterCut_of_restriction e (fun A ca _ => P.restrict ess A ca)
+def competition (m : Model.{u}) : Set Profile :=
+  complexity '' {n ∈ counterexamples.{u} | n.height ≤ m.height}
 
-theorem balanced (P : Polygon m) (ess : m.Essential)
-    (used : ∀ e, m.disks.Uses e) (F : Finset (Fin m.faces)) (L : Finset (Fin m.letters))
-    (_ne : F.Nonempty) (hs : Supported m.X F L) (eq : F.card = L.card)
-    (short : ∀ j, j ∉ F → Deletion.shorten m.X L (P.tgt.presented.words j) ≠ []) :
-    P.tgt.AfterCollapse Marked F L hs := by
-  intro hc
+namespace Polygon
+
+variable {m : Model.{u}} (P : Polygon m)
+
+variable (z : m.NoZ) (ess : m.Essential)
+  (small : Minimal m.height m.competition m.complexity)
+
+include P z ess small
+
+/-- A nonempty family of faces cannot be supported on equally many letters. -/
+theorem noBalanced (coef : Coefficients) : m.X.NoBalanced := by
+  apply no_balanced m.X m.W m.pos m.bound small
+  intro F L ne hs eq
+  obtain ⟨r,compat,triv,bij⟩ := P.tgt.presented.balanced coef F L ne hs eq
+  have hc := P.tgt.marking.selected_contractible F L (P.tgt.support F L hs) r compat triv bij
+  have short := P.tgt.presented.shortened_nonempty coef F L ne hs eq
+  have proper := P.properSupport F L hs ess z hc
   obtain ⟨S⟩ := P.shorten F L hs short
-  have proper := P.properSupport F L hs ess used hc
   obtain ⟨N,⟨A⟩⟩ := S.number eq short proper
-  exact ⟨N.model,⟨A.polygon⟩,N.reindex.height,N.reindex.complexity,N.component⟩
+  obtain ⟨p,q,sur,paths,sq,comm⟩ := N.component.square
+  let := Rose.Charts.cw P.tgt.marking
+  let := P.tgt.marking.finiteCW
+  let D := P.tgt.marking.subcomplex F L (P.tgt.support F L hs)
+  have he : N.model.Essential := essential_of_collapse D p q sq comm hc ess
+  exact ⟨N.model,⟨⟨⟨A.polygon⟩,noZ_quotient p sur paths z,he⟩,N.reindex.height⟩,
+    N.reindex.complexity⟩
 
-theorem elementary (P : Polygon m) (ess : m.Essential) :
-    ElementaryData Marked P.src where
-  fold a b v lab ne := by
-    obtain ⟨n,mk,ht,eq,lt,w⟩ := P.fold ess a b v lab ne
-    exact ⟨n,mk,ht.le,eq,lt,w⟩
-  cancel _ p inv lift := by
-    obtain ⟨n,mk,⟨idx⟩,w⟩ := P.cancel p inv lift
-    exact ⟨n,mk,idx.height_le,idx.profile_eq,w⟩
-  bridge _ _ e _ := P.bridge ess e
+/-- A vertex move cannot reduce the number of occurrences at the first
+multiplicity level where it makes a change. -/
+theorem noCut : m.X.NoReducingPartition m.height := by
+  apply no_partition m.X small
+  intro i H hi ho
+  obtain ⟨n,mk,⟨idx⟩,pass⟩ := P.pivot ess i H hi ho
+  exact ⟨n,⟨⟨mk,pass z⟩,idx.height_le⟩,idx.profile_eq⟩
 
-theorem graphs (P : Polygon m) (ess : m.Essential)
-    (used : ∀ e, m.disks.Uses e) : GraphData Marked P.tgt where
-  collapse := P.balanced ess used
-  pivot i H hi ho matchEdges := by
-    obtain ⟨n,mk,⟨idx⟩,w⟩ := P.pivot ess i H hi ho matchEdges
-    exact ⟨n,mk,idx.height_le,idx.profile_eq,w⟩
-  split i H sub early late := by
-    obtain ⟨n,mk,⟨idx⟩,w⟩ := P.split i H sub early late
-    exact ⟨n,mk,idx.height,idx.complexity,w⟩
+/-- The extra bigons of a split are counted by the mixed darts. -/
+theorem noSplit : m.X.NoImprovingSplit m.height := by
+  apply no_split m.X small
+  intro i H sub early late le
+  obtain ⟨n,mk,⟨idx⟩,sq⟩ := P.split i H sub early late
+  have he := idx.height
+  have prof := idx.complexity
+  rw [mixed_card m.X m.disks.consistent i H,max_eq_left le] at he
+  rw [mixed_card m.X m.disks.consistent i H] at prof
+  exact ⟨n,⟨⟨mk,sq.pass z ess⟩,he⟩,prof⟩
 
-end Model.Polygon
+omit P z ess small in
+theorem turns_of_noCut (cut : m.X.NoReducingPartition m.height) : m.X.Turns := by
+  apply m.disks.turns m.back
+  intro i p hp eq
+  exact cut i {i} (mem_singleton_self _) (by simpa using opposite_ne m.X i)
+    1 (mem_Icc.mpr ⟨le_rfl, (m.pos (m.X.owner p)).trans_le (m.bound _)⟩)
+    (fun x hx ne => (ne (mem_singleton.mp hx)).elim)
+    ⟨i,mem_singleton_self _,p,mem_filter.mpr ⟨hp,m.pos _⟩,eq⟩
 
-/-- The initial step is supplied by the relative CW replacement in ReplaceCW. -/
-structure PolygonalConstruction : Prop where
-  normalize : ∀ B : Stage.{u}, IsSubcomplexOfContractible B → CWComplex.Finite B.carrier →
-    ∀ A : Stage.{u}, CWComplex.Finite A.carrier → ConnectedSpace A.carrier →
-    ∀ f : C(A.carrier,B.carrier), ¬ f.Nullhomotopic →
-      ∃ m : Model.{u}, m.Marked ∧ m.NormalForm A B f
-
-theorem PolygonalConstruction.geometric (d : PolygonalConstruction.{u}) :
-    GeometricData Model.Marked.{u} where
-  normalize B hb fb A fa ca f := by
-    by_cases h : f.Nullhomotopic
-    · exact EmptyDiagram.normalize ca h
-    · exact d.normalize B hb fb A fa ca f h
-  sourceCells m h _ e := by
-    obtain ⟨P⟩ := h
-    exact ⟨P.src,P.elementary e⟩
-  targetCells m h _ e _ _ used := by
-    obtain ⟨P⟩ := h
-    exact ⟨P.tgt,P.graphs e used⟩
-
-theorem PolygonalConstruction.rules (d : PolygonalConstruction.{u}) :
-    PolygonalRules Model.Marked.{u} := d.geometric.rules
-
-theorem PolygonalConstruction.direct (d : PolygonalConstruction.{u}) (coef : Coefficients) :
-    DirectTheorem.{u} := d.geometric.direct coef
-
-end WhiteheadDirect
+end Polygon
+end WhiteheadDirect.Model

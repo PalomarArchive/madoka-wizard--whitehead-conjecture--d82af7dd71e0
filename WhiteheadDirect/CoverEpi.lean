@@ -1,4 +1,4 @@
-import WhiteheadDirect.Normalization
+import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.Subpath
 
 /-!
@@ -11,10 +11,9 @@ homotopy because the preimages are path connected and the target sets
 are simply connected.
 -/
 
-open Set Topology CyclicTowers.Topology
+open Set Topology
 open scoped unitInterval
 namespace WhiteheadDirect
-universe u
 
 variable {X Y J : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
@@ -149,10 +148,5 @@ theorem onto (x : X) : Function.Surjective (FundamentalGroup.map f x) := by
     congrArg FundamentalGroup.fromPath (Path.Homotopic.Quotient.eq.mpr hr)⟩
 
 end CoverEpi
-
-theorem CoverEpi.projection {J : Type*} {A B : Stage.{u}} {f : C(A.carrier,B.carrier)}
-    {V : J → Set B.carrier} (h : CoverEpi f V) :
-    SourceProjection (A := A) (B := B) f :=
-  .epi f h.onto
 
 end WhiteheadDirect

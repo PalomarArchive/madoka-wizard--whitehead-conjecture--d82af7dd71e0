@@ -58,34 +58,5 @@ theorem closed (F : Finset (Fin m.faces)) (L : Finset (Fin m.letters))
   letI := Rose.Charts.cw T.marking
   (T.marking.subcomplex F L (T.support F L h)).closed
 
-/-- Only the cell structure, markings and counts on the canonical output
-remain to be supplied. The CW structure on the domain of the target
-projection can be chosen to be the one built from the given charts. -/
-def AfterCollapse (mark : Model.{u} → Prop)
-    (F : Finset (Fin m.faces)) (L : Finset (Fin m.letters)) (h : Supported m.X F L) : Prop :=
-  ContractibleSpace (T.marking.selected F L) →
-    ∃ n : Model.{u}, mark n ∧ n.height ≤ m.height ∧
-      n.complexity = deleteProfile m.X F L ∧ ComponentModel m n (T.closed F L h)
-
-theorem collapse {mark : Model.{u} → Prop}
-    {F : Finset (Fin m.faces)} {L : Finset (Fin m.letters)} {h : Supported m.X F L}
-    (create : T.AfterCollapse mark F L h)
-    (s : F → FreeGroup L) (compat : Compatible m.X T.presented.words F L s) :
-    Collapse mark m s (deleteProfile m.X F L) := by
-  let c := Rose.Charts.cw T.marking
-  letI : CWComplex (Set.univ : Set m.tgt.carrier) := c
-  have hd : DimLETwo (Set.univ : Set m.tgt.carrier) :=
-    Rose.Charts.no_cells (J := Fin m.faces) (L := Fin m.letters)
-  let D := T.marking.subcomplex F L (T.support F L h)
-  let a := T.marking.attachmentPart F L (T.support F L h)
-  have read : Nonempty (Rose.Marking a s) :=
-    T.marking.restrictPart F L (T.support F L h) s compat
-  exact ⟨c,T.marking.finiteCW,hd,D,
-    ⟨T.marking.selected F L,inferInstance,a,read,⟨ContinuousMap.HomotopyEquiv.refl _⟩⟩,
-    fun hc => by
-      obtain ⟨n,marked,le,eq,model⟩ := create hc
-      obtain ⟨p,q,sq⟩ := model.square
-      exact ⟨n,p,q,marked,le,eq,sq⟩⟩
-
 end TargetData
 end WhiteheadDirect.Model

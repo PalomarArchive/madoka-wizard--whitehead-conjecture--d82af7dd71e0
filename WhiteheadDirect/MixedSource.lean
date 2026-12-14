@@ -20,7 +20,7 @@ variable {m : Model.{u}} {P : Polygon m} {i : Fin m.dirs} {H : Finset (Fin m.pos
 
 theorem source (q : C(S.G.space,EdgeMap.graph m.src.carrier))
     (qe : ∀ a t, q ((P.mixedPlan i H positive).walk S.G a t) =
-       CancelMap.walkPoint P (m.forgetE i H a.1,a.2) t) :
+       walkPoint P (m.forgetE i H a.1,a.2) t) :
     ∃ p : C(S.A.stage.carrier,m.src.carrier),
       (∀ a t, p (S.A.base ((P.mixedPlan i H positive).walk S.G a t)).val =
         m.walk P.src.edge (m.forgetE i H a.1,a.2) t) ∧
@@ -37,7 +37,7 @@ theorem source (q : C(S.G.space,EdgeMap.graph m.src.carrier))
       (eq : x.val = (S.A.base ((P.mixedPlan i H positive).walk S.G a t)).val) :
       l x = m.walk P.src.edge (m.forgetE i H a.1,a.2) t := by
     change (q (S.A.base.symm x)).val = _
-    rw [show x = _ from Subtype.ext eq,S.A.base.symm_apply_apply,qe,CancelMap.walk_old]
+    rw [show x = _ from Subtype.ext eq,S.A.base.symm_apply_apply,qe,walk_old]
   have rim (j) (z : Disk 2) (hz : ‖z.val‖ = 1) :
       d j z = l ⟨S.A.disks.chart j z,S.A.disks.boundary j z hz⟩ := by
     cases j with

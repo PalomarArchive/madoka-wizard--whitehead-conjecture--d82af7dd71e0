@@ -117,7 +117,4 @@ theorem simplicialTargetOfSubcomplexOfContractible (B : Stage.{u}) (h : IsSubcom
   exact ReplaceCW.target (subspaceStage hd S) a (RelativeAttach.actual hd S)
     c G.keep G.mem P s H hs b e rim low support inner
 
-theorem simplicialReplacement : SimplicialReplacement.{u} :=
-  fun B h _ => simplicialTargetOfSubcomplexOfContractible B h
-
 end WhiteheadDirect

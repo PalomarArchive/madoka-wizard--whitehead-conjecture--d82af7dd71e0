@@ -3,7 +3,6 @@ import WhiteheadDirect.NerveBased
 import WhiteheadDirect.NerveHomeo
 import WhiteheadDirect.NerveLift
 import WhiteheadDirect.PlanPoint
-import WhiteheadDirect.PolygonalRules
 
 /-!
 # Initial normalization for finite triangular targets
@@ -20,7 +19,7 @@ universe u
 
 namespace Nerve
 variable {Y : Type*} {J : Type} [Fintype J] [LinearOrder J]
-    {U : J → Set Y} {A B : Stage.{u}}
+    {U : J → Set Y} {A : Stage.{u}}
 
 theorem normalize_map {Z : Type*} [TopologicalSpace Z] (neU : ∀ j, (U j).Nonempty) (two : Two U)
     (amb : Ambient.{u} (relation U)) (fa : CWComplex.Finite A.carrier)
@@ -28,7 +27,7 @@ theorem normalize_map {Z : Type*} [TopologicalSpace Z] (neU : ∀ j, (U j).Nonem
     (hf : ¬ f.Nullhomotopic) (a : C(A.carrier,Nerve U)) (b : C(Nerve U,Z))
     (ha : f.Homotopic (b.comp a)) :
     ∃ m : Model.{u}, m.Marked ∧ ∃ (p : C(A.carrier,m.src.carrier))
-      (r : C(m.tgt.carrier,Z)), SourceProjection (A := A) (B := m.src) p ∧
+      (r : C(m.tgt.carrier,Z)), (∀ x, Function.Surjective (FundamentalGroup.map p x)) ∧
         f.Homotopic (r.comp (m.f.comp p)) := by
   letI : CompactSpace A.carrier :=
     isCompact_iff_compactSpace.mp (CyclicTowers.CWStage.finite_compact _)
@@ -53,44 +52,8 @@ theorem normalize_map {Z : Type*} [TopologicalSpace Z] (neU : ∀ j, (U j).Nonem
   obtain ⟨edge⟩ := S.hasEdge (essential_of_factor p r comm hf)
   obtain ⟨idx⟩ := C.plan.index
   exact ⟨idx.model S sc edge,idx.marked S sc edge (C.ambient amb),
-    p,r,.epi p (R.epi.change e p ep),comm⟩
-
-theorem normalize (neU : ∀ j, (U j).Nonempty) (two : Two U)
-    (amb : Ambient.{u} (relation U)) (fa : CWComplex.Finite A.carrier)
-    (ca : ConnectedSpace A.carrier) (f : C(A.carrier,B.carrier))
-    (hf : ¬ f.Nullhomotopic) (a : C(A.carrier,Nerve U)) (b : C(Nerve U,B.carrier))
-    (ha : f.Homotopic (b.comp a)) :
-    ∃ m : Model.{u}, m.Marked ∧ m.NormalForm A B f :=
-  normalize_map (A := A) neU two amb fa ca f hf a b ha
+    p,r,R.epi.change e p ep,comm⟩
 
 end Nerve
-
-/-- A sufficient target-only hypothesis. The maps are independent of
-the source, the essential map and the later minimization. -/
-def TriangularTarget (B : Stage.{u}) : Prop :=
-  ∃ (Y K : Type) (_ : Fintype K) (_ : LinearOrder K) (U : K → Set Y),
-    (∀ i, (U i).Nonempty) ∧ Nerve.Two U ∧ Ambient.{u} (Nerve.relation U) ∧
-    ∃ (a : C(B.carrier,Nerve U)) (b : C(Nerve U,B.carrier)),
-      (b.comp a).Homotopic (ContinuousMap.id _)
-
-theorem TriangularTarget.normalize {B A : Stage.{u}} (t : TriangularTarget B)
-    (fa : CWComplex.Finite A.carrier) (ca : ConnectedSpace A.carrier)
-    (f : C(A.carrier,B.carrier)) (hf : ¬ f.Nullhomotopic) :
-    ∃ m : Model.{u}, m.Marked ∧ m.NormalForm A B f := by
-  obtain ⟨_,_,_,_,_,ne,two,amb,a,b,h⟩ := t
-  exact Nerve.normalize ne two amb fa ca f hf (a.comp f) b (h.symm.comp (.refl f))
-
-def TriangularTargets : Prop :=
-  ∀ B : Stage.{u}, IsSubcomplexOfContractible B → CWComplex.Finite B.carrier → TriangularTarget B
-
-theorem TriangularTargets.construction (h : TriangularTargets.{u}) :
-    PolygonalConstruction.{u} where
-  normalize B hb fb _ := (h B hb fb).normalize
-
-theorem TriangularTargets.rules (h : TriangularTargets.{u}) :
-    PolygonalRules Model.Marked.{u} := h.construction.rules
-
-theorem TriangularTargets.direct (h : TriangularTargets.{u}) (coef : Coefficients) :
-    DirectTheorem.{u} := h.construction.direct coef
 
 end WhiteheadDirect

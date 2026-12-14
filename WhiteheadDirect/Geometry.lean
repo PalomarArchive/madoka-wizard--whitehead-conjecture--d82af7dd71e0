@@ -3,11 +3,9 @@ import CyclicTowers.CWLocal
 import CyclicTowers.Euler
 
 /-!
-Geometric facts for the direct proof. A fold can have disconnected fibres.
-It suffices that two points to be identified are reached from one point
-by paths with identical images. A quotient by connected subcomplexes
-is a special case. For a contractible target subcomplex we construct the
-homotopy inverse by the extension property and quotient descent.
+On the source we collapse path components. On the target, collapsing
+a contractible subcomplex gives a homotopy equivalence by the extension
+property and quotient descent.
 -/
 
 open Topology CyclicTowers.Topology
@@ -87,38 +85,31 @@ theorem essential_of_collapse [T2Space Y] [T2Space Y']
   obtain ⟨e,rfl⟩ := collapse_equiv D q sq ctr
   exact essential_of_square p e (comm ▸ ContinuousMap.Homotopic.refl _) essential
 
-/-- A common origin for each pair in one fibre. This is weaker than
-connectedness of the fibres, e.g. for two folded edges. -/
-def FoldPaths (q : C(X,Y)) : Prop :=
-  ∀ x y, q x = q y → ∃ z, ∃ a : Path z x, ∃ b : Path z y, ∀ t, q (a t) = q (b t)
+/-- Any two points in one fibre can be joined inside that fibre. -/
+def PathConnectedFibres (q : C(X,Y)) : Prop :=
+  ∀ x y, q x = q y → JoinedIn {z | q z = q x} x y
 
-theorem foldPaths_of_joined (q : C(X,Y))
-    (h : ∀ x y, q x = q y → ∃ a : Path x y, ∀ t, q (a t) = q x) :
-    FoldPaths q := by
-  intro x y eq
-  obtain ⟨a,ha⟩ := h x y eq
-  exact ⟨x,Path.refl x,a,fun t => (ha t).symm⟩
-
-/-- A lift through any covering is constant on the fibres of a fold. -/
-theorem FoldPaths.factors {q : C(X,Y)} (h : FoldPaths q)
+/-- Every lift through a covering is constant along each fibre. -/
+theorem PathConnectedFibres.factors {q : C(X,Y)} (h : PathConnectedFibres q)
     {p : C(X',Y)} (hp : IsCoveringMap p) (g : C(X,X')) (hg : p ∘ g = q) :
     Function.FactorsThrough g q := by
   intro x y eq
-  obtain ⟨z,a,b,comm⟩ := h x y eq
-  have he : (g ∘ a : I → X') = g ∘ b := by
-    apply hp.eq_of_comp_eq (g.continuous.comp a.continuous) (g.continuous.comp b.continuous) _ 0
+  obtain ⟨a,ha⟩ := h x y eq
+  have he : (g ∘ a : I → X') = fun _ => g x := by
+    apply hp.eq_of_comp_eq (g.continuous.comp a.continuous) continuous_const _ 0
     · simp
-    · exact funext fun t => (congrFun hg (a t)).trans ((comm t).trans (congrFun hg (b t)).symm)
-  simpa using congrFun he 1
+    · exact funext fun t => (congrFun hg (a t)).trans (Eq.trans (ha t) (congrFun hg x).symm)
+  simpa using (congrFun he 1).symm
 
 end Continuous
 
-/-- Source quotients in §1 preserve the no-cyclic-quotient condition.
+/-- Source quotients with path-connected fibres preserve the absence of
+an infinite cyclic quotient.
 A hypothetical character gives a connected cyclic cover. Lift the map,
 descend the lift through the quotient, then contradict the no-section lemma. -/
-theorem fold_no_cyclic {A B : Stage.{u}} (q : C(A.carrier,B.carrier))
+theorem quotient_no_cyclic {A B : Stage.{u}} (q : C(A.carrier,B.carrier))
     (hf : CWComplex.Finite A.carrier) (hc : ConnectedSpace A.carrier)
-    (onto : Function.Surjective q) (paths : FoldPaths q) (x : A.carrier)
+    (onto : Function.Surjective q) (paths : PathConnectedFibres q) (x : A.carrier)
     (none : ¬ MapsOntoZ (FundamentalGroup A.carrier x)) :
     ¬ MapsOntoZ (FundamentalGroup B.carrier (q x)) := by
   letI : CompactSpace A.carrier := isCompact_iff_compactSpace.mp

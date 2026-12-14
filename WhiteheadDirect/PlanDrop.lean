@@ -5,12 +5,13 @@ import WhiteheadDirect.GraphForest
 import WhiteheadDirect.Plan
 
 /-!
-# Dropping a matching of edges from a polygonal plan
+# Collapsing components of the erased edges in a polygonal plan
 
 The graph map determines the fibres. On every copy of a disk the common
 change of parameter deletes the prescribed constant intervals, so the
-same projection works on all lifts of a face. Its nontrivial fibres form
-a disjoint family of closed edges in the actual CW structure.
+same projection works on all lifts of a face. The fibres are path
+connected. When the edges have disjoint endpoints each nontrivial
+fibre is a single closed edge.
 -/
 
 open Set Topology CyclicTowers.Topology
@@ -45,7 +46,9 @@ theorem drop (g : D.Map S.G F) (b : Attachment Y K' 2) (base : F.space ≃ₜ b.
     ∃ q : C(S.A.stage.carrier,Y),
       (∀ x, q (S.A.base x).val = (base (g.f x)).val) ∧
       (∀ j z, q (S.A.disks.chart (W.face j) z) =
-        b.chart (idx (W.face j)) (Pause.phi (time j.1) z)) ∧ ForestCollapse q := by
+        b.chart (idx (W.face j)) (Pause.phi (time j.1) z)) ∧
+      Function.Surjective q ∧ PathConnectedFibres q ∧
+      (Set.InjOn W.vertex {a | a.1 ∈ D.R} → ForestCollapse q) := by
   classical
   let l : C(S.A.disks.lower,b.lower) := ⟨fun x => base (g.f (S.A.base.symm x)),
     base.continuous.comp (g.f.continuous.comp S.A.base.symm.continuous)⟩
@@ -58,7 +61,7 @@ theorem drop (g : D.Map S.G F) (b : Attachment Y K' 2) (base : F.space ≃ₜ b.
   have eval_base (a : K) (x : S.G.space) :
       eval a (S.A.base x).val = (base (g.f x)).val := by
     unfold eval
-    rw [dif_pos (S.A.base x).property]
+    rw [dite_eq_left (S.A.base x).property]
     exact congrArg Subtype.val (lab x)
   have bottom (j : J) (k : Fin (W.k j)) (s : I) :
       eval (W.face ⟨j,k⟩) (S.A.disks.chart (W.face ⟨j,k⟩) (Rose.square s 0)) =
@@ -91,7 +94,7 @@ theorem drop (g : D.Map S.G F) (b : Attachment Y K' 2) (base : F.space ≃ₜ b.
       (fun u v hs => congrArg (eval _) (S.sides _ u v hs)) (sides _) z hz
     refine h.symm.trans ?_
     unfold eval
-    rw [dif_pos (S.A.disks.boundary _ _ hz)]
+    rw [dite_eq_left (S.A.disks.boundary _ _ hz)]
   obtain ⟨q,low,chart,sur,fibres⟩ := projectDisks S.A.disks b idx l τ
     (fun a => mono (W.face.symm a).1) (fun a => zero (W.face.symm a).1)
     (fun a => one (W.face.symm a).1) rim
@@ -100,24 +103,60 @@ theorem drop (g : D.Map S.G F) (b : Attachment Y K' 2) (base : F.space ≃ₜ b.
     obtain ⟨x,rfl⟩ := base.surjective y
     obtain ⟨z,rfl⟩ := g.onto x
     exact ⟨S.A.base z,lab z⟩
-  refine ⟨q,fun x => (low _).trans (congrArg Subtype.val (lab x)),?_,
-    S.A.forest q D.R D.matching (sur onto) ?_⟩
+  let epath (e : D.R) : C(I,S.A.stage.carrier) :=
+    ⟨fun t => (S.A.base (S.G.path e.val t)).val,
+      continuous_subtype_val.comp (S.A.base.continuous.comp (S.G.path e.val).continuous)⟩
+  have on_erased (e : D.R) (s t : I) : q (epath e s) = q (epath e t) := by
+    rw [fibres]
+    exact .inr ⟨S.A.base (S.G.path e.val s),S.A.base (S.G.path e.val t),
+      rfl,rfl,by rw [lab,lab,g.erase e,g.erase e]⟩
+  have generated (r : S.A.stage.carrier → S.A.stage.carrier → Prop) (hr : Equivalence r)
+      (onEdge : ∀ (e : D.R) (s t : I), r (epath e s) (epath e t))
+      (x y : S.A.stage.carrier) (h : q x = q y) : r x y := by
+    rcases (fibres x y).mp h with rfl|⟨u,v,rfl,rfl,hl⟩
+    · exact hr.refl _
+    obtain ⟨x,rfl⟩ := S.A.base.surjective u
+    obtain ⟨y,rfl⟩ := S.A.base.surjective v
+    rw [lab,lab] at hl
+    exact g.fibres (fun a b => r (S.A.base a).val (S.A.base b).val)
+      ⟨fun _ => hr.refl _,fun h => hr.symm h,fun h k => hr.trans h k⟩
+      onEdge x y (base.injective hl)
+  refine ⟨q,fun x => (low _).trans (congrArg Subtype.val (lab x)),?_,sur onto,?_,?_⟩
   · intro j z
     rw [chart]
     simp only [τ,Equiv.symm_apply_apply]
-  · intro x y
-    rw [fibres]
+  · intro x y he
+    refine generated (fun a b => JoinedIn {z | q z = q a} a b) ?_ ?_ x y he
+    · refine ⟨fun _ => JoinedIn.refl (by exact rfl),?_,?_⟩
+      · intro a b h
+        exact h.symm.mono (fun _ hz => Eq.trans hz (Eq.symm h.target_mem))
+      · intro a b c h k
+        exact h.trans (k.mono (fun _ hz => Eq.trans hz h.target_mem))
+    · intro e s t
+      let : ContractibleSpace I :=
+        (convex_Icc (0 : ℝ) 1).contractibleSpace ⟨0,left_mem_Icc.mpr zero_le_one⟩
+      let p := PathConnectedSpace.somePath s t
+      exact ⟨p.map (epath e).continuous,fun u => on_erased e (p u) s⟩
+  · intro matching
+    apply S.A.forest q D.R matching (sur onto)
+    intro x y
     constructor
-    · rintro (he|⟨u,v,rfl,rfl,h⟩)
-      · exact .inl he
-      obtain ⟨x,rfl⟩ := S.A.base.surjective u
-      obtain ⟨y,rfl⟩ := S.A.base.surjective v
-      rw [lab,lab] at h
-      rcases (g.fibres x y).mp (base.injective h) with rfl|⟨e,⟨t,rfl⟩,⟨r,rfl⟩⟩
-      · exact .inl rfl
-      · exact .inr ⟨e,⟨t,rfl⟩,⟨r,rfl⟩⟩
+    · refine generated (fun a b => a = b ∨ ∃ e : D.R, a ∈ range (epath e) ∧ b ∈ range (epath e))
+        ?_ (fun e s t => .inr ⟨e,⟨s,rfl⟩,⟨t,rfl⟩⟩) x y
+      refine ⟨fun _ => .inl rfl,?_,?_⟩
+      · rintro a b (rfl|⟨e,ha,hb⟩)
+        · exact .inl rfl
+        · exact .inr ⟨e,hb,ha⟩
+      · rintro a b c (rfl|⟨e,ha,⟨s,rfl⟩⟩) h
+        · exact h
+        rcases h with rfl|⟨f,⟨t,ht⟩,hc⟩
+        · exact .inr ⟨e,ha,⟨s,rfl⟩⟩
+        have he : f = e := (S.G.matching_paths D.R matching f e t s
+          (S.A.base.injective (Subtype.ext ht))).1
+        subst f
+        exact .inr ⟨e,ha,hc⟩
     · rintro (he|⟨e,⟨t,rfl⟩,⟨r,rfl⟩⟩)
-      · exact .inl he
-      exact .inr ⟨_,_,rfl,rfl,by rw [lab,lab,g.erase e,g.erase e]⟩
+      · exact congrArg q he
+      exact on_erased e t r
 
 end WhiteheadDirect.Plan.Space

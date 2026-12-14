@@ -125,15 +125,7 @@ def model : Model.{u} where
   disks := (C.table S).disks
   pos j := W.pos (C.face j)
   incident _ := (C.graph S).onto S.A.finite sc (C.edge.symm e)
-  vc := (Nat.card_congr (C.graph S).vert.symm).trans (Nat.card_fin _)
-  ec := (Nat.card_congr (C.graph S).edge.symm).trans (Nat.card_fin _)
-  fc := by
-    rw [← Nat.card_congr (C.faces S),Nat.card_sigma]
-    simp only [Nat.card_fin]
-    rfl
-  tv := S.B.tv
-  te := S.B.te.trans ((Nat.card_congr C.letter.symm).trans (Nat.card_fin _))
-  tj := S.B.tj.trans ((Nat.card_congr C.face.symm).trans (Nat.card_fin _))
+  vert := (C.graph S).vert
 
 end Index
 end Plan

@@ -148,13 +148,13 @@ balanced supports to the Euler contradiction. All component and order data
 are constructed within the proof. -/
 theorem counting_contradiction (W : X.CyclicWords)
     (back : ∀ p, X.other (W.start (W.next p)) (W.next p) = X.opp (W.start p))
-    (T : X.Turns) (loc : X.LocallyInjective) {M : ℕ} (bound : ∀ j, X.k j ≤ M)
+    (T : X.Turns) {M : ℕ} (bound : ∀ j, X.k j ≤ M)
     (nb : X.NoBalanced) (move : X.NoReducingPartition M) (split : X.NoImprovingSplit M)
-    (euler : Fintype.card E < Fintype.card V + (∑ j, X.k j)) : False := by
+    (euler : X.usedEdges.card < X.usedVertices.card + (∑ j, X.k j)) : False := by
   let cs := fun d => blocks (X.turnGraph W back T d)
   have H : ∀ d ∈ Icc 1 M, X.TurnComponents d (cs d) :=
     fun d _ => X.turn_components W back T d
-  have data : X.CountingData M cs := ⟨T,loc,bound,nb,
+  have data : X.CountingData M cs := ⟨T,bound,nb,
     fun d hd => X.opposite_components move hd (H d hd), split⟩
   exact X.no_counterexample W data (common_order (X.turnFamily move H)) euler
 

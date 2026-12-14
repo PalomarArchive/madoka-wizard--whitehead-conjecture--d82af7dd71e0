@@ -1,5 +1,5 @@
 import WhiteheadDirect.RetainedCW
-import WhiteheadDirect.FoldCell
+import WhiteheadDirect.OrientedEdge
 
 /-!
 # The stage of a quotient with retained cells

@@ -1,5 +1,6 @@
 import WhiteheadDirect.TargetData
 import WhiteheadDirect.SourceData
+import WhiteheadDirect.WordCycle
 
 /-!
 # Polygonal markings of a numbered model
@@ -46,6 +47,29 @@ def Marked (m : Model.{u}) : Prop := Nonempty (Polygon m)
 
 namespace Polygon
 
+attribute [local instance] Stage.internal
+
+variable {m : Model.{u}} (P : Polygon m)
+
+def cycle : WordCycle P.tgt.positions m.X.owner :=
+  ⟨m.W.next,P.tgt.owner,m.W.nonempty,m.W.same,m.W.cyclic,P.order⟩
+
+theorem nonempty_word (j : Fin m.faces) : P.tgt.positions j ≠ [] := by
+  obtain ⟨a,h⟩ := m.W.nonempty j
+  exact List.ne_nil_of_mem ((P.tgt.owner j a).mpr h)
+
+theorem vertex_image (ess : m.Essential) (v : Fin m.vertices) : m.f (m.vertexPoint v) = P.tgt.marking.pt.val := by
+  obtain ⟨a,rfl⟩ := m.incident ess v
+  rw [← P.src.starts,P.src.reads,P.signed]
+  cases (m.X.direction (m.X.label a)).2 <;> simp
+
+def walkPoint (P : Polygon m) (a : m.End) (t : I) : EdgeMap.graph m.src.carrier :=
+  EdgeMap.path (X := m.src.carrier) (P.src.edge a.1) (if a.2 then t else unitInterval.symm t)
+
+theorem walk_old (P : Polygon m) (a : m.End) (t : I) :
+    (walkPoint P a t).val = m.walk P.src.edge a t := by
+  rcases a with ⟨i,_|_⟩ <;> rfl
+
 /-- Cover a closed interval of integer length by its unit subintervals,
 numbered from the end of a nonempty list. This includes both endpoints. -/
 theorem divide {α : Type*} (l : List α) (hl : l ≠ []) (x : ℝ) (hx : 0 ≤ x)
@@ -66,16 +90,11 @@ theorem divide {α : Type*} (l : List α) (hl : l ≠ []) (x : ℝ) (hx : 0 ≤ 
       obtain ⟨q,u,w,t,he,ht⟩ := ih hv (le_of_not_ge h)
       exact ⟨q,p :: u,w,t,congrArg (List.cons p) he,ht⟩
 
-variable {m : Model.{u}} (P : Polygon m)
-
 theorem on_bottom (j : Fin m.faces) (k : Fin (m.X.k j)) (s : I) :
     ∃ p ∈ P.tgt.positions j, ∃ t : I,
       m.faceAt (P.face ⟨j,k⟩) (Rose.square s 0) = m.walk P.src.edge (m.disks.endAt p k.val) t := by
-  have ne : P.tgt.positions j ≠ [] := by
-    obtain ⟨p,hp⟩ := m.W.nonempty j
-    exact List.ne_nil_of_mem ((P.tgt.owner j p).mpr hp)
   have hn : 0 ≤ ((P.tgt.positions j).length : ℝ) := Nat.cast_nonneg _
-  obtain ⟨p,u,v,t,he,ht⟩ := divide _ ne _ (mul_nonneg s.property.1 hn)
+  obtain ⟨p,u,v,t,he,ht⟩ := divide _ (P.nonempty_word j) _ (mul_nonneg s.property.1 hn)
     (mul_le_of_le_one_left hn s.property.2)
   exact ⟨p,by simp [he],t,P.bottom j k p u v he t s ht⟩
 

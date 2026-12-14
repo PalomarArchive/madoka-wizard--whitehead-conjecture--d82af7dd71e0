@@ -1,6 +1,6 @@
 import WhiteheadDirect.PivotExpand
 import WhiteheadDirect.PivotAmbient
-import WhiteheadDirect.CancelReading
+import WhiteheadDirect.Pivot
 
 /-!
 # The two projections of an expanded attaching list

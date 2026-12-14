@@ -21,11 +21,11 @@ universe u
 attribute [local instance] Stage.internal
 
 variable {m : Model.{u}} (P : Polygon m) (i : Fin m.dirs) (H : Finset (Fin m.dirs))
-    (ess : m.Essential) (hi : i ∈ H) (ho : m.X.opp i ∉ H) (mat : Matching m.X i H)
-    (T : (P.expandTarget H ess).Space.{u}) (N : (P.finalPlan i H ess hi ho mat).Space.{u})
+    (ess : m.Essential) (hi : i ∈ H) (ho : m.X.opp i ∉ H)
+    (T : (P.expandTarget H ess).Space.{u}) (N : (P.finalPlan i H ess hi ho).Space.{u})
 
 theorem leftTarget (d : Scale (P.expandWords H) (m.oldKeep H)) :
-    ∃ r : C(T.A.stage.carrier,m.tgt.carrier), ForestCollapse r ∧
+    ∃ r : C(T.A.stage.carrier,m.tgt.carrier),
       (∀ j z, r (T.A.disks.chart j z) = P.tgt.disks.chart j (Pause.phi (d.time j) z)) ∧
       ∀ l t, r (T.A.base (T.G.path l t)).val =
         (match l with
@@ -40,7 +40,7 @@ theorem leftTarget (d : Scale (P.expandWords H) (m.oldKeep H)) :
     exact P.tgt.marking.b.asGraph_path (fun _ => true) l t
   have erase (u : Unit) (t : I) : f (T.G.path (.inr u) t) = P.tgt.marking.pt :=
     g.erase ⟨.inr u,m.baseOld_mem_inr H u⟩ t
-  obtain ⟨r,low,chart,forest⟩ := T.drop g P.tgt.disks (Homeomorph.refl _)
+  obtain ⟨r,low,chart,_⟩ := T.drop g P.tgt.disks (Homeomorph.refl _)
     (Equiv.refl _) (m.oldKeep H) d.time d.ne d.mono d.zero d.one d.scale
     (by
       rintro (p|p) k hk gone
@@ -52,7 +52,7 @@ theorem leftTarget (d : Scale (P.expandWords H) (m.oldKeep H)) :
       exact P.leftRetained H ess T f keep j q x y hq t s ht)
     (fun j s t h => (P.tgt.marking.sides j s t h).trans
       (P.tgt.marking.sides j 0 0 (.inl rfl)).symm)
-  refine ⟨r,forest,fun j z => chart ⟨j,(0 : Fin 1)⟩ z,?_⟩
+  refine ⟨r,fun j z => chart ⟨j,(0 : Fin 1)⟩ z,?_⟩
   rintro (l|u) t
   · exact (low _).trans (congrArg Subtype.val (keep l t))
   · exact (low _).trans (congrArg Subtype.val (erase u t))
@@ -86,7 +86,7 @@ theorem rightTarget (d : Scale (P.expandWords H) (m.newKeep i H)) :
     rfl
   have erase (t) : f (T.G.path (.inl (m.X.letter i)) t) = N.B.pt :=
     g.erase ⟨_,(m.baseNew_mem_inl i H hi ho _).mpr rfl⟩ t
-  obtain ⟨r,low,chart,forest⟩ := T.drop g N.B.disks (Homeomorph.refl _)
+  obtain ⟨r,low,chart,_,_,forest⟩ := T.drop g N.B.disks (Homeomorph.refl _)
     (Equiv.refl _) (m.newKeep i H) d.time d.ne d.mono d.zero d.one d.scale
     (by
       rintro (p|p) k hk gone
@@ -95,9 +95,9 @@ theorem rightTarget (d : Scale (P.expandWords H) (m.newKeep i H)) :
     (by
       intro j k p u v word hp t s time
       obtain ⟨q,x,y,rfl,hq,ht⟩ := keep_interval _ (P.new_list i H ess j) p u v word hp t s time
-      exact P.rightRetained i H ess hi ho mat T N f keep join j q x y hq t s ht)
+      exact P.rightRetained i H ess hi ho T N f keep join j q x y hq t s ht)
     (fun j s t h => (N.B.sides j s t h).trans (N.B.sides j 0 0 (.inl rfl)).symm)
-  refine ⟨r,forest,fun j z => chart ⟨j,(0 : Fin 1)⟩ z,?_⟩
+  refine ⟨r,forest (m.baseNew_matching i H hi ho),fun j z => chart ⟨j,(0 : Fin 1)⟩ z,?_⟩
   rintro (l|⟨⟩) t
   · change _ = if l = m.X.letter i then _ else _
     by_cases h : l = m.X.letter i

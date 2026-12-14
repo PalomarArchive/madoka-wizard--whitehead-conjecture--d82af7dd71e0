@@ -26,72 +26,107 @@ $$
 [`no_epi_of_rational`](../WhiteheadDirect/Rational.lean#L72-L80)
 shows that this rules out a surjection onto $\mathbb{Z}$.
 
-## Choosing a minimal map
+## Contractible subcomplexes
 
-Suppose a map $A \to B$ is essential. A
+The target of a reduced map has one vertex. Its letters are the unoriented
+edges, and a face is supported on the letters occurring in its attaching
+word. By [independence of the boundary columns](../WhiteheadDirect/Balance.lean#L235-L253),
+any family of faces uses at least as many letters as there are faces.
+In the case of equality, the corresponding subcomplex is contractible.
+
+Here is where group equations enter. For a system with identity exponent
+matrix, [coefficient injectivity](../IdentitySystem/Main.lean#L38-L41)
+follows from the [closed-diagram argument](../IdentitySystem/Main.lean#L21-L33)
+and its [phase estimate](../IdentitySystem/OperatorShift.lean#L79).
+[Applying this result](../WhiteheadDirect/IdentityBridge.lean#L24-L33)
+to the remaining equations shows that the
+[balanced presentation](../WhiteheadDirect/Balance.lean#L267)
+has trivial group and invertible integral boundary. These two properties
+give [contractibility](../WhiteheadDirect/Subrose.lean#L142-L147).
+
+## Reductions and minimality
+
+Suppose an essential map exists. A
 [relative simplicial replacement](../WhiteheadDirect/ReplaceCW.lean#L105)
-and a [finite nerve](../WhiteheadDirect/SimplicialNormal.lean#L42-L58)
-give a [marked polygonal map](../WhiteheadDirect/PolygonalComplete.lean#L13-L17).
-Compactness is used on the source, so $B$ may be infinite.
+and a [finite nerve](../WhiteheadDirect/SimplicialNormal.lean#L34-L50)
+give a reduced polygonal map. Compactness is needed only for the source.
+The map to the new source is [surjective on fundamental groups](../WhiteheadDirect/SimplicialNormal.lean#L52-L60),
+so the new source still has no infinite cyclic quotient.
 
-Consider all [essential marked maps](../WhiteheadDirect/MarkedMinimal.lean#L13-L22)
-for which the source fundamental group has no infinite cyclic quotient.
-[`exists_optimal`](../WhiteheadDirect/Complexity.lean#L116-L128) first
-minimizes the largest face multiplicity. At level $d$, retain the attaching
-words of faces with [multiplicity at least $d$](../CyclicTowers/Counting.lean#L115-L120).
-From the highest level down, minimize total word length, then maximize
-the number of distinct letters. Finally minimize the number of source edges.
+Choose a [minimal counterexample](../WhiteheadDirect/MarkedMinimal.lean#L14-L22)
+$f\colon X\to Y$. If face $j$ has $k_j$ preimages, retain it at levels
+$1,\ldots,k_j$. At each level retain the letters that occur in the
+remaining words. [Compare the levels](../WhiteheadDirect/Complexity.lean#L84-L96)
+from the highest down. First minimize total word length, then maximize
+the number of distinct letters at that level.
 
-The [elementary moves](../WhiteheadDirect/PolygonalRules.lean#L43-L51)
-fold edges, cancel inverse pairs and restrict to one side of a bridge.
-[`Model.normalized`](../WhiteheadDirect/Reduction.lean#L83-L107)
-deduces local injectivity, reduced turns and use of every source edge.
+## Turn graphs
 
-## The counting contradiction
+A dart is an oriented end of an edge. At level $d$, the graph
+$\Gamma_d$ has the target darts of that level as vertices.
+Each [turn](../CyclicTowers/Counting.lean#L115-L120) between consecutive
+letters in a cyclic word joins the corresponding darts.
 
-[`Model.graph_contradiction`](../WhiteheadDirect/Moves.lean#L132)
-uses three more [geometric moves](../WhiteheadDirect/PolygonalRules.lean#L53-L61).
+* [Collapse a balanced support](../WhiteheadDirect/PolygonalRules.lean#L32-L47)
+  in the target and each component of its preimage in the source.
+  This would shorten the words at the highest affected level. Hence
+  every nonempty family of faces uses strictly more letters than faces.
+* For a [Whitehead move](../WhiteheadDirect/PivotMove.lean#L29), split the
+  target vertex and insert a new edge at crossing turns. Then collapse
+  the pivot edge and [each component above it](../WhiteheadDirect/GraphDrop.lean#L20-L28).
+  Minimality [excludes a reducing partition](../WhiteheadDirect/PolygonalRules.lean#L51-L55).
+  A singleton partition rules out [loops](../WhiteheadDirect/PolygonalRules.lean#L69).
+  The same argument puts [opposite darts in the same component](../CyclicTowers/Cut.lean#L62)
+  and rules out [cut vertices](../CyclicTowers/Cut.lean#L78).
 
-| Move | What minimality rules out |
-| --- | --- |
-| [Collapse](../WhiteheadDirect/Complexity.lean#L241) | A nonempty family of faces supported on as many letters as faces. |
-| [Pivot](../WhiteheadDirect/Complexity.lean#L290) | A partition of the directions that reduces total word length at the highest affected level. |
-| [Split](../WhiteheadDirect/Complexity.lean#L339) | A split of the occurrences of a letter that improves the profile within the height bound. |
+## A simultaneous order
 
-The collapse is where the group equations enter.
-[`IdentitySystem.identity_injective`](../IdentitySystem/Main.lean#L38-L41)
-shows that the coefficient group embeds in the quotient by the relations
-when the exponent matrix is the identity. Its
-[closed-diagram argument](../IdentitySystem/Main.lean#L21-L33)
-uses a [phase estimate](../IdentitySystem/OperatorShift.lean#L79) to show
-that if all but one face product are trivial, the last is trivial too.
-[`IdentityBridge.lean`](../WhiteheadDirect/IdentityBridge.lean#L24-L33)
-supplies this result to [`Presented.balanced`](../WhiteheadDirect/Balance.lean#L267).
-The supported presentation has trivial group and invertible integral
-boundary, so its [realization is contractible](../WhiteheadDirect/ConseqTest.lean#L76).
+Choose [one order](../CyclicTowers/Bipolar.lean#L421) of the target darts
+for all levels. In every component of every $\Gamma_d$, each dart except
+the first and last has both an earlier and a later neighbour. Write $I_d$
+for these internal darts and $F_d$ for the number of faces at level $d$.
+The strict support bound in each component gives
+[$|I_d|\ge 2F_d$](../CyclicTowers/Counting.lean#L257).
 
-The [turn graphs](../CyclicTowers/Components.lean#L149) admit a
-[common bipolar order](../CyclicTowers/Bipolar.lean#L421).
-Write $v$ and $e$ for the numbers of source vertices and edges, and
-$k_j$ for the number of source disks over face $j$. Counting internal
-directions across the levels gives [the first inequality](../CyclicTowers/Counting.lean#L475).
-The [Euler characteristic bound](../WhiteheadDirect/CellEuler.lean#L63)
-gives the second.
+## Counting darts
+
+Let $P$ be the [union of the closed faces](../CyclicTowers/Counting.lean#L128-L142)
+of $X$, with $V$ vertices, $E$ edges and $F$ faces. Two darts meeting at
+a corner are partners. A dart is marked if it has partners with both
+earlier and later labels.
+
+* At each vertex of $P$, darts with the earliest and latest labels are
+  [unmarked](../CyclicTowers/Counting.lean#L338). These labels are distinct
+  because every vertex occurs at a corner and the turn graph has no loops.
+* For $i\in I_d$, [split its letter](../WhiteheadDirect/Split.lean#L65)
+  according to whether the other dart of the turn comes before or after $i$.
+  Each source edge with both kinds of passage contributes one bigon.
+  Fewer than $d$ such bigons would improve the profile. Thus
+  [at least $d$ marked darts](../CyclicTowers/Counting.lean#L391)
+  carry label $i$.
+
+A face with $k_j$ preimages occurs at exactly $k_j$ levels. Summing
+[over the levels and labels](../CyclicTowers/Counting.lean#L428-L463) gives
 
 $$
-2\sum_j k_j + 2v \le 2e,
-\qquad
-e < v + \sum_j k_j.
+2F=\sum_{d\ge 1}2F_d\le\sum_{d\ge 1}|I_d|
+\le \#\{\text{marked darts of }P\}\le 2E-2V.
 $$
 
-This contradiction [proves the map theorem](../WhiteheadDirect/PolygonalComplete.lean#L25-L28).
+On the other hand, [extend edge weights by zero](../WhiteheadDirect/CellRank.lean#L100)
+from $P$ to $X$. If all face periods vanish, the weights on $X$ come
+from a [vertex potential](../WhiteheadDirect/CellEuler.lean#L39-L50).
+Restricting the potential to $P$ gives the strict
+[Euler inequality](../WhiteheadDirect/CellEuler.lean#L55)
+$V-E+F>0$. This contradicts the dart count and
+[proves the map theorem](../WhiteheadDirect/PolygonalComplete.lean#L14-L19).
 
 ## Passing to an aspherical ambient complex
 
 1. Apply the map theorem to the [two-sphere](../WhiteheadDirect/ConseqCube.lean#L141-L152)
    to get $\pi_2(B,b)=0$. A [pointed contractible cover](../WhiteheadDirect/Consequences.lean#L57-L94)
    then gives vanishing of every higher homotopy group.
-2. Apply it to [finite presentation spaces](../WhiteheadDirect/Main.lean#L57-L65)
+2. Apply it to [finite presentation spaces](../WhiteheadDirect/Main.lean#L20-L29)
    with invertible rational boundary. The resulting
    [triviality of homomorphisms](../WhiteheadDirect/ConseqSpaces.lean#L128-L146)
    gives [local indicability](../CyclicTowers/Indicability.lean#L175-L186)

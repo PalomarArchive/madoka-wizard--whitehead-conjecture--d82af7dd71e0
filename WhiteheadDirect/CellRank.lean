@@ -94,4 +94,29 @@ theorem bound [Nonempty V] {l r : E → V} {p : (E → ℤ) →+ (J → ℤ)}
   simp only [Nat.card_eq_fintype_card]
   omega
 
+omit [DecidableEq E] in
+/-- Keep all faces but count only a nonempty subgraph. Extend a weight
+by zero on omitted edges and restrict its vertex potential back. -/
+theorem bound_on {E' V' : Type*} [Nonempty V] {l' r' : E' → V'}
+    {p : (E' → ℤ) →+ (J → ℤ)} (h : ExactAtEdges l' r' p)
+    (e : E → E') (inj : Function.Injective e) (v : V → V') (l r : E → V)
+    (hl : ∀ i, v (l i) = l' (e i)) (hr : ∀ i, v (r i) = r' (e i)) :
+    Nat.card E < Nat.card V + Nat.card J := by
+  classical
+  let g (w : E → ℤ) (j : E') := if hj : ∃ i, e i = j then w hj.choose else 0
+  let ext : (E → ℤ) →+ (E' → ℤ) := {
+    toFun := g
+    map_zero' := by funext j; simp [g]
+    map_add' x y := by funext j; simp only [g,Pi.add_apply]; split <;> simp }
+  have he (w : E → ℤ) (i : E) : ext w (e i) = w i := by
+    have mem : ∃ a, e a = e i := ⟨i,rfl⟩
+    change (if hj : ∃ a, e a = e i then w hj.choose else 0) = w i
+    rw [dite_eq_left mem,inj mem.choose_spec]
+  apply bound (l := l) (r := r) (p := p.comp ext)
+  intro w hw
+  obtain ⟨f,hf⟩ := h (ext w) hw
+  refine ⟨fun i => f (v i),fun i => ?_⟩
+  change w i = f (v (r i)) - f (v (l i))
+  rw [hr,hl,← hf,he]
+
 end WhiteheadDirect.CellRank

@@ -73,13 +73,6 @@ theorem Marking.contractible_of_trivial (m : Marking a r)
   rw [FreeGroup.lift_apply_of] at he
   exact he
 
-theorem Realized.contractible_of_trivial {A : Stage.{u}} (H : Realized A r)
-    (triv : Subsingleton (Old r)) (bij : Function.Bijective (boundary ℤ r)) :
-    ContractibleSpace A.carrier := by
-  obtain ⟨Z, _, a, ⟨m⟩, ⟨e⟩⟩ := H
-  letI : ContractibleSpace Z := m.contractible_of_trivial triv bij
-  exact e.contractibleSpace
-
 theorem Marking.presentation (m : Marking a r) (gen : Function.Surjective m.generators) :
     ∃ e : Old r →* FundamentalGroup X m.pt.val, Function.Surjective e ∧
       ∀ w, e (PresentedGroup.mk _ w) = m.generators w := by

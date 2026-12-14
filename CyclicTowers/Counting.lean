@@ -125,72 +125,34 @@ theorem adj_nested {d d' : ℕ} (h : d' ≤ d) {i j : D} (hij : X.Adj d i j) :
   obtain ⟨ho,hk⟩ := mem_filter.mp hp
   exact ⟨p, mem_filter.mpr ⟨ho,h.trans hk⟩, he⟩
 
-def LocallyInjective : Prop :=
-  ∀ e f, X.vertex e = X.vertex f → X.label e = X.label f → e = f
+/-- The subcomplex swept out by the source faces has exactly these edges.
+Both ends of every used edge occur at corners, even for a loop. -/
+def Uses (e : E) : Prop :=
+  ∃ i, ∃ p ∈ X.occ (X.letter i), ∃ b, (e,b) ∈ X.flags i p
 
-/-- Consequences of reduced words, every vertex being used, and realizing the turns. -/
+open scoped Classical in
+noncomputable def usedEdges [Fintype E] : Finset E :=
+  univ.filter X.Uses
+
+@[simp] theorem mem_usedEdges [Fintype E] {e : E} : e ∈ X.usedEdges ↔ X.Uses e := by
+  classical
+  exact mem_filter.trans (and_iff_right (mem_univ _))
+
+noncomputable def usedVertices [Fintype E] [DecidableEq V] : Finset V :=
+  (X.usedEdges ×ˢ (univ : Finset Bool)).image X.vertex
+
+/-- A corner pairs two source darts at the same vertex. Its labels are the two
+ends of a turn in the target. No local injectivity of the labelling is needed. -/
 structure Turns : Prop where
   reduced : ∀ i, ∀ p ∈ X.occ (X.letter i), X.other i p ≠ i
-  used : ∀ v, ∃ i, ∃ p ∈ X.occ (X.letter i), ∃ e ∈ X.flags i p, X.vertex e = v
+  used : ∀ e : E × Bool, X.Uses e.1 → ∃ i, ∃ p ∈ X.occ (X.letter i), e ∈ X.flags i p
   realized : ∀ i, ∀ p ∈ X.occ (X.letter i), ∀ e ∈ X.flags i p,
-    X.label e = i ∧ ∃ f, X.vertex f = X.vertex e ∧ X.label f = X.other i p
-
-section Source
-variable [Fintype E] [DecidableEq V] [DecidableEq D]
-
-def incident (v : V) : Finset D :=
-  (univ.filter fun e => X.vertex e = v).image X.label
-
-theorem incident_at (e : E × Bool) : X.label e ∈ X.incident (X.vertex e) :=
-  mem_image.mpr ⟨e, mem_filter.mpr ⟨mem_univ _,rfl⟩,rfl⟩
-
-theorem turn_incident (T : X.Turns) {i : D} {p : P} {e : E × Bool}
-    (hp : p ∈ X.occ (X.letter i)) (he : e ∈ X.flags i p) :
-    i ∈ X.incident (X.vertex e) ∧ X.other i p ∈ X.incident (X.vertex e) := by
-  obtain ⟨hi, f, hv, hl⟩ := T.realized i p hp e he
-  exact ⟨hi ▸ X.incident_at e, mem_image.mpr ⟨f,mem_filter.mpr ⟨mem_univ _,hv⟩,hl⟩⟩
-
-theorem valence_two (T : X.Turns) (v : V) : 2 ≤ (X.incident v).card := by
-  obtain ⟨i,p,hp,e,he,rfl⟩ := T.used v
-  obtain ⟨hi,ho⟩ := X.turn_incident T hp he
-  exact one_lt_card.mpr ⟨X.other i p, ho, i, hi, T.reduced _ _ hp⟩
-
-variable [Fintype V]
-
-theorem handshake (loc : X.LocallyInjective) :
-    ∑ v, (X.incident v).card = 2 * Fintype.card E := by
-  calc
-    _ = ∑ v, (univ.filter fun e => X.vertex e = v).card := by
-      apply sum_congr rfl
-      intro v _
-      apply card_image_of_injOn
-      intro e he f hf hl
-      exact loc e f ((mem_filter.mp he).2.trans (mem_filter.mp hf).2.symm) hl
-    _ = (univ : Finset (E × Bool)).card :=
-      (card_eq_sum_card_fiberwise (f := X.vertex) (t := univ) (fun e _ => mem_univ _)).symm
-    _ = _ := by rw [card_univ, Fintype.card_prod, Fintype.card_bool, Nat.mul_comm]
-
-def witnesses (rank : D → ℕ) (i : D) : Finset V :=
-  univ.filter fun v => i ∈ middle rank (X.incident v)
-
-theorem count_witnesses [Fintype D] (T : X.Turns) (loc : X.LocallyInjective)
-    (rank : D → ℕ) (inj : Function.Injective rank) :
-    (∑ i, (X.witnesses rank i).card) + 2 * Fintype.card V = 2 * Fintype.card E := by
-  have h : ∑ v, ((middle rank (X.incident v)).card + 2) = 2 * Fintype.card E := by
-    simp_rw [fun v => middle_card rank inj (X.incident v) (X.valence_two T v)]
-    exact X.handshake loc
-  rw [sum_add_distrib, incidence_sum] at h
-  rw [sum_const_nat (m := 2) (f := fun _ : V => 2) (fun _ _ => rfl), card_univ,
-    Nat.mul_comm (Fintype.card V)] at h
-  exact h
-
-end Source
-
+    X.label e = i ∧ ∃ f : E × Bool, X.Uses f.1 ∧ X.vertex f = X.vertex e ∧ X.label f = X.other i p
 
 section Components
 
-/-- Abstract form of the conclusion of Lemma 3.3, with no numerical
-bound postulated for subfamilies having more types than letters. -/
+/-- Minimality rules out any nonempty family of faces supported on
+as many letters as faces. -/
 def NoBalanced : Prop :=
   ∀ (F : Finset J) (L : Finset A), F.Nonempty →
     (∀ j ∈ F, ∀ a, ∀ p ∈ X.occ a, X.owner p = j → a ∈ L) → F.card ≠ L.card
@@ -206,8 +168,7 @@ structure CyclicWords where
   cyclic : ∀ p q, X.owner p = X.owner q → ∃ n : ℕ, next^[n] p = q
   turn : ∀ p, X.other (X.opp (start p)) p = start (next p)
 
-/-- Only structural properties of the components are needed. Closure under
-`opp` comes from the first graph move in Lemma 4.1. -/
+/-- The two darts of a letter belong to the same turn graph component. -/
 structure Components (d : ℕ) (cs : Finset (Finset D)) : Prop where
   nonempty : ∀ C ∈ cs, C.Nonempty
   separate : (↑cs : Set (Finset D)).PairwiseDisjoint id
@@ -241,18 +202,6 @@ theorem component_card {C : Finset D} (h : ∀ i ∈ C, X.opp i ∈ C) :
   rw [card_image_of_injective C X.direction.injective, card_product, card_univ,
     Fintype.card_bool, Nat.mul_comm] at this
   exact this
-
-private theorem choose_part {U : Type*} (s : Finset U) (n : ℕ) (h : n ≤ s.card) :
-    ∃ t : Finset U, t ⊆ s ∧ t.card = n := by
-  classical
-  induction n generalizing s with
-  | zero => exact ⟨∅,empty_subset _,card_empty⟩
-  | succ n ih =>
-    obtain ⟨x,hx⟩ := card_pos.mp (show 0 < s.card by omega)
-    obtain ⟨t,ht,hn⟩ := ih (s.erase x) (by rw [card_erase_of_mem hx]; omega)
-    have hxt : x ∉ t := fun he => (mem_erase.mp (ht he)).1 rfl
-    exact ⟨insert x t, insert_subset hx (ht.trans (erase_subset _ _)),
-      by rw [card_insert_of_notMem hxt,hn]⟩
 
 variable [Fintype J]
 
@@ -288,7 +237,8 @@ theorem component_gap (nb : X.NoBalanced) (d : ℕ) {C : Finset D} (hn : C.Nonem
     (X.supported d C).card + 1 ≤ (C.image X.letter).card := by
   classical
   by_contra! h
-  obtain ⟨F,hF,he⟩ := choose_part (X.supported d C) (C.image X.letter).card (by omega)
+  obtain ⟨F,hF,he⟩ := Finset.exists_subset_card_eq
+    (show (C.image X.letter).card ≤ (X.supported d C).card by omega)
   have hf : F.Nonempty := card_pos.mp (he.symm ▸ card_pos.mpr (hn.image X.letter))
   exact nb F (C.image X.letter) hf (fun j hj => (mem_filter.mp (hF hj)).2) he
 
@@ -302,19 +252,6 @@ theorem cover_types (W : X.CyclicWords) {d : ℕ} {cs : Finset (Finset D)}
   obtain ⟨C,hC,h⟩ := X.word_supported W H j hj
   exact mem_biUnion.mpr ⟨C,hC,mem_filter.mpr ⟨hj,h⟩⟩
 
-/-- Inequality (2), where the total number of letters is written as the sum
-of the numbers of letters of the disjoint opposite-closed components. -/
-theorem component_inequality (W : X.CyclicWords) (nb : X.NoBalanced)
-    {d : ℕ} {cs : Finset (Finset D)} (H : X.Components d cs) :
-    (active X.k d).card + cs.card ≤ ∑ C ∈ cs, (C.image X.letter).card := by
-  calc
-    _ ≤ (∑ C ∈ cs, (X.supported d C).card) + cs.card :=
-      Nat.add_le_add_right (X.cover_types W H) _
-    _ = ∑ C ∈ cs, ((X.supported d C).card + 1) := by
-      rw [sum_add_distrib, sum_const_nat (f := fun _ : Finset D => 1) (m := 1)
-        (fun _ _ => rfl), Nat.mul_one]
-    _ ≤ _ := sum_le_sum fun C hC => X.component_gap nb d (H.nonempty _ hC)
-
 variable [DecidableEq D]
 
 theorem internal_level (W : X.CyclicWords) (nb : X.NoBalanced)
@@ -325,25 +262,20 @@ theorem internal_level (W : X.CyclicWords) (nb : X.NoBalanced)
     intro C hC B hB hne
     exact disjoint_left.mpr fun _ hi hj =>
       disjoint_left.mp (H.separate hC hB hne) (mem_middle.mp hi).1 (mem_middle.mp hj).1
-  have hmid : (cs.biUnion (middle rank)).card + 2 * cs.card =
-      2 * (∑ C ∈ cs, (C.image X.letter).card) := by
-    rw [card_biUnion pair, Nat.mul_comm 2 cs.card,
-      ← sum_const_nat (s := cs) (m := 2) (f := fun _ => 2) (fun _ _ => rfl),
-      ← sum_add_distrib, mul_sum]
-    apply sum_congr rfl
-    intro C hC
-    have hc := X.component_card (H.opposite C hC)
-    have hp := card_pos.mpr ((H.nonempty C hC).image X.letter)
-    exact (middle_card rank inj C (by omega)).trans hc
-  have := X.component_inequality W nb H
+  rw [card_biUnion pair]
+  refine le_trans (Nat.mul_le_mul_left 2 (X.cover_types W H)) ?_
+  rw [mul_sum]
+  apply sum_le_sum
+  intro C hC
+  have hc := X.component_card (H.opposite C hC)
+  have gap := X.component_gap nb d (H.nonempty _ hC)
+  have := middle_card rank inj C (by omega)
   omega
 
 end Components
 
 
 section Splitting
-
-
 
 def lengths [Fintype A] (d : ℕ) : ℕ := ∑ a, (X.positions a d).card
 
@@ -367,34 +299,100 @@ def NoImprovingSplit (M : ℕ) : Prop :=
 def early (rank : D → ℕ) (i : D) : Finset P :=
   (X.occ (X.letter i)).filter fun p => rank (X.other i p) < rank i
 
-variable [DecidableEq V] [Fintype V]
+/-- A dart is marked if its edge has both early and late passages at this end.
+The two passages may belong to different faces. -/
+def marked (rank : D → ℕ) : Finset (E × Bool) :=
+  univ.filter fun e => e ∈ X.mixed (X.label e) (X.early rank (X.label e))
 
-theorem mixed_le_witnesses (T : X.Turns) (loc : X.LocallyInjective)
-    (rank : D → ℕ) (inj : Function.Injective rank) (i : D) :
-    (X.mixed i (X.early rank i)).card ≤ (X.witnesses rank i).card := by
-  apply card_le_card_of_injOn X.vertex
-  · intro e he
-    obtain ⟨_,⟨p,hp,he₁⟩,⟨p',hp',he₂⟩⟩ := (mem_filter.mp he).2
-    obtain ⟨hp₁,hlt⟩ := mem_filter.mp hp
-    obtain ⟨hp₂,hn⟩ := mem_sdiff.mp hp'
-    obtain ⟨hi,hj⟩ := X.turn_incident T hp₁ he₁
-    have hk := (X.turn_incident T hp₂ he₂).2
-    have hge : rank i ≤ rank (X.other i p') :=
-      le_of_not_gt fun hs => hn (mem_filter.mpr ⟨hp₂,hs⟩)
-    have hgt := lt_of_le_of_ne hge (fun h => T.reduced i p' hp₂ (inj h.symm))
-    exact mem_filter.mpr ⟨mem_univ _,mem_middle.mpr ⟨hi,⟨_,hj,hlt⟩,⟨_,hk,hgt⟩⟩⟩
-  · intro e he f hf hv
-    exact loc e f hv ((mem_filter.mp he).2.1.trans (mem_filter.mp hf).2.1.symm)
+theorem marked_with_label (rank : D → ℕ) (i : D) :
+    (X.marked rank).filter (fun e => X.label e = i) = X.mixed i (X.early rank i) := by
+  ext e
+  constructor
+  · intro h
+    obtain ⟨he,hi⟩ := mem_filter.mp h
+    have := (mem_filter.mp he).2
+    rwa [hi] at this
+  · intro h
+    have hi := (mem_filter.mp h).2.1
+    exact mem_filter.mpr ⟨mem_filter.mpr ⟨mem_univ _,by rwa [hi]⟩,hi⟩
 
-/-- Lemma 4.2, including the zero-bigon case. -/
-theorem splitting_a_letter (T : X.Turns) (loc : X.LocallyInjective)
-    {M : ℕ} (minimal : X.NoImprovingSplit M)
-    (rank : D → ℕ) (inj : Function.Injective rank) (i : D)
-    {d : ℕ} (hd : d ∈ Icc 1 M)
+/-- At a marked dart, one partner has an earlier label and one a later label.
+Looplessness of the turn graph rules out ties. -/
+theorem partners (T : X.Turns) (rank : D → ℕ) (inj : Function.Injective rank)
+    {e : E × Bool} (he : e ∈ X.marked rank) :
+    X.Uses e.1 ∧
+    (∃ f : E × Bool, X.Uses f.1 ∧ X.vertex f = X.vertex e ∧ rank (X.label f) < rank (X.label e)) ∧
+    (∃ g : E × Bool, X.Uses g.1 ∧ X.vertex g = X.vertex e ∧ rank (X.label e) < rank (X.label g)) := by
+  obtain ⟨_,⟨p,hp,ep⟩,⟨q,hq,eq⟩⟩ := (mem_filter.mp (mem_filter.mp he).2).2
+  obtain ⟨hp,lt⟩ := mem_filter.mp hp
+  obtain ⟨hq,late⟩ := mem_sdiff.mp hq
+  obtain ⟨_,f,hf,vf,lf⟩ := T.realized _ _ hp e ep
+  obtain ⟨_,g,hg,vg,lg⟩ := T.realized _ _ hq e eq
+  have le : rank (X.label e) ≤ rank (X.other (X.label e) q) :=
+    le_of_not_gt fun h => late (mem_filter.mpr ⟨hq,h⟩)
+  have gt := lt_of_le_of_ne le (fun h => T.reduced _ _ hq (inj h.symm))
+  exact ⟨⟨_,p,hp,e.2,ep⟩,⟨f,hf,vf,by rwa [lf]⟩,⟨g,hg,vg,by rwa [lg]⟩⟩
+
+variable [DecidableEq V]
+
+/-- At every vertex of the closed faces, the darts with the earliest
+and latest labels are distinct and unmarked. -/
+private theorem two_unmarked (T : X.Turns) (rank : D → ℕ) (inj : Function.Injective rank)
+    (v : V) (hv : v ∈ X.usedVertices) :
+    ((X.marked rank).filter fun e => X.vertex e = v).card + 2 ≤
+      ((X.usedEdges ×ˢ (univ : Finset Bool)).filter fun e => X.vertex e = v).card := by
+  let S := (X.usedEdges ×ˢ (univ : Finset Bool)).filter fun e => X.vertex e = v
+  have mem (e : E × Bool) : e ∈ S ↔ X.Uses e.1 ∧ X.vertex e = v := by simp [S]
+  obtain ⟨e,he,hv⟩ := mem_image.mp hv
+  have ne : S.Nonempty := ⟨e,mem_filter.mpr ⟨he,hv⟩⟩
+  let r (a : E × Bool) := rank (X.label a)
+  obtain ⟨x,hx,hmin⟩ := S.exists_min_image r ne
+  obtain ⟨y,hy,hmax⟩ := S.exists_max_image r ne
+  have hyx : y ≠ x := by
+    intro h
+    subst y
+    obtain ⟨i,p,hp,hx'⟩ := T.used x ((mem x).mp hx).1
+    obtain ⟨hi,f,hf,vf,lf⟩ := T.realized i p hp x hx'
+    have hfs := (mem f).mpr ⟨hf,vf.trans ((mem x).mp hx).2⟩
+    exact T.reduced _ _ hp (lf.symm.trans ((inj (le_antisymm (hmax f hfs) (hmin f hfs))).trans hi))
+  have sub : (X.marked rank).filter (fun a => X.vertex a = v) ⊆ (S.erase x).erase y := by
+    intro a ha
+    obtain ⟨ha,va⟩ := mem_filter.mp ha
+    obtain ⟨ua,⟨f,hf,vf,lt⟩,⟨g,hg,vg,gt⟩⟩ := X.partners T rank inj ha
+    have lower : r x < r a := lt_of_le_of_lt (hmin f ((mem f).mpr ⟨hf,vf.trans va⟩)) lt
+    have upper : r a < r y := lt_of_lt_of_le gt (hmax g ((mem g).mpr ⟨hg,vg.trans va⟩))
+    exact mem_erase.mpr ⟨fun h => upper.ne (congrArg r h),
+      mem_erase.mpr ⟨fun h => lower.ne (congrArg r h.symm),(mem a).mpr ⟨ua,va⟩⟩⟩
+  change _ ≤ S.card
+  have := card_le_card sub
+  have := card_erase_add_one hx
+  have := card_erase_add_one (mem_erase.mpr ⟨hyx,hy⟩)
+  omega
+
+theorem count_marked (T : X.Turns) (rank : D → ℕ) (inj : Function.Injective rank) :
+    (X.marked rank).card + 2 * X.usedVertices.card ≤ 2 * X.usedEdges.card := by
+  have h := sum_le_sum (X.two_unmarked T rank inj)
+  have maps : (↑(X.marked rank) : Set (E × Bool)).MapsTo X.vertex X.usedVertices := by
+    intro e he
+    exact mem_image.mpr ⟨e,mem_product.mpr
+      ⟨X.mem_usedEdges.mpr (X.partners T rank inj he).1,mem_univ _⟩,rfl⟩
+  have total : (X.usedEdges ×ˢ (univ : Finset Bool)).card =
+      ∑ v ∈ X.usedVertices, ((X.usedEdges ×ˢ (univ : Finset Bool)).filter
+        fun e => X.vertex e = v).card :=
+    card_eq_sum_card_image X.vertex _
+  rw [sum_add_distrib, ← card_eq_sum_card_fiberwise maps,
+    sum_const_nat (f := fun _ => 2) (m := 2) (fun _ _ => rfl),
+    ← total,
+    card_product, card_univ, Fintype.card_bool] at h
+  omega
+
+omit [DecidableEq V] in
+/-- The extra face in a split has one preimage per marked dart with this label. -/
+theorem splitting_a_letter {M : ℕ} (minimal : X.NoImprovingSplit M)
+    (rank : D → ℕ) (i : D) {d : ℕ} (hd : d ∈ Icc 1 M)
     (before : ∃ j, X.Adj d i j ∧ rank j < rank i)
     (after : ∃ k, X.Adj d i k ∧ rank i < rank k) :
-    d ≤ (X.witnesses rank i).card := by
-  apply le_trans _ (X.mixed_le_witnesses T loc rank inj i)
+    d ≤ (X.mixed i (X.early rank i)).card := by
   by_contra! hq
   obtain ⟨j,⟨p,hp,rfl⟩,hl⟩ := before
   obtain ⟨k,⟨r,hr,rfl⟩,ht⟩ := after
@@ -414,31 +412,11 @@ variable [DecidableEq D]
 def internalDirs (rank : D → ℕ) (cs : ℕ → Finset (Finset D)) (d : ℕ) : Finset D :=
   (cs d).biUnion (middle rank)
 
-/-- Internality at a higher level implies internality at every lower
-positive level. The order itself has to be unchanged. -/
-theorem internal_downward (M : ℕ) (cs : ℕ → Finset (Finset D))
-    (components : ∀ d ∈ Icc 1 M, X.Components d (cs d))
-    (rank : D → ℕ) (bip : IsBipolar M rank cs X.Adj)
-    {d d' : ℕ} (hd : d ∈ Icc 1 M) (hd' : d' ∈ Icc 1 M) (hle : d' ≤ d) :
-    internalDirs rank cs d ⊆ internalDirs rank cs d' := by
-  intro i hi
-  obtain ⟨C,hC,hm⟩ := mem_biUnion.mp hi
-  obtain ⟨hiC,hb⟩ := mem_middle.mp hm
-  obtain ⟨⟨j,hj,hlt⟩,⟨k,hk,hgt⟩⟩ := bip d hd C hC i hiC hb
-  have H := components d' hd'
-  obtain ⟨B,hB,hiB⟩ := H.cover i j (X.adj_nested hle hj)
-  have hc := H.closed B hB i hiB
-  exact mem_biUnion.mpr ⟨B,hB,mem_middle.mpr ⟨hiB,⟨j,hc j (X.adj_nested hle hj),hlt⟩,
-    ⟨k,hc k (X.adj_nested hle hk),hgt⟩⟩⟩
+variable [Fintype D] [DecidableEq A] [Fintype J] [DecidableEq P]
+  [Fintype E] [DecidableEq E]
 
-variable [Fintype D] [Fintype A] [DecidableEq A] [Fintype J] [DecidableEq P]
-  [Fintype E] [DecidableEq E] [Fintype V] [DecidableEq V]
-
-/-- These hypotheses are the inputs *to* the finite counting argument.
-They do not postulate either the estimate of Lemma 4.2 or inequality (2). -/
 structure CountingData (M : ℕ) (cs : ℕ → Finset (Finset D)) : Prop where
   turns : X.Turns
-  local_inj : X.LocallyInjective
   bounded : ∀ j, X.k j ≤ M
   unbalanced : X.NoBalanced
   components : ∀ d ∈ Icc 1 M, X.Components d (cs d)
@@ -446,48 +424,46 @@ structure CountingData (M : ℕ) (cs : ℕ → Finset (Finset D)) : Prop where
 
 variable {M : ℕ} {cs : ℕ → Finset (Finset D)}
 
-omit [Fintype A] [DecidableEq A] [Fintype J] in
-/-- Count (direction, level) pairs by direction. The subset argument also
-works without using the initial segment property of `internal_downward`. -/
+omit [DecidableEq A] [Fintype J] in
+/-- For each label, the number of levels where it is internal is at most
+the number of marked darts with that label. Count pairs of labels and levels. -/
 theorem sum_internal_le (H : X.CountingData M cs)
-    (rank : D → ℕ) (inj : Function.Injective rank) (bip : IsBipolar M rank cs X.Adj) :
-    (∑ d ∈ Icc 1 M, (internalDirs rank cs d).card) ≤
-      ∑ i, (X.witnesses rank i).card := by
-  rw [incidence_sum]
+    (rank : D → ℕ) (bip : IsBipolar M rank cs X.Adj) :
+    (∑ d ∈ Icc 1 M, (internalDirs rank cs d).card) ≤ (X.marked rank).card := by
+  rw [incidence_sum, card_eq_sum_card_fiberwise (f := X.label) (t := univ) (fun _ _ => mem_univ _)]
   apply sum_le_sum
   intro i _
+  rw [X.marked_with_label]
   have sub : ((Icc 1 M).filter fun d => i ∈ internalDirs rank cs d) ⊆
-      Icc 1 (X.witnesses rank i).card := by
+      Icc 1 (X.mixed i (X.early rank i)).card := by
     intro d hd
     obtain ⟨hdm,hi⟩ := mem_filter.mp hd
     obtain ⟨C,hC,hm⟩ := mem_biUnion.mp hi
     obtain ⟨hiC,hb⟩ := mem_middle.mp hm
     obtain ⟨hl,hr⟩ := bip d hdm C hC i hiC hb
     exact mem_Icc.mpr ⟨(mem_Icc.mp hdm).1,
-      X.splitting_a_letter H.turns H.local_inj H.minimal rank inj i hdm hl hr⟩
+      X.splitting_a_letter H.minimal rank i hdm hl hr⟩
   have := card_le_card sub
   rw [Nat.card_Icc] at this
   omega
 
-omit [Fintype A] in
-/-- The final counting inequality, in additive form to avoid any truncated subtraction.
-The term `∑ j, X.k j` counts all realization disks, not just distinct types. -/
+variable [DecidableEq V]
+
+/-- Count darts of the union of the closed faces. Edges not traversed by
+any face and vertices away from the faces play no role in the estimate. -/
 theorem inequality_three (W : X.CyclicWords) (H : X.CountingData M cs)
     (rank : D → ℕ) (inj : Function.Injective rank) (bip : IsBipolar M rank cs X.Adj) :
-    2 * (∑ j, X.k j) + 2 * Fintype.card V ≤ 2 * Fintype.card E := by
-  have h : 2 * (∑ j, X.k j) ≤ ∑ i, (X.witnesses rank i).card := by
+    2 * (∑ j, X.k j) + 2 * X.usedVertices.card ≤ 2 * X.usedEdges.card := by
+  have lower : 2 * (∑ j, X.k j) ≤ (X.marked rank).card := by
     rw [← multiplicity_sum M X.k H.bounded, mul_sum]
-    apply le_trans _ (X.sum_internal_le H rank inj bip)
+    apply le_trans _ (X.sum_internal_le H rank bip)
     exact sum_le_sum fun d hd =>
       X.internal_level W H.unbalanced rank inj (H.components d hd)
-  exact (Nat.add_le_add_right h _).trans_eq (X.count_witnesses H.turns H.local_inj rank inj)
+  exact (Nat.add_le_add_right lower _).trans (X.count_marked H.turns rank inj)
 
-omit [Fintype A] in
-/-- A finite diagram with the preceding properties and a simultaneous
-bipolar order cannot have positive Euler characteristic. -/
 theorem no_counterexample (W : X.CyclicWords) (H : X.CountingData M cs)
     (order : ∃ rank, Function.Injective rank ∧ IsBipolar M rank cs X.Adj)
-    (euler : Fintype.card E < Fintype.card V + (∑ j, X.k j)) : False := by
+    (euler : X.usedEdges.card < X.usedVertices.card + (∑ j, X.k j)) : False := by
   obtain ⟨rank,inj,bip⟩ := order
   have := X.inequality_three W H rank inj bip
   omega

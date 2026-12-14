@@ -18,8 +18,8 @@ namespace WhiteheadDirect.Model.Polygon
 universe u
 
 variable {m : Model.{u}} (P : Polygon m) (i : Fin m.dirs) (H : Finset (Fin m.dirs))
-    (ess : m.Essential) (hi : i ∈ H) (ho : m.X.opp i ∉ H) (mat : Matching m.X i H)
-    (T : (P.expandTarget H ess).Space.{u}) (N : (P.finalPlan i H ess hi ho mat).Space.{u})
+    (ess : m.Essential) (hi : i ∈ H) (ho : m.X.opp i ∉ H)
+    (T : (P.expandTarget H ess).Space.{u}) (N : (P.finalPlan i H ess hi ho).Space.{u})
 
 theorem leftRetained (f : C(T.G.space,P.tgt.disks.lower))
     (edge : ∀ l t, f (T.G.path (.inl l) t) = P.tgt.marking.b.edge l t)
@@ -40,12 +40,12 @@ theorem rightRetained (f : C(T.G.space,N.B.disks.lower))
     (join : ∀ t, f (T.G.path (.inr ()) t) =
       N.B.b.edge (m.X.letter i) (if (m.X.direction i).2 then t else σ t))
     (j : Fin m.faces) (p : m.pivotPos i H) (u v : List (m.pivotPos i H))
-    (word : (P.finalPlan i H ess hi ho mat).w j = u ++ p :: v) (t s : I)
-    (time : (s : ℝ) * (((P.finalPlan i H ess hi ho mat).w j).length : ℝ) =
+    (word : (P.finalPlan i H ess hi ho).w j = u ++ p :: v) (t s : I)
+    (time : (s : ℝ) * (((P.finalPlan i H ess hi ho).w j).length : ℝ) =
       (v.length : ℝ) + (t : ℝ)) :
     N.B.disks.chart j (Rose.square s 0) =
       (f ((P.expandTarget H ess).walk T.G (m.expandStart H (m.includePos i H p)) t)).val := by
-  rw [N.B.bottom,(P.finalPlan i H ess hi ho mat).word_interval N.B j p u v word t s time]
+  rw [N.B.bottom,(P.finalPlan i H ess hi ho).word_interval N.B j p u v word t s time]
   change (N.B.b.edge (m.pivotStart i H p).1
     (if (m.pivotStart i H p).2 then t else σ t)).val = _
   rcases p with p|p

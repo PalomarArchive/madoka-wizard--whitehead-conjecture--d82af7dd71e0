@@ -38,10 +38,9 @@ def projectedLabel (i : Fin N.dirs) : C(I,S.tgt.carrier) :=
 
 structure Alignment where
   tgt : TargetData N.model
-  vertex : Fin N.vertices → S.src.carrier
   starts : ∀ a : N.model.End,
-    S.sourceHomeo (P.sourceProj F L h (P.src.vertex (m.X.vertex (N.oldEnd a)))) =
-      vertex (N.X.vertex a)
+    S.sourceHomeo (P.sourceProj F L h (m.vertexPoint (m.X.vertex (N.oldEnd a)))) =
+      N.model.vertexPoint (N.X.vertex a)
   labels : ∀ a : N.model.End, m.X.label (N.oldEnd a) = N.oldDir (N.X.label a)
   lifted : ∀ p t, t < N.X.k (N.X.owner p) →
     N.oldEnd (N.disks.endAt p t) = m.disks.endAt (N.position p).val t
@@ -94,7 +93,6 @@ theorem sides (j : Σ j : Fin N.faces, Fin (N.X.k j)) (s t : I) (side : s = 0 �
 
 def source : SourceData N.model where
   edge := N.edgeEquiv
-  vertex := A.vertex
   label := N.projectedLabel
   starts a := by
     rw [N.walk_eq,P.src.starts]

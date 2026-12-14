@@ -76,14 +76,7 @@ def model : Model.{u} where
   disks := N.disks
   pos j := (m.pos _).trans_eq (N.copies j).symm
   incident := N.incident
-  vc := (Nat.card_congr N.vert.symm).trans (Nat.card_fin _)
-  ec := (Nat.card_congr (N.edge.trans (P.newEdges F L h)).symm).trans (Nat.card_fin _)
-  fc := by
-    rw [← Nat.card_congr N.faceEquiv,Nat.card_sigma]
-    simp only [Nat.card_fin]
-  tv := P.vertex_count F L h
-  te := (Nat.card_congr (N.letter.trans (P.newLetters F L h)).symm).trans (Nat.card_fin _)
-  tj := (Nat.card_congr (N.face.trans (P.newFaces F L h)).symm).trans (Nat.card_fin _)
+  vert := N.vert
 
 def reindex : DeleteReindex m N.model F L where
   letters := N.letter

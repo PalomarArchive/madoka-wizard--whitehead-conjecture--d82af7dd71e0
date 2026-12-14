@@ -1,4 +1,4 @@
-import WhiteheadDirect.FoldFibres
+import WhiteheadDirect.OrientedEdge
 import WhiteheadDirect.Period
 
 /-!

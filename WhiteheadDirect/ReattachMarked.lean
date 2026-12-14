@@ -30,12 +30,6 @@ theorem markedFinite : CWComplex.Finite T.markedStage.carrier :=
 
 open Rose.Charts
 
-theorem markedVertex : Nat.card (RelCWComplex.cell T.markedStage.carrier 0) = 1 := by
-  letI : Unique (Cell.{u} (Fin m.faces) (Fin m.letters) 0) :=
-    { default := .point
-      uniq := by intro c; cases c; rfl }
-  exact Nat.card_unique (α := Cell.{u} (Fin m.faces) (Fin m.letters) 0)
-
 def markedEdges : Fin m.letters ≃ RelCWComplex.cell T.markedStage.carrier 1 where
   toFun := Cell.edge
   invFun := by

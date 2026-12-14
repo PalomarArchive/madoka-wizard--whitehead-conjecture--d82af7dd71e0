@@ -19,9 +19,6 @@ variable {m : Model.{u}}
 structure NewTarget (T : TargetData m) (r : Fin m.faces → C(Period.S,T.disks.lower)) where
   stage : Stage.{u}
   finite : CWComplex.Finite stage.carrier
-  tv : Nat.card (RelCWComplex.cell stage.carrier 0) = 1
-  te : Nat.card (RelCWComplex.cell stage.carrier 1) = m.letters
-  tj : Nat.card (RelCWComplex.cell stage.carrier 2) = m.faces
   disks : Attachment stage.carrier (Fin m.faces) 2
   base : T.disks.lower ≃ₜ disks.lower
   attach : ∀ j z, Cells.attach disks j z = base (r j z)

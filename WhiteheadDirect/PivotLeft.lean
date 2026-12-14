@@ -29,8 +29,8 @@ theorem leftSource :
       (∀ j z, p (S.A.disks.chart j z) = m.faceAt (P.face j) (Pause.phi (d.time j.1) z)) ∧
       (∀ (a : m.End) t, p (S.A.base ((P.expand H ess).walk S.G (.inl a.1,a.2) t)).val =
         m.walk P.src.edge a t) ∧
-      (∀ v t, p (S.A.base (S.G.path (.inr v) t)).val = P.src.vertex v) := by
-  let F := P.originalGraph ess
+      (∀ v t, p (S.A.base (S.G.path (.inr v) t)).val = m.vertexPoint v) := by
+  let F := P.originalGraph
   let b := actualAttachment (X := m.src.carrier) 2 m.src.dim
   let base : F.space ≃ₜ b.lower := Homeomorph.refl _
   obtain ⟨g⟩ := (m.oldDrop H).map S.G F
@@ -40,7 +40,7 @@ theorem leftSource :
     obtain ⟨h,hh⟩ := m.oldDrop_keep H a.1
     have hg := g.keep ⟨.inl a.1,h⟩ (if a.2 then t else σ t)
     rw [hh] at hg
-    exact (congrArg (fun x => (base x).val) hg).trans (CancelMap.walk_old P a t)
+    exact (congrArg (fun x => (base x).val) hg).trans (walk_old P a t)
   have erased (p : m.expandPos H) (t : ℕ) (_ : t < m.X.k (m.expandOwner H p))
       (h : m.oldKeep H p = false) : (m.expandEnds H p t).1 ∈ (m.oldDrop H).R := by
     rcases p with p|p
@@ -58,11 +58,11 @@ theorem leftSource :
       (h : s = 0 ∨ s = 1 ∨ r = 1) : b.chart a (Rose.square s r) = b.chart a (Rose.square 0 0) := by
     obtain ⟨j,rfl⟩ := P.face.surjective a
     exact P.sides j s r h
-  obtain ⟨p,hp,hd,hf⟩ := S.drop (D := m.oldDrop H) g b base P.face (m.oldKeep H)
+  obtain ⟨p,hp,hd,_,_,hf⟩ := S.drop (D := m.oldDrop H) g b base P.face (m.oldKeep H)
     d.time d.ne d.mono d.zero d.one d.scale erased retain sides
-  refine ⟨p,hf,hd,fun a t => (hp _).trans (edge a t),?_⟩
+  refine ⟨p,hf (m.old_matching H),hd,fun a t => (hp _).trans (edge a t),?_⟩
   intro v t
   have he := g.erase ⟨.inr v,trivial⟩ t
-  exact (hp _).trans ((congrArg (fun x => (base x).val) he).trans (P.originalGraph_point ess v))
+  exact (hp _).trans (congrArg (fun x => (base x).val) he)
 
 end WhiteheadDirect.Model.Polygon

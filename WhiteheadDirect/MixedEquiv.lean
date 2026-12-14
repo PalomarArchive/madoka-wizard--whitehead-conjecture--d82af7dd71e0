@@ -43,7 +43,7 @@ theorem equiv (p : C(S.A.stage.carrier,m.src.carrier))
     (s : C(EdgeMap.graph m.src.carrier,S.G.space))
     (sec : ∀ y, q (s y) = y)
     (qe : ∀ a t, q ((P.mixedPlan i H positive).walk S.G a t) =
-      CancelMap.walkPoint P (m.forgetE i H a.1,a.2) t)
+      walkPoint P (m.forgetE i H a.1,a.2) t)
     (se : ∀ e t, s (EdgeMap.path (X := m.src.carrier) (P.src.edge e) t) = S.G.path (.inl e) t)
     (cover : ∀ x, (∃ y, s y = x) ∨ ∃ e t, S.G.path (.inr e) t = x)
     (away : ∀ e t, t ≠ 0 → t ≠ 1 → ∀ y, S.G.path (.inr e) t ≠ s y)
@@ -66,7 +66,7 @@ theorem equiv (p : C(S.A.stage.carrier,m.src.carrier))
       have hh : (S.A.base y).val = x.val := congrArg Subtype.val hy
       rw [← hh,onGraph]
       exact (q y).property
-    · rw [← he,big,← CancelMap.walk_old]
+    · rw [← he,big,← walk_old]
       exact Subtype.property _
   let proj : C(a.lower,EdgeMap.graph m.src.carrier) :=
     ⟨fun x => ⟨p x.val,mem x⟩,(p.continuous.comp continuous_subtype_val).subtype_mk _⟩

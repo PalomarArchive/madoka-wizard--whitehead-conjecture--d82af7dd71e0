@@ -104,7 +104,7 @@ theorem quotient_connected : ConnectedSpace (P.sourceStage F L h).carrier := by
   letI := m.sc
   exact (P.sourceCW F L h).ontoProject.connectedSpace (P.sourceProj F L h).continuous
 
-theorem quotient_paths : FoldPaths (P.sourceProj F L h) := by
+theorem quotient_paths : PathConnectedFibres (P.sourceProj F L h) := by
   letI := m.src.internal
   letI := Rose.Charts.cw P.tgt.marking
   letI := compactStage m.src m.sf

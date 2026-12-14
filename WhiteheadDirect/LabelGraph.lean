@@ -1,4 +1,7 @@
-import WhiteheadDirect.CancelModel
+import WhiteheadDirect.PolygonGraph
+import WhiteheadDirect.OccurrenceList
+import WhiteheadDirect.ReattachMap
+import WhiteheadDirect.ReattachTarget
 
 /-!
 # Relabelling the edges of a polygonal graph
@@ -25,8 +28,8 @@ private theorem graphLoops (p : Fin m.edges → Path x x) :
     ∃ f : C(EdgeMap.graph m.src.carrier,X),
       (∀ v, f (EdgeMap.point (X := m.src.carrier) v) = x) ∧
       ∀ e t, f (EdgeMap.path (X := m.src.carrier) (P.src.edge e) t) = p e t := by
-  letI : CWComplex.Finite (univ : Set m.src.carrier) := finite_internal _ m.sf
-  letI : CompactSpace m.src.carrier := isCompact_univ_iff.mp (finite_compact univ)
+  let : CWComplex.Finite (univ : Set m.src.carrier) := finite_internal _ m.sf
+  let : CompactSpace m.src.carrier := isCompact_univ_iff.mp (finite_compact univ)
   let c := ContinuousMap.const (Skel (univ : Set m.src.carrier) 1) x
   let d (i : EdgeMap.edge m.src.carrier) : C(Disk 1,X) :=
     ⟨fun z => p (P.src.edge.symm i) (Rose.Charts.time z),
@@ -54,7 +57,7 @@ variable (b : Rose.Bouquet L x) (name : Fin m.edges → L)
 theorem labelGraph :
     ∃ f : C(EdgeMap.graph m.src.carrier,X),
       (∀ v, f (EdgeMap.point (X := m.src.carrier) v) = x) ∧
-      ∀ (a : m.End) (t : I), f (CancelMap.walkPoint P a t) =
+      ∀ (a : m.End) (t : I), f (walkPoint P a t) =
         b.edge (name a.1) (if (m.X.direction (m.X.label a)).2 then t else σ t) := by
   let p (e : Fin m.edges) := if (m.X.direction (m.X.label (e,true))).2 then
     b.edge (name e) else (b.edge (name e)).symm
@@ -74,7 +77,7 @@ theorem labelGraph :
 /-- Every loop of the bouquet is covered when every name occurs. -/
 theorem label_onto (sur : Function.Surjective name) (f : C(EdgeMap.graph m.src.carrier,X))
     (pt : ∀ v, f (EdgeMap.point (X := m.src.carrier) v) = x)
-    (reads : ∀ (a : m.End) (t : I), f (CancelMap.walkPoint P a t) =
+    (reads : ∀ (a : m.End) (t : I), f (walkPoint P a t) =
       b.edge (name a.1) (if (m.X.direction (m.X.label a)).2 then t else σ t)) :
     Function.Surjective f := by
   intro y
@@ -86,7 +89,7 @@ theorem label_onto (sur : Function.Surjective name) (f : C(EdgeMap.graph m.src.c
     let a : m.End := (e,true)
     change ∃ w, f w = b.edge (name a.1) t
     by_cases h : (m.X.direction (m.X.label a)).2 = true
-    · exact ⟨CancelMap.walkPoint P a t,by rw [reads,if_pos h]⟩
-    · exact ⟨CancelMap.walkPoint P a (σ t),by rw [reads,if_neg h,unitInterval.symm_symm]⟩
+    · exact ⟨walkPoint P a t,by rw [reads,ite_eq_left h]⟩
+    · exact ⟨walkPoint P a (σ t),by rw [reads,ite_eq_right h,unitInterval.symm_symm]⟩
 
 end WhiteheadDirect.Model.Polygon

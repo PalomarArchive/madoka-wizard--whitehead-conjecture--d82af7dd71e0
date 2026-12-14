@@ -39,6 +39,30 @@ theorem renumber {J A J' A' : Type} {r : J → FreeGroup A} {s : J' → FreeGrou
 
 end WhiteheadDirect.Ambient
 
+namespace WhiteheadDirect
+
+/-- A subpresentation may use arbitrary numberings of its chosen
+letters and relators. Unused letters among the chosen ones are allowed. -/
+theorem Ambient.on_indices {J A J' A' : Type} {r : J → FreeGroup A} {s : J' → FreeGroup A'}
+    (h : Ambient.{u} r) (F : Finset J) (L : Finset A) (face : J' ≃ ↥F) (letter : A' ≃ ↥L)
+    (compat : ∀ j, FreeGroup.map (fun a => (letter a).val) (s j) = r (face j).val) :
+    Ambient.{u} s := by
+  let t (j : F) := FreeGroup.map letter (s (face.symm j))
+  have hr (j : J') : FreeGroup.map letter (s j) = t (face j) := by
+    simp only [t,Equiv.symm_apply_apply]
+  have hm : (FreeGroup.map (Subtype.val : L → A)).comp (FreeGroup.map letter) =
+      FreeGroup.map (fun a => (letter a).val) := by
+    refine FreeGroup.ext_hom _ _ fun a => ?_
+    rw [MonoidHom.comp_apply,FreeGroup.map.of,FreeGroup.map.of,FreeGroup.map.of]
+  have hs : ∀ j : F, FreeGroup.map (Subtype.val : L → A) (t j) = r j.val := by
+    intro j
+    obtain ⟨i,rfl⟩ := face.surjective j
+    rw [← hr,← MonoidHom.comp_apply,hm]
+    exact compat i
+  exact (h.restrict F L t hs).renumber face letter hr
+
+end WhiteheadDirect
+
 /-!
 Check that incidence-level agreement, even before constructing a new
 target marking, identifies the signed words with the algebraic deletion.
