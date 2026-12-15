@@ -9,9 +9,10 @@ groups.
 
 This repository contains a complete Lean 4 formalization of our results.
 
-The [paper](paper/whitehead_conjecture.pdf) is by Laurent Bartholdi,
-Vasily Ionin, Artem Kuzminskiy and Roman Mikhailov.
-The [LaTeX source](paper/whitehead_conjecture.tex) is also available.
+The [paper, arXiv:2612.22493](https://arxiv.org/abs/2612.22493), is by
+Laurent Bartholdi, Vasily Ionin, Artem Kuzminskiy and Roman Mikhailov.
+The [PDF](https://arxiv.org/pdf/2612.22493) and
+[LaTeX source](https://arxiv.org/src/2612.22493) are available on arXiv.
 
 ## Main results
 
@@ -161,7 +162,7 @@ advertised Lean theorems assumes that theorem as a hypothesis or axiom.
 ## Literature and provenance
 
 The account below follows the introduction and bibliography of
-[`paper/whitehead_conjecture.tex`](paper/whitehead_conjecture.tex).
+[the paper](https://arxiv.org/abs/2612.22493).
 Whitehead posed the question in *On adding relations to homotopy groups*,
 Annals of Mathematics (2) **42** (1941), 409–428. Earlier positive results
 under restrictions on the fundamental group include Cockcroft,
@@ -198,8 +199,14 @@ Astra 6.3 and Claude Opus 5.2 with mathematics and writing. The paper's
 existing AI-use statement specifically names ChatGPT 6.3 Astra for assistance
 with the main proofs and initial manuscript.
 
-TODO(maintainers): describe any AI assistance used specifically for the
-original Lean development, and the human statement/proof review completed
-before submission. Mathematical/manuscript assistance alone does not
-establish either of those facts. The Palomar automated review, if later
-requested, is separate from human review and from mechanical checking.
+Astra performed the original Lean development, as confirmed by the
+responsible maintainer. The precise model version and orchestration setup
+for that development were not specified. Codex assisted with the module-system
+port, Palomar packaging, documentation and mechanical checks.
+
+Laurent Bartholdi and Vasily Ionin reviewed the proof before approving
+submission to Palomar. This was author review, distinct from the automated
+build and axiom audits; it is not a claim of independent external peer review
+or a line-by-line audit of the Lean source. Palomar's automated editorial
+review is separate from this human review and from mechanical checking.
+See [formalization.yaml](formalization.yaml) for the full disclosure.
