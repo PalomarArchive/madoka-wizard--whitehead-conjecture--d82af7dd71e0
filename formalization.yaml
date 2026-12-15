@@ -38,10 +38,10 @@ sources:
   - Roman Mikhailov
   type: paper
   relationship: formalizes
-  id: https://github.com/madoka-wizard/whitehead-conjecture/blob/4dadbc93967ce1ac69a28a70d810ed7a2b5090de/paper/whitehead_conjecture.pdf
+  id: https://arxiv.org/abs/2612.22493
   location: https://github.com/madoka-wizard/whitehead-conjecture/blob/4dadbc93967ce1ac69a28a70d810ed7a2b5090de/paper/whitehead_conjecture.tex
   note: 'Authors'' preprint, dated 14 December 2026; not yet refereed. Theorem A and Corollaries B
-    and C. TODO(maintainers): supply an arXiv identifier if available and confirm source-author endorsement.'
+    and C. TODO(maintainers): confirm source-author endorsement.'
 - title: Nonsingular systems of equations over arbitrary groups
   authors:
   - OpenAI
